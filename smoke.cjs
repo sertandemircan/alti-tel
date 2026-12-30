@@ -3,7 +3,7 @@ const html=require('fs').readFileSync('index.html','utf8');
 const nodes={};
 global.Option=class{};
 global.window=global;
-global.document={documentElement:{},querySelectorAll:()=>[],getElementById:id=>nodes[id]??=document.createElement(),createElement:()=>({style:{},classList:{toggle(){}},children:[],setAttribute(){},add(){},querySelector(){return {}},replaceChildren(...arr){this.children=arr}})};
+global.document={documentElement:{},querySelectorAll:()=>[],getElementById:id=>nodes[id]??=document.createElement(),createElement:()=>({style:{},classList:{toggle(){}},children:[],append(){},setAttribute(){},add(){},querySelector(){return {}},replaceChildren(...arr){this.children=arr}})};
 eval(require('fs').readFileSync('pitch.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+`
 assert.equal($('strings').children.length,6);
 $('preset').onchange({target:{value:1}});
@@ -14,5 +14,12 @@ $('instrument').onchange({target:{value:4}});measure(440);
 assert.equal(target,69);assert.equal($('manual').hidden,true);
 $('metroTab').onclick();$('plus').onclick();assert.equal(bpm,101);
 $('lang').onclick();assert.equal($('play').textContent,'▶  Start');
-console.log('UI smoke tests passed');
+assert.equal(voices.length,13);
+for(let i=0;i<voices.length;i++)for(let accent of [true,false]){
+ const frames=clickFrames(i,accent,44100);
+ assert.ok(frames.every(Number.isFinite));assert.ok(Math.max(...frames)>.05&&Math.max(...frames)<=1);
+}
+for(let expected of [2,1,0,3]){$('dots').children[0].onclick();assert.equal(levels[0],expected)}
+$('meter').onchange({target:{value:'9/8'}});assert.equal($('dots').children.length,9);
+console.log('UI and metronome tests passed');
 `);

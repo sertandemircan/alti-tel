@@ -18,6 +18,9 @@ private struct Studio: View {
     @State private var locked: Int?
     @State private var metro = false
     @State private var meter = "4/4"
+    @AppStorage("clickVoice") private var clickVoice = 0
+    @AppStorage("accents") private var accents = "322222222"
+    private var levels: [Int] { Array((accents.compactMap { $0.wholeNumberValue } + [Int](repeating:2,count:9)).prefix(9)) }
     @State private var volume = 0.45
     @State private var taps = [TimeInterval]()
     @State private var showGuide = false
@@ -149,7 +152,36 @@ private struct Studio: View {
                 .background(lime,in:RoundedRectangle(cornerRadius:16)).foregroundStyle(.black)
         }
     }
-    func startBeat() { audio.sound(bpm:bpm,beats:beats,volume:volume) }
+    func startBeat() { audio.sound(bpm:bpm,beats:beats,volume:volume,voice:clickVoice,levels:levels) }
+    func beatKey(_ i:Int) -> some View {
+        let n = min(3,levels[i])
+        let active = audio.beat == i
+        let color = n == 3 ? Color.orange : lime
+        return Button {
+            var values = levels
+            values[i] = (n+3)%4
+            accents = values.map { String($0) }.joined()
+        } label: {
+            VStack(spacing:2) {
+                Text(String(i+1))
+                Text(["–","p","mf","f"][n])
+            }.font(.caption.bold()).frame(maxWidth:.infinity,minHeight:44)
+             .foregroundStyle(active ? Color.black : n == 3 ? Color.orange : Color.white)
+             .background(active ? color : Color.gray.opacity(0.25),in:RoundedRectangle(cornerRadius:8))
+        }.buttonStyle(.plain)
+    }
+    var voiceMenu: some View {
+        HStack {
+            Picker(tr("Metronom sesi|Click sound"),selection:$clickVoice) {
+                ForEach(MetroVoice.names.indices,id:\.self) { index in
+                    Text(tr(MetroVoice.names[index])).tag(index)
+                }
+            }.pickerStyle(.menu)
+            Button(tr("▷ Dinle|▷ Preview")) {
+                audio.sound(bpm:200,beats:2,volume:volume,voice:clickVoice,levels:[3,2],preview:true)
+            }.disabled(audio.playing)
+        }
+    }
     func tap() {
         let now = ProcessInfo.processInfo.systemUptime
         if let last = taps.last, now-last>2.1 { taps=[] }
@@ -164,9 +196,10 @@ private struct Studio: View {
         VStack(spacing:28) {
             HStack {
                 ForEach(0..<beats,id:\.self) { i in
-                    Circle().fill(audio.beat == i ? (i==0 ? Color.orange : lime) : Color.gray.opacity(0.35)).frame(width:22,height:22)
+                    beatKey(i)
                 }
             }
+            Text(tr("Vurguyu değiştirmek için vuruşa dokun|Tap a beat to change its accent")).font(.caption).foregroundStyle(.secondary)
             Text("\(bpm)").font(.system(size:80,weight:.bold,design:.rounded))
             Stepper("BPM",value:$bpm,in:30...250)
             Slider(value:Binding(get:{Double(bpm)},set:{bpm=Int($0)}),in:30...250,step:1)
@@ -174,6 +207,7 @@ private struct Studio: View {
                 ForEach(["2/4","3/4","4/4","5/4","6/8","7/8","9/8"],id:\.self) { Text($0).tag($0) }
             }.pickerStyle(.menu)
             HStack { Image(systemName:"speaker.wave.2"); Slider(value:$volume,in:0...1) }
+            voiceMenu
             Button("Tap tempo",action:tap).buttonStyle(.bordered).controlSize(.large)
             action(tr(audio.playing ? "Durdur|Stop" : "Başlat|Start")) {
                 if audio.playing { audio.stop() } else { startBeat() }
@@ -181,6 +215,8 @@ private struct Studio: View {
         }.padding(.vertical,20)
         .onChange(of:bpm) { if audio.playing { startBeat() } }
         .onChange(of:meter) { if audio.playing { startBeat() } }
+        .onChange(of:clickVoice) { if audio.playing { startBeat() } }
+        .onChange(of:accents) { if audio.playing { startBeat() } }
         .onChange(of:volume) { if audio.playing { startBeat() } }
     }
 }
