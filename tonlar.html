@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Altı Tel • Tonlar — Sertan Demircan</title>
+<link rel="icon" href="logo.svg">
+<meta name="theme-color" content="#101213">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px 18px 44px;max-width:780px;background:#101213;color:#f5f6ee;font:15px/1.55 system-ui;--lime:#c4ff64;--dim:#b0b9bc;color-scheme:dark}
+header,.line,.tabs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:28px}header a{display:flex;gap:10px;align-items:center;color:white;font-weight:750;font-size:22px;letter-spacing:-1px}a{text-decoration:none;color:var(--lime)}header img{width:35px}
+h1{margin:10px 0;font-size:clamp(34px,6vw,52px);letter-spacing:-1.8px;line-height:1.08}h2,h3,p{margin:7px 0 12px}h2{letter-spacing:-.6px}p,small,footer{color:var(--dim)}small{font-size:13px}strong{color:var(--lime)}
+button,.btn,select,input,textarea{border:1px solid #394145;background:#202529;color:white;border-radius:12px;font:inherit;min-height:44px;padding:10px 13px}button,.btn{cursor:pointer;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+button:active,.btn:active{transform:scale(.98)}.primary,.on{background:var(--lime);color:#10170b;border-color:var(--lime)}
+aside,article,form,details{background:#1a1e21;padding:18px;border:1px solid #343b40;border-radius:20px;margin:16px 0;overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#273426,#192021);padding:24px;border:1px solid #3a493a;border-radius:24px}
+.hero svg{position:absolute;right:0;bottom:0;width:54%;height:100%;opacity:.23;pointer-events:none}
+.hero>*:not(svg){position:relative}.hero p{max-width:375px;color:#e1e9dd;margin-bottom:0}
+.eyebrow{font:650 12px monospace;letter-spacing:1.4px;color:var(--lime)}
+.tabs{justify-content:flex-start;gap:7px;margin:20px 0 14px}.tabs button{font-size:13px;min-height:40px;padding:8px 12px;border-radius:30px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.device{text-align:left;display:block;padding:17px;background:linear-gradient(145deg,#202628,#181c1f);border-radius:17px}.device small{display:block;margin-top:8px;font-weight:400}.device b{display:block;color:var(--lime);font:18px monospace;margin-bottom:9px}
+input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min-width:0}label{display:block;margin:14px 0;font-weight:600;font-size:14px}input[type=file]{font-size:13px}textarea{resize:vertical}summary{cursor:pointer;font-weight:650}audio{width:100%;display:block;margin:15px 0}article{border-left:3px solid var(--accent,var(--lime))}article h2{line-height:1.2}article p{white-space:pre-wrap}article strong{font-size:20px}.quiet{border:none;background:none;color:var(--dim)}.danger{color:#ffa897}.wide{width:100%}footer{text-align:center;margin:28px 0 0;font-size:12px}#notice{position:sticky;top:12px;z-index:4;padding:12px;background:#314127;border:1px solid #95c257;border-radius:12px;margin:12px 0}#notice:empty,[hidden]{display:none!important}ol{padding-left:20px}li{margin:8px 0}.sub{font-size:13px;font-weight:400;color:var(--dim);display:block;margin-top:5px}
+@media(max-width:425px){.grid.fields{grid-template-columns:1fr;gap:0}.fields label{margin:6px 0}.hero{padding:18px}.device{padding:12px}}
+</style>
+<header><a href="./"><img src="logo.svg" alt="">Altı Tel</a><a class="btn" href="./">← Akort</a></header>
+<section class="hero"><svg aria-hidden="true" viewBox="0 0 260 160" preserveAspectRatio="none" id="wave"></svg><div class="eyebrow">SERTAN DEMİRCAN · PRESET</div><h1>Tonlar</h1><p>Kemper, Line 6 HX, HeadRush ve Quad Cortex için gitar tonları.</p></section>
+<div id="notice" role="status"></div>
+<main id="shop">
+<div id="filters" class="tabs"></div>
+<div id="list" aria-live="polite"></div>
+<details><summary>Preset nasıl kullanılır?</summary><p>Demolar, tonun kayıtlı ses örneğidir. Paketi seçmeden önce cihaz modeli, yazılım sürümü ve gerekli IR dosyalarını kontrol et. Satın alma ve dijital teslimat Shopier üzerinden yapılır. Dosyayı cihazın kendi yazılımıyla yükle.</p></details>
+</main>
+<main id="studio" hidden>
+<div class="line" style="margin-top:22px"><h2>Ton stüdyosu</h2><a href="#shop">Vitrine dön ↗</a></div>
+<p>Taslaklar bu tarayıcıda kalır. Vitrinde yalnızca Sertan Demircan’ın GitHub üzerinden yayımladığı katalog görünür.</p>
+<details open><summary>Satışa hazırlık</summary><ol>
+<li>Cihazı ve uyumlu modeli seç. Kendi preset dosyalarını ekleyip teslimat ZIP’ini indir.</li>
+<li><a target="_blank" rel="noopener" href="https://www.shopier.com/m/signup.php?locale=tr">Shopier’de mağaza aç</a> ve dijital ürün oluştur. <a target="_blank" rel="noopener" href="https://help.shopier.com/help/dijital-urunleri-musterilerime-otomatik-olarak-nasil-gonderirim">Dijital Ürün Teslimatı</a> ile ZIP’i ürüne bağla.</li>
+<li>Ürün bağlantısını, aynı fiyatı ve sana ait kısa ses demosunu ekle. Yalnızca dağıtım hakkın olan içerikleri kullan.</li>
+<li>Vitrin dosyasını indir. Önceki kataloğu korumak için yayımdaki ürünleri kontrol et. GitHub’da yalnızca <b>tonlar.json</b> dosyasını güncelle. ZIP dosyasını GitHub’a yükleme.</li></ol></details>
+<form id="editor">
+<h2 id="editTitle">Yeni paket</h2>
+<label>Paket adı<input id="title" maxlength="70" placeholder="Örn. Sahne Clean" required></label>
+<div class="grid fields"><label>Cihaz<select id="device"></select></label><label>Ton<select id="style"><option>Clean</option><option>Crunch</option><option>Drive</option><option>Lead</option><option>Ambient</option><option>Karışık</option></select></label></div>
+<label>Model ve yazılım sürümü<input id="model" maxlength="105" placeholder="Örn. HeadRush Core · test ettiğin sürüm" required></label>
+<label>Paket içeriği ve kurulum notları<textarea id="desc" maxlength="850" rows="4" placeholder="Kaç ton var? Harici IR gerekiyor mu? Nasıl yüklenir?" required></textarea></label>
+<aside><strong>Özel teslimat dosyaları</strong><p>Dosyalar sadece ZIP hazırlamak için bu cihazda işlenir. Seçim, sayfa kapanınca silinir. Katalogda ve taslakta dosyalar bulunmaz.</p>
+<label>Preset, IR veya kurulum dosyaları<input type="file" id="presetFiles" multiple></label>
+<small id="fileHint"></small><button type="button" class="wide" id="zip">Teslimat ZIP’ini indir</button><small class="sub" id="zipMsg" role="status"></small></aside>
+<h3>Herkese açık ürün bilgileri</h3>
+<label>Demo kaydı · MP3, M4A veya WAV<input type="file" id="demo" accept="audio/mpeg,audio/mp4,audio/wav,.mp3,.m4a,.wav"><span class="sub">En fazla 4 MB. Bu kayıt herkese açık olacak.</span></label>
+<audio id="preview" controls hidden preload="metadata"></audio>
+<label>Shopier fiyatı (₺)<input type="number" inputmode="decimal" min="0.01" max="999999" step=".01" id="price" placeholder="Ürünün satış fiyatı"></label>
+<label>Shopier ürün bağlantısı<input type="url" id="url" placeholder="https://www.shopier.com/…"></label>
+<div class="line"><button type="reset">Temizle</button><button class="primary">Taslağı kaydet</button></div></form>
+<div class="line"><h2>Paketlerim</h2><button id="export">Vitrin dosyasını indir</button></div>
+<p>Yalnızca demo, fiyat ve ürün bağlantısı tamamlanmış, yayına seçtiğin paketler dışa aktarılır. İndirme ve taslak kaydı otomatik yayın yapmaz.</p>
+<div id="mine"></div>
+<a class="btn wide" href="https://github.com/sertandemircan/alti-tel/upload/main" target="_blank" rel="noopener">GitHub’da vitrini güncelle ↗</a>
+</main>
+<footer>Altı Tel · Sertan Demircan<br><a class="quiet btn" href="#studio">Ton stüdyosu</a></footer>
+<script src="tonlar.js"></script>
+</html>

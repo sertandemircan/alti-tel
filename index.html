@@ -35,7 +35,7 @@ nav .on,.selected{background:#353b3e;color:white}#panel,.metro{background:radial
 <div class="row"><label><span data-t="Ölçü|Meter"></span><select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option></select></label><label><span data-t="Ses|Volume"></span><input type="range" min="0" max="100" value="45" id="volume"></label></div>
 <button id="tap">Tap tempo</button><button id="play" class="primary"></button><p><small id="unit"></small></p></div></main>
 <details id="guide"><summary data-t="Kullanım ve ana ekrana ekleme|How to use and install"></summary><div id="tips"></div></details>
-<footer>Developed by Sertan Demircan · v1.0 <span id="offline"></span></footer>
+<footer>Developed by Sertan Demircan · v1.1 <span id="offline"></span></footer>
 <script src="pitch.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -203,4 +203,11 @@ render();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
  offline=true;$('offline').textContent=tr('✓ Çevrimdışı hazır|✓ Offline ready');
 }).catch(()=>{});
+if(typeof document.querySelector==='function'){
+const storeLink=document.createElement('a');
+storeLink.href='tonlar.html';storeLink.dataset.t='Tonlar|Tones';
+storeLink.textContent=tr(storeLink.dataset.t);
+storeLink.style.cssText='color:var(--green);text-decoration:none;text-align:center;font-weight:650;font-size:14px;flex:1';
+document.querySelector('nav').append(storeLink);
+}
 </script></html>
