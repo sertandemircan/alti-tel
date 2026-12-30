@@ -1,0 +1,28 @@
+name: Altı Tel iOS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.swift'
+      - 'make_ios.py'
+      - '.github/workflows/ios.yml'
+      - 'icon.png'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Swift pitch tests
+        run: |
+          xcodebuild -version
+          xcrun swiftc -O Pitch.swift PitchTests.swift -o "$RUNNER_TEMP/pitch-tests"
+          "$RUNNER_TEMP/pitch-tests"
+      - name: Build unsigned iPhone app
+        run: |
+          python3 make_ios.py
+          xcodebuild -project AltiTel.xcodeproj -target AltiTel -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
