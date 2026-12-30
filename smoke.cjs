@@ -22,6 +22,14 @@ for(const value of [0,55,100]){
  assert.equal(clickGain(0),0);
  assert.ok(Math.abs(clickGain(3)-value*.0098)<1e-10);
  if(value)assert.ok(clickGain(3)>clickGain(2)&&clickGain(2)>clickGain(1));
+ const ordinary=clickGain(3),sub=subClickGain();
+ $('stageClick').checked=true;$('stageClick').onchange();
+ assert.ok(Math.abs(clickGain(3)-ordinary*10**.2)<1e-9);
+ assert.ok(Math.abs(subClickGain()-sub*10**.2)<1e-9);
+ assert.equal(clickGain(0),0);
+ $('stageClick').checked=false;$('stageClick').onchange();
+ assert.equal(clickGain(3),ordinary);
+
 }
 for(let i=0;i<voices.length;i++)for(let accent of [true,false]){
  const frames=clickFrames(i,accent,44100);

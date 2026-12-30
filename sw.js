@@ -1,5 +1,5 @@
-const version='alti-tel-1.6.2';
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','pitch.js','tabs.html','band.js','pdf.min.mjs','pdf.worker.min.mjs','PDFJS-LICENSE.txt','logo.svg','icon.png','small.png','app.webmanifest'].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
+const version='alti-tel-4.5.1-band-studio';
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','ios-audio.js','pitch.js','tabs.html','sample-loader.js','band.js','exercises.html','exercises-data.js','theory.html','theory-data.js','practice.html','ear.html','pdf.min.mjs','pdf.worker.min.mjs','PDFJS-LICENSE.txt','logo.svg','icon.png','small.png','app.webmanifest'].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('alti-tel-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  if(/\/tonlar\.(html|json)$/.test(new URL(e.request.url).pathname))return;

@@ -25,9 +25,62 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 #barInfo{font-size:14px;text-align:right}
 #beatLine{height:4px;accent-color:var(--lime);width:100%;display:block;margin:7px 0}
 #bandForm .row{margin-top:0}#trackName{font-size:13px}
+.mixer{display:grid;gap:7px;margin:9px 0 6px;padding:10px;background:#121718;border:1px solid #2b3433;border-radius:12px}
+.mxRow{display:grid;grid-template-columns:72px 1fr 42px 34px 34px;align-items:center;gap:6px;font-size:12px}
+.mxRow span{color:#d7e0dd;font-weight:600;white-space:nowrap}
+.mxRow output{text-align:right;font-size:11px;color:var(--lime)}
+.mxRow button{min-height:30px;padding:0;font-size:11px;border-radius:8px;font-weight:700}
+.mxRow button.muted{background:#4d2525;border-color:#9e4a4a;color:#ffb4b4}
+.mxRow button.soloed{background:#3e4b1c;border-color:var(--lime);color:var(--lime)}
+.topNav{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 12px}
+.topNav a{font-size:13px;font-weight:650;padding:5px 10px;border-radius:9px;background:#1c2123;color:#cdd4d6;border:1px solid #30373a}
+.topNav a:hover{color:var(--lime)}
+.buildRow{display:flex;gap:8px;margin-top:8px}.buildRow button{flex:1;margin-top:0!important}
+#liveDeck{margin:10px 0 6px;padding:12px;background:#121718;border:1px solid #354d32;border-radius:14px}
+#liveChord{font-size:30px;color:var(--lime);font-weight:750}
+#liveBar{font-size:13px;color:#b8c4c0;text-align:right}
+#liveProg{width:100%;height:5px;accent-color:var(--lime);display:block;margin:7px 0 10px}
+#studio{margin:10px 0;padding:0 12px;border:1px solid #38493c;border-radius:12px;background:#101717}
+#player #studio summary{padding:11px 0;font-size:14px}
+#studio summary small{float:right;margin:2px 0 0;color:#9fafaa;font:600 11px system-ui}
+#studio .masterRow{display:flex;align-items:center;gap:10px;border-top:1px solid #303b36;padding:8px 0}
+#studio .masterRow label{min-width:0;display:block;margin:0}
+#studio .masterRow button{margin:0!important;flex:0 0 auto!important;padding:0 11px}
+#studio .knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;margin:12px 0 8px}
+#studio label{color:#d7e2de;font:600 12px system-ui;min-width:0}
+#studio output{float:right;font-size:12px}
+#studio input[type=range]{width:100%;margin:0;min-height:36px;display:block}
+#studio .quick{display:flex;flex-wrap:wrap;gap:6px}
+#studio .quick button{padding:7px 9px;margin:0;min-height:34px;flex:auto;font-size:12px;border-radius:9px}
+#studio .quick button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#152010}
+#downloadWave{display:block;text-align:center;padding:9px;border:1px solid #4c6140;border-radius:9px;font-weight:600;margin-top:8px}
+#downloadWave[hidden]{display:none}
+#sampleStatus{overflow-wrap:anywhere}
+#player .buildRow{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr) 84px;gap:5px}
+#player .buildRow button{min-width:0;font-size:13px;padding:6px}
+#player #wavRate{min-width:0;width:100%;padding:5px}
+@media(max-width:365px){#player .buildRow{grid-template-columns:1fr 1fr}#player #wavRate{grid-column:1/-1}}
+#bandTones{margin:3px 0 10px;background:#101719;border:1px solid #374842;border-radius:14px;padding:12px}
+.rackHead{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.rackHead strong{font-size:15px;letter-spacing:-.25px}
+#compare{border:1px solid #455449;border-radius:8px;background:transparent;color:#e4efde;font-size:12px;min-height:34px;padding:6px 10px}
+#compare[aria-pressed=true]{background:#274628;color:#daffb1;border-color:#739f54}
+.soundBanks,#rackGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.soundBanks button{background:#1f2929;border:1px solid #384541;min-height:40px;padding:5px 1px;font-size:13px;line-height:1.15;border-radius:9px}
+.soundBanks [aria-pressed=true]{background:var(--lime);color:#111a12;border-color:var(--lime)}
+#rackGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+#rackGrid label{font-size:12px;font-weight:600;display:block;min-width:0;color:#bfcac7}
+#player #rackGrid select{font-size:14px;min-width:0;text-overflow:ellipsis;padding:8px 4px;margin:4px 0}
+#toneNotice{font-size:12px;color:#c6d6cd;line-height:1.45;margin:7px 0 0}
+#sampleStatus{white-space:pre-line;overflow-wrap:anywhere}
+#player .rootGuide{display:block;margin:8px 0;line-height:1.55}
+#player .rootGuide b{color:#e5f3db;font-weight:600}
+#player #bandTones :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:365px){#bandTones{padding:9px}#player #rackGrid select{font-size:13px}.soundBanks button{font-size:12px}}
 </style>
 <main id="library">
 <header><a href="index.html">‹ <img src="small.png" width="32" alt=""> Altı Tel</a><button id="add" class="on" data-t="＋ PDF ekle|＋ Add PDF"></button><input type="file" multiple hidden id="files" accept="application/pdf,.pdf"></header>
+<div class="topNav"><a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a><a href="exercises.html" data-t="Egzersizler|Exercises"></a><a href="theory.html" data-t="Teori & Klavye|Theory & Fretboard"></a><a href="ear.html" data-t="Kulak Eğitimi|Ear Training"></a><a href="practice.html" data-t="Pratik Planı|Practice Plan"></a><a href="tonlar.html" data-t="Tonlar|Tones"></a></div>
 <div id="dock">
 <details id="player">
 <summary>▷ &nbsp;Backing Track</summary>
@@ -37,14 +90,70 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <label><span data-t="Ton|Key"></span><select id="rootKey"></select></label>
 <label><span data-t="Dizi|Mode"></span><select id="mode"><option value="1" data-t="Minör|Minor"></option><option value="0" data-t="Majör|Major"></option></select></label>
 <label>BPM<select id="tempo"></select></label></div>
-<label><span data-t="Ritim gitar tonu|Rhythm guitar tone"></span><select id="gTone"><option value="clean">Clean</option><option value="od">Overdrive</option><option selected value="auto" data-t="Tarza göre|Match style"></option></select></label>
-<div class="row">
-<label><span data-t="Ritim gitar|Guitar"></span> <output id="gOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="gVol" aria-label="Gitar / Guitar"></label>
-<label>Pad <output id="pOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="pVol" aria-label="Pad"></label>
+<section id="bandTones" aria-labelledby="rackTitle">
+ <div class="rackHead"><strong id="rackTitle" data-t="Grup tonu|Band tone"></strong>
+ <button type="button" id="compare" aria-pressed="false" data-t="A/B karşılaştır|Compare A/B"></button></div>
+ <div class="soundBanks" role="group" aria-labelledby="rackTitle">
+ <button type="button" data-bank="glass">Clean</button>
+ <button type="button" data-bank="crunch">Crunch</button>
+ <button type="button" data-bank="stack" data-t="Drive|Drive"></button>
+ <button type="button" data-bank="classic" data-t="Klasik|Classic"></button>
+ </div>
+ <div id="rackGrid">
+ <label><span data-t="Gitar amfisi|Guitar amp"></span>
+ <select id="gTone">
+ <option value="glass">Glass Clean</option><option value="crunch">British Crunch</option><option value="stack">Tight Drive</option>
+ <option value="auto" selected data-t="Tarza göre|Match style"></option><option value="clean">Clean · 4.5</option><option value="od">Overdrive · 4.5</option>
+ </select></label>
+ <label><span data-t="Bas gitar|Bass guitar"></span>
+ <select id="bassTouch">
+ <option value="round" data-t="Sıcak · Parmak|Warm · Finger"></option><option value="edge" data-t="Ataklı · Pena|Punch · Pick"></option>
+ <option value="auto" selected data-t="Tarza göre|Match style"></option><option value="finger" data-t="Parmak · 4.5|Finger · 4.5"></option><option value="pick" data-t="Pena · 4.5|Pick · 4.5"></option>
+ </select></label>
+ <label><span data-t="Davul|Drums"></span>
+ <select id="kit">
+ <option value="dry" data-t="Kuru stüdyo|Dry studio"></option>
+ <option value="room" data-t="Akustik oda|Acoustic room"></option>
+ <option value="punch" data-t="Sert atak|Punch"></option>
+ <option value="classic" selected data-t="Klasik|Classic"></option>
+ </select></label>
+ <label><span data-t="Stereo pad|Stereo pad"></span>
+ <select id="pad">
+ <option value="velvet" data-t="Sıcak|Warm"></option><option value="air" data-t="Parlak|Air"></option>
+ <option value="classic" selected data-t="Klasik|Classic"></option>
+ </select></label>
+ </div>
+ <div id="toneNotice" role="status"></div>
+</section>
+<div class="mixer" id="mixer">
+<div class="mxRow"><span data-t="Davul|Drums"></span><input type="range" min="0" max="140" step="5" value="100" id="dVol" aria-label="Davul / Drums"><output id="dOut">100%</output><button type="button" id="dMute" title="Mute">M</button><button type="button" id="dSolo" title="Solo">S</button></div>
+<div class="mxRow"><span data-t="Bas|Bass"></span><input type="range" min="0" max="140" step="5" value="100" id="bVol" aria-label="Bas / Bass"><output id="bOut">100%</output><button type="button" id="bMute" title="Mute">M</button><button type="button" id="bSolo" title="Solo">S</button></div>
+<div class="mxRow"><span data-t="Gitar|Guitar"></span><input type="range" min="0" max="140" step="5" value="100" id="gVol" aria-label="Gitar / Guitar"><output id="gOut">100%</output><button type="button" id="gMute" title="Mute">M</button><button type="button" id="gSolo" title="Solo">S</button></div>
+<div class="mxRow"><span>Pad</span><input type="range" min="0" max="140" step="5" value="100" id="pVol" aria-label="Pad"><output id="pOut">100%</output><button type="button" id="pMute" title="Mute">M</button><button type="button" id="pSolo" title="Solo">S</button></div>
 </div>
 <small id="preview"></small>
-<button class="on" id="build" data-t="Altyapı hazırla · 4:00|Prepare track · 4:00"></button>
-<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad  /  v1.5|Bass · Drums · Rhythm guitar · Stereo pad  /  v1.5"></small>
+<details id="studio"><summary><small>STUDIO SOUND</small><span data-t="Ana miks|Master mix"></span></summary>
+<div class="masterRow"><label style="flex:1"><span data-t="Ana Ses|Master"></span> <output id="mOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="mVol" aria-label="Master"></label><button type="button" id="saveMix" class="grow" style="min-height:34px;font-size:12px" data-t="☆ Ayarı kaydet|☆ Save preset"></button></div>
+<div class="quick" role="group" aria-label="EQ">
+<button type="button" data-mix="flat" data-t="Düz|Flat"></button>
+<button type="button" data-mix="lead" data-t="Soloya yer aç|Lead space"></button>
+<button type="button" data-mix="warm" data-t="Sıcak|Warm"></button>
+<button type="button" data-mix="stage" data-t="Sahne|Stage"></button>
+</div>
+<div class="knobs">
+<label><output id="lowDb" for="eq_low"></output><span data-t="Bas|Low"></span><input id="eq_low" type="range" min="-6" max="6" step="0.5" value="0" aria-label="Bas / Bass, 115 Hz"></label>
+<label><output id="midDb" for="eq_mid"></output><span data-t="Orta|Mid"></span><input id="eq_mid" type="range" min="-6" max="6" step="0.5" value="0" aria-label="Orta / Mid, 1.45 kHz"></label>
+<label><output id="highDb" for="eq_high"></output><span data-t="Tiz|High"></span><input id="eq_high" type="range" min="-6" max="6" step="0.5" value="0" aria-label="Tiz / High, 6.5 kHz"></label>
+<label><output id="glueDb" for="eq_glue"></output><span data-t="Sıkıştırma|Compression"></span><input id="eq_glue" type="range" min="0" max="100" step="1" value="28" aria-label="Sıkıştırma "></label>
+</div>
+<label style="display:block"><output id="widthDb" for="padWidth"></output><span data-t="Pad genişliği|Pad width"></span><input type="range" min="0" max="150" step="2" value="112" id="padWidth"></label>
+<small data-t="EQ ve sıkıştırma anında değişir. Canlı çalarken tonlar ve pad genişliği arka planda hazırlanır.|EQ and compression respond immediately. During live playback, tones and pad width render in the background."></small></details>
+<details style="margin:6px 0;padding:8px 10px;background:#121718;border:1px solid #2b3433;border-radius:11px"><summary style="padding:0;font-size:12px;color:var(--lime);font-weight:650" data-t="✎ Özel akor dizilimi (iReal Pro tarzı)|✎ Custom chord progression (iReal style)"></summary><div class="row" style="margin-top:7px"><input type="text" id="customChords" placeholder="Dm7 | G7 | Cmaj7 | A7" style="flex:1;min-height:36px;font-size:13px;padding:4px 8px"><button type="button" id="trDown" style="min-height:36px;padding:0 9px;font-size:12px">−1</button><button type="button" id="trUp" style="min-height:36px;padding:0 9px;font-size:12px">+1</button></div><small style="margin-top:4px" data-t="Boş bırakırsan tarzın kendi dizilimi çalar. Her | arası 1 ölçüdür.|Leave blank to use the style default. Each chord is 1 bar."></small></details>
+<details id="samplePanel" style="margin:6px 0;padding:8px 10px;background:#121718;border:1px solid #2b3433;border-radius:11px"><summary style="padding:0;font-size:12px;color:var(--lime);font-weight:650" data-t="🎛 Özel WAV / SFZ Ses Paketi|🎛 Custom WAV / SFZ Sample Pack"></summary><div class="row" style="margin-top:7px"><button type="button" id="loadSamplePack" class="on grow" style="min-height:36px;font-size:12px" data-t="WAV / SFZ seç|Select WAV / SFZ"></button><button type="button" id="clearSamples" style="min-height:36px;font-size:12px" data-t="Sıfırla|Reset"></button></div><input type="file" id="sampleFiles" hidden multiple accept=".sfz,.wav,.mp3,.m4a,.ogg,.flac,audio/*"><div class="row" style="margin-top:6px"><select id="slotPick" style="flex:1;min-height:34px;font-size:12px"><option value="kick">Kick</option><option value="snare">Snare</option><option value="snareAlt">Snare Alt</option><option value="hat">Hi-Hat</option><option value="perc">Percussion</option><option value="pick">Pick / Rake</option><option value="bass">Bass</option><option value="gtr">Guitar</option><option value="pad">Pad</option><option value="power">Power Chord</option></select><button type="button" id="loadSingleSlot" style="min-height:34px;font-size:12px" data-t="Tek slot|Single slot"></button><input type="file" id="singleSlotFile" hidden accept=".wav,.mp3,.m4a,.ogg,.flac,audio/*"></div><small data-t="Mono / stereo · Ses başına ilk 4,5 sn · İsimsiz kökler: Bas A2, gitar ve power E2, pad C4|Mono / stereo · First 4.5 s per sample · Default roots: bass A2, guitar and power E2, pad C4"></small><span class="rootGuide"><b data-t="Kendi kayıtlarını nota adıyla birlikte seç.|Select your own recordings by root note."></b><small>gtr_E2.wav · gtr_B3.wav · bass_A1.wav · pad_C4.wav</small><small data-t="WAV / SFZ seç ile kanal başına en çok 12 ayrı notayı birlikte yükle. En yakın kayıt kullanılır. Tek slot eski eşlemeyi değiştirir.|Use Select WAV / SFZ to load up to 12 root notes per channel together. The closest sample plays. Single slot replaces the bank."></small></span><small id="sampleStatus" role="status" style="margin-top:5px" data-t="Yerleşik sesler aktif. Sesler bu tarayıcıda saklanır.|Using built-in sounds. Samples are stored in this browser."></small></details>
+<div class="buildRow"><button class="on" id="buildLive" data-t="⚡ Canlı 4-Kanal|⚡ Live 4-Ch"></button><button id="build" data-t="4:00 WAV|4:00 WAV"></button><select id="wavRate" aria-label="Örnekleme hızı / Sample rate · Live / WAV" style="flex:0 0 88px;margin:0;min-height:44px;font-size:12px"><option value="24000">24 kHz</option><option value="44100" selected>44.1 kHz</option><option value="48000">48 kHz</option></select></div>
+<div id="liveDeck" hidden><div class="row"><span id="liveChord" class="grow">—</span><span id="liveBar"></span></div><progress id="liveProg" max="1" value="0"></progress><div class="row"><button class="on grow" id="livePlay" data-t="▶ Oynat|▶ Play"></button><button id="liveStop" data-t="■ Durdur|■ Stop"></button></div><div class="row" style="margin-top:8px"><label style="flex:0 0 105px"><span data-t="Hız|Speed"></span><select id="liveSpd" style="margin:2px 0 0;min-height:34px;font-size:13px"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option></select></label></div><div class="row" style="margin-top:6px"><label style="display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12px;color:#b8c4c0"><input type="checkbox" id="liveCountIn" style="width:auto;min-height:auto;margin:0"> <span data-t="4 klik giriş|4-click count-in"></span></label></div><small id="liveHint" style="margin-top:6px" data-t="Davul/Bas/Gitar/Pad ses, M ve S tuşları çalarken anında çalışır. Kısayollar: Boşluk=Oynat, 1–4=Mute.|Volume, M and S respond instantly while playing. Keys: Space=Play, 1–4=Mute."></small></div>
+<a id="downloadWave" hidden download data-t="↓ WAV indir|↓ Download WAV"></a>
+<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad · 4-Kanal Mikser  /  v4.5.1|Bass · Drums · Rhythm guitar · Stereo pad · 4-Ch Mixer  /  v4.5.1"></small>
 </div>
 <div class="row"><button class="on" id="choose" data-t="Ses seç|Choose audio"></button><span class="grow" id="trackName">MP3 · WAV · M4A</span></div>
 <input type="file" id="music" hidden accept="audio/*">
@@ -91,6 +200,8 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <textarea id="notes" rows="3" maxlength="2000" aria-label="Notlar / Notes"></textarea>
 <div class="row"><button class="on grow" id="save" data-t="Kaydet|Save"></button><button id="del" data-t="Arşivden sil|Remove"></button></div>
 </details></section>
+<script src="ios-audio.js"></script>
+<script src="sample-loader.js"></script>
 <script src="band.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -254,8 +365,8 @@ function loopUI(){
 function resetLoop(){a=0;b=null;loop=false;loopUI()}
 function checkLoop(){if(loop&&b!==null&&sound.currentTime>=b)sound.currentTime=a}
 function tick(){checkLoop();follow();if(!sound.paused)frame=requestAnimationFrame(tick)}
-sound.onplay=()=>{cancelAnimationFrame(frame);tick()};
-sound.onpause=()=>cancelAnimationFrame(frame);
+sound.onplay=()=>{stopLive();window.ALTITEL_IOS?.enablePlaybackSession();window.ALTITEL_IOS?.requestWakeLock();cancelAnimationFrame(frame);tick()};
+sound.onpause=()=>{window.ALTITEL_IOS?.releaseWakeLock();cancelAnimationFrame(frame)};
 sound.ontimeupdate=checkLoop;
 sound.onended=()=>{if(loop&&b!==null){sound.currentTime=a;sound.play().catch(()=>{})}};
 $('setA').onclick=()=>{a=sound.currentTime;b=null;loop=false;loopUI()};
@@ -271,13 +382,13 @@ $('choose').onclick=()=>$('music').click();
 $('music').onchange=e=>{
  const f=e.target.files[0];if(!f)return;
  cancelBuild();current=null;$('chords').hidden=true;sound.pause();resetLoop();if(url)URL.revokeObjectURL(url);
- url=URL.createObjectURL(f);sound.src=url;$('trackName').textContent=f.name;
+ $('downloadWave').hidden=true;$('downloadWave').removeAttribute('href');url=URL.createObjectURL(f);sound.src=url;$('trackName').textContent=f.name;
  $('soundMsg').textContent=t($('soundMsg').dataset.t);
  $('normal').click();$('deck').hidden=false;e.target.value='';
 };
 sound.onerror=()=>{$('deck').hidden=true;$('soundMsg').textContent=t('Bu ses dosyası açılamadı. MP3 veya WAV dene.|Cannot play this audio. Try MP3 or WAV.')};
 window.addEventListener('pagehide',()=>sound.pause());
-window.stopStudio=()=>sound.pause();
+window.stopStudio=()=>{sound.pause();stopLive();cancelBuild()};
 if(location.hash==='#backing')player.open=true;
 $('quick').onclick=()=>$('tempPDF').click();
 $('tempPDF').onchange=e=>{
@@ -308,14 +419,354 @@ let current=null,worker=null,job=0;
 function optionsFor(id,options,selected){
  const sel=$(id);
  options.forEach((n,i)=>sel.add(new Option(n,i)));
- sel.selectedIndex=selected;sel.onchange=preview;
+ sel.selectedIndex=selected;sel.onchange=()=>preview(false);
 }
-function selection(){return [+$('genre').value,+$('rootKey').value,$('mode').value==='1',Number($('tempo').selectedOptions[0].textContent),$('gTone').value,+$('gVol').value/100,+$('pVol').value/100]}
-function preview(){
+const chMute={d:false,b:false,g:false,p:false},chSolo={d:false,b:false,g:false,p:false};
+function effGain(k,volId){
+ const anySolo=chSolo.d||chSolo.b||chSolo.g||chSolo.p;
+ if(anySolo&&!chSolo[k])return 0;
+ if(chMute[k])return 0;
+ return +$(volId).value/100;
+}
+function selection(){return [+$('genre').value,+$('rootKey').value,$('mode').value==='1',Number($('tempo').selectedOptions[0].textContent),$('gTone').value,effGain('g','gVol'),effGain('p','pVol'),effGain('d','dVol'),effGain('b','bVol')]}
+const bands=['low','mid','high','glue'];
+const mixes={flat:[0,0,0,0],lead:[0,-2.5,0,22],warm:[2,.5,-2,32],stage:[1,-1,2,45]};
+// Band tones are separate from the master EQ and mixer so a comparison never
+// overwrites the player's key, levels, tempo or mute/solo choices.
+const toneIds=['gTone','bassTouch','kit','pad'];
+const rigs={
+ glass:['glass','round','room','velvet'],
+ crunch:['crunch','edge','room','velvet'],
+ stack:['stack','edge','punch','air'],
+ classic:['auto','auto','classic','classic']
+};
+const readRig=()=>toneIds.map(id=>$(id).value);
+function setRig(values){
+ toneIds.forEach((id,i)=>{
+  if([...$(id).options].some(o=>o.value===values[i]))$(id).value=values[i];
+ });
+}
+function ampName(tone,style){
+ return {glass:'Glass Clean',crunch:'British Crunch',stack:'Tight Drive'}[tone]||
+  (tone==='od'||(tone==='auto'&&styles[style][8]>=1)?'Overdrive':'Clean');
+}
+let comparison=null,onB=false,voicingJob=null;
+function syncRig(){
+ const values=readRig();
+ document.querySelectorAll('[data-bank]').forEach(b=>b.setAttribute('aria-pressed',String(rigs[b.dataset.bank].every((x,i)=>x===values[i]))));
+ const c=$('compare');
+ c.setAttribute('aria-pressed',String(onB));
+ c.textContent=!comparison?t('A’yı sakla|Store A'):onB?t('A’ya dön|Recall A'):t('B’ye dön|Recall B');
+ $('toneNotice').textContent=(comparison?(onB?'B  ·  ':'A  ·  '):'')+
+  (voicingJob!==null?t('Ton hazırlanıyor…|Preparing tone…'):
+  comparison?t('Sadece dört enstrüman tonu değişir. Miks aynı kalır.|Switch the four tones without changing the mix.'):
+  t('Karşılaştırmak için A’yı sakla, sonra başka bir ton seç.|Store A, then choose another tone to compare.'));
+}
+function editRig(){
+ syncRig();
+ $('downloadWave').hidden=true;
+ // Keep the running loop during a tone-only rebuild. No count-in or tempo reset.
+ if(livePlaying&&liveData&&(voicingJob!==null||!worker))buildLive(true);
+ else preview(false);
+}
+function initRig(){
+ document.querySelectorAll('[data-bank]').forEach(b=>b.onclick=()=>{
+  setRig(rigs[b.dataset.bank]);editRig();
+ });
+ toneIds.forEach(id=>$(id).onchange=editRig);
+ $('compare').onclick=()=>{
+  const old=readRig();
+  if(!comparison){comparison=old;onB=true;syncRig();return;}
+  setRig(comparison);comparison=old;onB=!onB;editRig();
+ };
+ syncRig();
+}
+
+// A rebuild takes place in a separate Worker. Replace all sources at the same
+// audio-clock time and at the existing transport position (including live speed).
+function toAudioBuffers(data){
+ if(data._bufs)return;
+ const make=(left,right)=>{
+  const b=liveCtx.createBuffer(left===right?1:2,data.N,data.rate);
+  b.copyToChannel(left,0);if(left!==right)b.copyToChannel(right,1);
+  return b;
+ };
+ data._bufs={};
+ for(const [id,key] of [['d','drum'],['b','bass'],['g','guitar'],['p','pad']]){
+  data._bufs[id]=make(data[key+'L'],data[key+'R']);
+  delete data[key+'L'];delete data[key+'R'];
+ }
+}
+const retiring=new Set();
+let handoverTime=0;
+function attachLoop(data,when,offset,fade=0){
+ const sources=[];
+ try{
+  for(const k of ['d','b','g','p']){
+   const s=liveCtx.createBufferSource(),f=liveCtx.createGain();
+   s.buffer=data._bufs[k];s.loop=true;s.playbackRate.value=liveSpeed;
+   s._xf=f;s.connect(f).connect(liveGains[k]);sources.push(s);
+   s.onended=()=>{retiring.delete(s);s.disconnect();f.disconnect()};
+   if(fade){f.gain.setValueAtTime(0,when);f.gain.linearRampToValueAtTime(1,when+fade)}
+   else f.gain.value=1;
+   s.start(when,offset);
+  }
+ }catch(err){for(const s of sources)try{s.stop();s.disconnect();s._xf.disconnect()}catch{}throw err}
+ return sources;
+}
+function replacePlaying(stems){
+ if(!livePlaying||!liveSources||stems.rate!==liveData.rate||stems.N!==liveData.N)return false;
+ toAudioBuffers(stems);
+ const when=Math.max(liveStart,liveCtx.currentTime+.045),dur=stems.N/stems.rate;
+ const at=((when-liveStart)*liveSpeed+liveElapsed)%dur;
+ const beforeStart=liveStart>liveCtx.currentTime+.05;
+ const fade=beforeStart?0:.036,old=liveSources;
+ liveSources=attachLoop(stems,when,at,fade);
+ handoverTime=when;
+ for(const s of old){
+  if(beforeStart){try{s.stop();s.disconnect();s._xf.disconnect()}catch{}continue}
+  retiring.add(s);
+  const v=s._xf.gain;
+  v.cancelScheduledValues(when);v.setValueAtTime(1,when);v.linearRampToValueAtTime(0,when+fade);
+  s.stop(when+fade+.003);
+ }
+ liveData=stems;
+ return true;
+}
+
+function studioSettings(){
+ const [low,mid,high,glue]=bands.map(k=>+$('eq_'+k).value);
+ return {low,mid,high,glue,kit:$('kit').value,pad:$('pad').value,bassTouch:$('bassTouch').value,width:+$('padWidth').value,master:+$('mVol').value/100};
+}
+let liveFilters,liveComp;
+function syncStudio(){
+ const opts=studioSettings();
+ $('widthDb').textContent=opts.width+'%';
+ bands.forEach(k=>{
+  const v=opts[k];
+  $(k+'Db').textContent=k==='glue'?v+'%':(v>0?'+':'')+v+' dB';
+  if(liveFilters?.[k])liveFilters[k].gain.setTargetAtTime(v,liveCtx.currentTime,.016);
+ });
+ $('mOut').textContent=$('mVol').value+'%';
+ document.querySelectorAll('[data-mix]').forEach(b=>b.setAttribute('aria-pressed',mixes[b.dataset.mix].every((v,i)=>v===opts[bands[i]])));
+ if(liveComp){
+  liveComp.threshold.setTargetAtTime(-6-9*opts.glue/100,liveCtx.currentTime,.02);
+  liveComp.ratio.setTargetAtTime(1+opts.glue/20,liveCtx.currentTime,.02);
+ }
+}
+function syncMixer(){
+ syncStudio();
+ [['d','dVol','dOut','dMute','dSolo'],['b','bVol','bOut','bMute','bSolo'],['g','gVol','gOut','gMute','gSolo'],['p','pVol','pOut','pMute','pSolo']].forEach(([k,v,o,m,s])=>{
+  $(o).textContent=$(v).value+'%';
+  $(m).classList.toggle('muted',chMute[k]);$(m).setAttribute('aria-pressed',!!chMute[k]);$(s).setAttribute('aria-pressed',!!chSolo[k]);
+  $(s).classList.toggle('soloed',chSolo[k]);
+ });
+}
+let liveCtx=null,liveMaster=null,liveGains=null,liveSources=null,liveData=null,livePlaying=false,liveStart=0,liveElapsed=0,liveSpeed=1,liveRaf=0;
+function applyLiveGains(){
+ const mv=($('mVol')?+$('mVol').value:100)/100;
+ if($('mOut'))$('mOut').textContent=Math.round(mv*100)+'%';
+ if(!liveGains||!liveCtx)return;
+ const t0=liveCtx.currentTime;
+ const map={d:effGain('d','dVol'),b:effGain('b','bVol'),g:effGain('g','gVol'),p:effGain('p','pVol')};
+ ['d','b','g','p'].forEach(k=>{
+  liveGains[k].gain.cancelScheduledValues(t0);
+  liveGains[k].gain.setTargetAtTime(map[k]*mv*1.35,t0,0.015);
+ });
+}
+function playCountInClick(time,accent){
+ const o=liveCtx.createOscillator(),g=liveCtx.createGain();
+ o.type='triangle';o.frequency.value=accent?1280:880;
+ let boost=1;
+ try{if(JSON.parse(localStorage.getItem('altitel1'))?.stageClick)boost=10**.2}catch{}
+ g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime((accent?.3:.19)*boost,time+.003);g.gain.exponentialRampToValueAtTime(.0001,time+.055);
+ o.connect(g).connect(liveCtx.destination);countSources.add(o);o.onended=()=>countSources.delete(o);o.start(time);o.stop(time+.06);
+}
+function stopLive(){
+ if(voicingJob!==null){cancelBuild();liveData=null;$('liveDeck').hidden=true;}
+ playToken++;
+ for(const o of countSources){try{o.stop();o.disconnect()}catch{}}
+ countSources.clear();
+ for(const s of retiring){try{s.stop();s.disconnect();s._xf.disconnect()}catch{}}
+ retiring.clear();handoverTime=0;
+ livePlaying=false;cancelAnimationFrame(liveRaf);window.ALTITEL_IOS?.releaseWakeLock();
+ if(liveSources){liveSources.forEach(s=>{try{s.stop()}catch{}try{s.disconnect()}catch{}});liveSources=null}
+ if($('livePlay'))$('livePlay').textContent=t('▶ Oynat|▶ Play');
+}
+function liveTick(){
+ if(!livePlaying||!liveData||!liveCtx)return;
+ const spd=+$('liveSpd')?.value||1;
+ const dur=liveData.N/liveData.rate;
+ if(liveCtx.currentTime<liveStart){
+  $('liveChord').textContent='…';$('liveBar').textContent=t('Giriş sayımı|Count-in');
+  liveRaf=requestAnimationFrame(liveTick);return;
+ }
+ const pos=(((liveCtx.currentTime-liveStart)*spd+liveElapsed)%dur+dur)%dur;
+ const barPos=pos*liveData.bpm/240;
+ const i=Math.min(liveData.totalBars-1,Math.floor(barPos));
+ $('liveProg').value=barPos-i;
+ $('liveChord').textContent=liveData.rows[i];
+ $('liveBar').textContent=(i+1)+' / '+liveData.totalBars+'  →  '+liveData.rows[(i+1)%liveData.totalBars];
+ liveRaf=requestAnimationFrame(liveTick);
+}
+function prepareContext(){
+ window.ALTITEL_IOS?.enablePlaybackSession();
+ if(!liveCtx){try{liveCtx=new AudioContext({latencyHint:'interactive'})}catch{liveCtx=new AudioContext()}}
+ // Resume in the original button gesture, before waiting for a rendering Worker.
+ if(liveCtx.state!=='running')liveCtx.resume().catch(()=>{});
+}
+let playToken=0;
+const countSources=new Set();
+function requestLive(){
+ startLive().catch(()=>{
+  stopLive();$('bandState').textContent=t('Sesi açmak için tekrar Oynat’a dokun.|Tap Play again to enable sound.');
+ });
+}
+async function startLive(){
+ if(!liveData)return;
+ sound.pause();stopLive();
+ const token=playToken;prepareContext();
+ if(!liveMaster){
+  const opts=studioSettings();
+  liveFilters={};
+  for(const [k,kind,freq] of [['low','lowshelf',115],['mid','peaking',1450],['high','highshelf',6500]]){
+   const f=liveCtx.createBiquadFilter();f.type=kind;f.frequency.value=freq;f.Q.value=.8;f.gain.value=opts[k];liveFilters[k]=f;
+  }
+  liveMaster=liveFilters.low;
+  liveComp=liveCtx.createDynamicsCompressor();
+  liveComp.threshold.value=-6-9*opts.glue/100;liveComp.knee.value=0;liveComp.ratio.value=1+opts.glue/20;liveComp.attack.value=.006;liveComp.release.value=.115;
+  const guard=liveCtx.createWaveShaper();
+  guard.curve=Float32Array.from({length:4097},(_,i)=>{
+   const v=(i/2048-1)*4,a=Math.abs(v);
+   return a<=.78?v:Math.sign(v)*(.78+.16*Math.tanh((a-.78)/.16));
+  });
+  const guardInput=liveCtx.createGain();guardInput.gain.value=.25;
+  guard.oversample="2x";
+  liveMaster.connect(liveFilters.mid).connect(liveFilters.high).connect(liveComp).connect(guardInput).connect(guard).connect(liveCtx.destination);
+  liveGains={d:liveCtx.createGain(),b:liveCtx.createGain(),g:liveCtx.createGain(),p:liveCtx.createGain()};
+  Object.values(liveGains).forEach(g=>{g.gain.value=0;g.connect(liveMaster)});
+ }
+ await liveCtx.resume();
+ if(!liveData||token!==playToken)return;
+ toAudioBuffers(liveData);
+ applyLiveGains();
+ const spd=+$('liveSpd')?.value||1;
+ const useCi=$('liveCountIn')?.checked;
+ const ciOffset=useCi?(4*(60/liveData.bpm)/spd):0;
+ liveElapsed=0;liveSpeed=spd;liveStart=liveCtx.currentTime+0.04+ciOffset;
+ if(useCi){
+  const beatDur=(60/liveData.bpm)/spd;
+  for(let k=0;k<4;k++)playCountInClick(liveCtx.currentTime+0.04+k*beatDur,k===0);
+ }
+ liveSources=attachLoop(liveData,liveStart,0);
+ livePlaying=true;window.ALTITEL_IOS?.requestWakeLock();
+ $('livePlay').textContent=t('❚❚ Duraklat|❚❚ Pause');
+ liveTick();
+}
+function parseCustomProg(txt){
+ const raw=(txt||'').trim();if(!raw)return null;
+ const pcMap={C:0,'C#':1,'C♯':1,DB:1,'D♭':1,D:2,'D#':3,'D♯':3,EB:3,'E♭':3,E:4,F:5,'F#':6,'F♯':6,GB:6,'G♭':6,G:7,'G#':8,'G♯':8,AB:8,'A♭':8,A:9,'A#':10,'A♯':10,BB:10,'B♭':10,B:11};
+ const qMap={'':[0,4,7],maj:[0,4,7],m:[0,3,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],'5':[0,7],sus2:[0,2,7],sus4:[0,5,7],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],m7b5:[0,3,6,10],'m7♭5':[0,3,6,10],dim7:[0,3,6,9]};
+ const rows=[];
+ for(const tok of raw.split(/[|,;\n]+/).map(x=>x.trim()).filter(Boolean)){
+  const m=tok.match(/^([A-Ga-g][#♯b♭]?)(.*)$/);if(!m)continue;
+  const rKey=m[1][0].toUpperCase()+m[1].slice(1);
+  const pc=pcMap[rKey]??pcMap[rKey.toUpperCase()];
+  if(pc===undefined)continue;
+  const q=m[2].trim();
+  const tones=qMap[q]||qMap[q.toLowerCase()]||(q.startsWith('m')?[0,3,7]:[0,4,7]);
+  rows.push({pc,tones,name:keys[pc]+q});
+ }
+ return rows.length?rows:null;
+}
+function transposeCustom(delta){
+ const parsed=parseCustomProg($('customChords').value);if(!parsed)return;
+ $('customChords').value=parsed.map(r=>{
+  const npc=(r.pc+delta+12)%12;
+  const suffix=r.name.replace(/^[A-G][♯♭]?/,'');
+  return keys[npc]+suffix;
+ }).join(' | ');
+ preview(false);
+}
+function buildLive(swap=false){
+ cancelBuild();
+ const updating=swap===true&&livePlaying&&!!liveData;
+ if(!updating)stopLive();
+ const id=job;
+ 
+ const args=selection(),[style,key,minor,bpm,tone]=args;
+ const customProg=parseCustomProg($('customChords')?.value),liveRate=+$('wavRate').value||44100;
+ const timbre=studioSettings();
+ if(customProg&&customProg.length*240/bpm>68){
+  $('bandState').textContent=t('Canlı döngü sınırı 68 sn. Daha az akor kullan veya WAV seç.|Live loop exceeds 68 s. Shorten the input or use WAV.');return;
+ }
+ const toneName=ampName(tone,style);
+ const title=styles[style][0]+' · '+keys[key]+(minor?'m':'')+' · '+bpm+' BPM · '+toneName+' · '+liveRate/1000+' kHz';
+ try{prepareContext()}catch{$('bandState').textContent=t('Web Audio kullanılamıyor. WAV seçebilirsin.|Web Audio unavailable. Try WAV.');return}
+ if(updating){voicingJob=id;syncRig()}
+ if(!updating){liveData=null;$('liveDeck').hidden=true}
+ $('buildLive').disabled=true;$('build').disabled=true;
+ $('bandState').textContent=title+t(' (Canlı 4-Kanal hazırlanıyor…)|(Preparing Live 4-Ch…)');
+ function finishLive(stems){
+  if(id!==job)return;
+  if(updating){
+   worker?.terminate();worker=null;voicingJob=null;
+   $('buildLive').disabled=$('build').disabled=false;syncRig();
+   try{
+    if(livePlaying&&replacePlaying(stems)){
+     $('bandState').textContent='✓ '+title;return;
+    }
+    stopLive();
+   }catch{
+    stopLive();liveData=null;$('liveDeck').hidden=true;
+    $('bandState').textContent=t('Bellek yetersiz olabilir. 24 kHz ile tekrar hazırla.|Try rebuilding at 24 kHz to reduce memory.');return;
+   }
+  }
+  liveData=stems;
+  $('buildLive').disabled=false;$('build').disabled=false;
+  $('liveDeck').hidden=false;
+  $('liveChord').textContent=stems.rows[0];
+  $('liveBar').textContent='1 / '+stems.totalBars+'  →  '+stems.rows[1%stems.totalBars];
+  $('bandState').textContent='✓ '+title+' · '+stems.totalBars+t(' ölçü döngü hazır| bar loop ready');
+  worker?.terminate();worker=null;if(!updating)requestLive();
+ }
+ const customPack=window.AltiTelSamples?window.AltiTelSamples.clonePackForWorker():null;
+ function fb(){
+  if(id!==job)return;
+  worker?.terminate();worker=null;
+  setTimeout(()=>{
+   if(job!==id)return;
+   try{finishLive(renderBandStems(style,key,minor,bpm,tone,0,customProg,customPack,liveRate,timbre))}
+   catch{cancelBuild();$('buildLive').disabled=false;$('bandState').textContent=t('Altyapı hazırlanamadı.|Could not render track.')}
+  },25);
+ }
+ try{
+  const src='const styles='+JSON.stringify(styles)+',keys='+JSON.stringify(keys)+';\n'+chart.toString()+'\n'+_renderCore.toString()+'\n'+renderBandStems.toString()+'\nonmessage=e=>{const s=renderBandStems(...e.data);postMessage(s,[...new Set([s.drumL.buffer,s.drumR.buffer,s.bassL.buffer,s.bassR.buffer,s.guitarL.buffer,s.guitarR.buffer,s.padL.buffer,s.padR.buffer])])}';
+  const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+  try{worker=new Worker(u)}finally{URL.revokeObjectURL(u)}
+  worker.onmessage=e=>finishLive(e.data);worker.onerror=fb;
+  worker.postMessage([style,key,minor,bpm,tone,0,customProg,customPack,liveRate,timbre]);
+ }catch{fb()}
+}
+function preview(isMixerOnly=false){
  const args=selection();
- $('gOut').textContent=$('gVol').value+'%';$('pOut').textContent=$('pVol').value+'%';
- if(current||worker){cancelBuild();$('bandState').textContent=t('Yeni ayarlar için altyapıyı tekrar hazırla.|Prepare again to apply changes.')}
- $('preview').textContent=chart(...args).slice(0,styles[args[0]][6].length).map(x=>x.name).join('  ·  ');
+ const custom=parseCustomProg($('customChords').value);
+ syncMixer();
+ if(isMixerOnly){
+  if(liveData){
+   applyLiveGains();
+   if(current)$('downloadWave').hidden=true;
+   if(!$('build').disabled||voicingJob!==null)return;
+  }
+ }else{
+  stopLive();liveData=null;$('liveDeck').hidden=true;
+ }
+ if(current||worker||$('build').disabled||!isMixerOnly){
+  $('downloadWave').hidden=true;
+  if(!isMixerOnly&&current&&!sound.paused)sound.pause();
+  const needsRefresh=current||worker||$('build').disabled||$('bandState').textContent.startsWith('✓');
+  cancelBuild();if(needsRefresh)$('bandState').textContent=t('Yeni ayarlar için altyapıyı tekrar hazırla.|Prepare again to apply changes.')}
+ $('preview').textContent=(custom||chart(...args).slice(0,styles[args[0]][6].length)).map(x=>x.name).join('  ·  ');
 }
 function follow(){
  if(!current)return;
@@ -329,46 +780,161 @@ function follow(){
 }
 sound.onseeked=follow;
 function cancelBuild(){
+ if(voicingJob!==null){voicingJob=null;syncRig()}
  job++;worker?.terminate();worker=null;
- $('build').disabled=false;$('bandState').textContent=t($('bandState').dataset.t);
+ $('buildLive').disabled=false;$('build').disabled=false;$('bandState').textContent=t($('bandState').dataset.t);
 }
 function build(){
  cancelBuild();const id=job;
  const args=selection(),[style,key,minor,bpm]=args;
- const toneName=args[4]==='od'||(args[4]==='auto'&&styles[style][8]>=1)?'Overdrive':'Clean';
- const title=styles[style][0]+' · '+keys[key]+(minor?'m':'')+' · '+bpm+' BPM · '+toneName;
+ const outRate=+$('wavRate')?.value||44100;
+ const studio=studioSettings();
+ studio.progression=parseCustomProg($('customChords')?.value);
+ $('downloadWave').hidden=true;$('buildLive').disabled=true;
+ const rateTag=(outRate/1000).toString().replace('.0','')+' kHz';
+ const toneName=ampName(args[4],style);
+ const title=styles[style][0]+' · '+keys[key]+(minor?'m':'')+' · '+bpm+' BPM · '+toneName+' · '+rateTag;
  $('build').disabled=true;$('bandState').textContent=title+t(' hazırlanıyor…| preparing…');
  sound.pause();
  function finish(buffer){
  if(id!==job)return;
  cancelBuild();resetLoop();
  if(url)URL.revokeObjectURL(url);
- current={bpm,rows:chart(...args),bar:-1};
+ current={bpm,rows:studio.progression?Array.from({length:bpm},(_,i)=>studio.progression[i%studio.progression.length]):chart(...args),bar:-1};
  url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));
  sound.src=url;$('trackName').textContent=title;
+ $('downloadWave').href=url;$('downloadWave').download='Alti-Tel-'+bpm+'bpm-'+outRate+'.wav';$('downloadWave').hidden=false;
  $('normal').click();$('chords').hidden=false;$('deck').hidden=false;
  $('soundMsg').textContent=t('Hazır. Oynatmak için ▶ düğmesine dokun.|Ready. Tap ▶ to play.');
  $('bandState').textContent='✓ '+title+' · 4:00';
  follow();sound.scrollIntoView({block:'nearest'});
  }
+ const customPack=window.AltiTelSamples?window.AltiTelSamples.clonePackForWorker():null;
  function fallback(){
+ if(id!==job)return;
  worker?.terminate();worker=null;
  setTimeout(()=>{
  if(job!==id)return;
- try{finish(renderBand(...args))}catch{cancelBuild();$('bandState').textContent=t('Altyapı hazırlanamadı.|Could not render track.')}
+ try{finish(renderBand(...args,customPack,outRate,studio))}catch{cancelBuild();$('bandState').textContent=t('Altyapı hazırlanamadı.|Could not render track.')}
  },30);
  }
  try{
- const source='const styles='+JSON.stringify(styles)+',keys='+JSON.stringify(keys)+';\n'+chart.toString()+'\n'+renderBand.toString()+'\nonmessage=e=>{const bytes=renderBand(...e.data);postMessage(bytes,[bytes])}';
+ const source='const styles='+JSON.stringify(styles)+',keys='+JSON.stringify(keys)+';\n'+chart.toString()+'\n'+_renderCore.toString()+'\n'+renderBand.toString()+'\nonmessage=e=>{const bytes=renderBand(...e.data);postMessage(bytes,[bytes])}';
  const u=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
  try{worker=new Worker(u)}finally{URL.revokeObjectURL(u)}
- worker.onmessage=e=>finish(e.data);worker.onerror=fallback;worker.postMessage(args);
+ worker.onmessage=e=>finish(e.data);worker.onerror=fallback;worker.postMessage([...args,customPack,outRate,studio]);
  }catch{fallback()}
+}
+function refreshSampleStatus(extra=''){
+ if(!window.AltiTelSamples||!$('sampleStatus'))return;
+ const st=window.AltiTelSamples.getStatus();
+ if(!st.count){
+  $('sampleStatus').textContent=extra||t('Yerleşik sesler aktif. Sesler bu tarayıcıda saklanır.|Using built-in sounds. Samples are stored in this browser.');
+  return;
+ }
+ if(st.sessionOnly?.length)extra=[extra,t('Yalnız bu oturumda: |Session only: ')+st.sessionOnly.join(', ')].filter(Boolean).join(' · ');
+ const list=st.slots.map(s=>s+(st.stereo.includes(s)?' (stereo)':' (mono)')+': '+
+   (st.roots?.[s]?st.roots[s].map(n=>keys[n%12]+(Math.floor(n/12)-1)).join(' · '):st.names[s])).join('\n');
+ $('sampleStatus').textContent='✓ '+st.count+t(' slot yüklü: | slots loaded: ')+list+(st.sfzCount?' ('+st.sfzCount+' SFZ)':'')+(extra?' — '+extra:'');
+}
+if($('loadSamplePack'))$('loadSamplePack').onclick=()=>$('sampleFiles').click();
+if($('clearSamples'))$('clearSamples').onclick=async()=>{
+ const cleared=await window.AltiTelSamples?.clear();
+ refreshSampleStatus(cleared===false?t('Kayıtlar bu oturumdan kaldırıldı. Kalıcı kayıtlar silinemedi.|Cleared from this session only. Saved files could not be deleted.'):'');
+ preview(false);
+};
+if($('sampleFiles'))$('sampleFiles').onchange=async e=>{
+ const files=e.target.files;if(!files||!files.length||!window.AltiTelSamples)return;
+ $('sampleStatus').textContent=t('Sample dosyaları çözülüyor…|Decoding samples…');
+ let res;
+ try{res=await window.AltiTelSamples.loadFiles(files)}
+ catch{e.target.value='';refreshSampleStatus(t('Paket okunamadı.|Could not read this pack.'));return}
+ const warn=res.warnings.filter(x=>!x.includes(' / Session only: ')).map(x=>{
+  const m=x.match(/^(.+?) \/ (.+?): (.*)$/);
+  return m?(en?m[2]:m[1])+': '+m[3]:x;
+ }).join(' · ');
+ refreshSampleStatus(warn);
+ e.target.value='';
+ if(res.loaded)preview(false);
+};
+if($('loadSingleSlot'))$('loadSingleSlot').onclick=()=>$('singleSlotFile').click();
+if($('singleSlotFile'))$('singleSlotFile').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f||!window.AltiTelSamples)return;
+ const slot=$('slotPick').value;
+ $('sampleStatus').textContent=t('Çözülüyor: |Decoding: ')+f.name;
+ try{
+  const data=await window.AltiTelSamples.decodeSample(await f.arrayBuffer());
+  if(!window.AltiTelSamples.assignSlot(slot,data,f.name,false,null,ok=>{if(!ok)refreshSampleStatus()}))throw Error('Invalid audio');
+  refreshSampleStatus();
+  preview(false);
+ }catch{
+  refreshSampleStatus(t('Dosya okunamadı|Could not decode file'));
+ }
+ e.target.value='';
+};
+if(window.AltiTelSamples&&window.AltiTelSamples.restoreFromDB){
+ window.AltiTelSamples.restoreFromDB().then(r=>{if(r&&r.count){refreshSampleStatus();if(liveData||current||worker)preview(false)}});
 }
 if(typeof styles!=='undefined'){
  optionsFor('genre',styles.map(s=>s[0]),17);optionsFor('rootKey',keys,9);
  optionsFor('tempo',[90,100,110,120,130,140],0);
- $('gTone').onchange=$('gVol').oninput=$('pVol').oninput=$('mode').onchange=preview;preview();$('build').onclick=build;
+ if($('trDown'))$('trDown').onclick=()=>transposeCustom(-1);
+ if($('trUp'))$('trUp').onclick=()=>transposeCustom(1);
+ if($('customChords'))$('customChords').oninput=()=>preview(false);
+ $('padWidth').oninput=()=>{$('widthDb').textContent=$('padWidth').value+'%'};
+ $('padWidth').onchange=editRig;$('mode').onchange=()=>preview(false);
+ $('gVol').oninput=$('pVol').oninput=$('dVol').oninput=$('bVol').oninput=()=>preview(true);
+ [['d','dMute','dSolo'],['b','bMute','bSolo'],['g','gMute','gSolo'],['p','pMute','pSolo']].forEach(([k,m,s])=>{
+  $(m).onclick=()=>{chMute[k]=!chMute[k];if(chMute[k])chSolo[k]=false;preview(true)};
+  $(s).onclick=()=>{chSolo[k]=!chSolo[k];if(chSolo[k])chMute[k]=false;preview(true)};
+ });
+ $('buildLive').onclick=buildLive;
+ $('livePlay').onclick=()=>livePlaying?stopLive():requestLive();
+ $('liveStop').onclick=stopLive;
+ window.addEventListener('pagehide',()=>{stopLive();cancelBuild()});
+ $('mVol').oninput=()=>preview(true);
+ $('wavRate').onchange=()=>preview(false);
+ bands.forEach(k=>$('eq_'+k).oninput=()=>preview(true));
+ document.querySelectorAll('[data-mix]').forEach(button=>button.onclick=()=>{
+  mixes[button.dataset.mix].forEach((value,i)=>$('eq_'+bands[i]).value=value);
+  preview(true);
+ });
+ if($('liveSpd'))$('liveSpd').onchange=()=>{if(livePlaying&&liveSources){const spd=+$('liveSpd').value||1;const now=liveCtx.currentTime;
+   if(now>liveStart){liveElapsed+=(now-liveStart)*liveSpeed;liveStart=now}
+   // A very short, already scheduled crossfade must use the same speed on both sides.
+   const changeAt=Math.max(now,handoverTime);
+   if(now>=liveStart)liveElapsed+=Math.max(0,changeAt-Math.max(now,liveStart))*(liveSpeed-spd);
+   liveSpeed=spd;
+   for(const s of [...liveSources,...retiring])s.playbackRate.setValueAtTime(spd,changeAt)}};
+ if($('saveMix'))$('saveMix').onclick=()=>{
+  try{localStorage.setItem('altitel-mix-v3',JSON.stringify({g:+$('genre').value,k:+$('rootKey').value,m:$('mode').value,t:+$('tempo').value,tone:$('gTone').value,dVol:+$('dVol').value,bVol:+$('bVol').value,gVol:+$('gVol').value,pVol:+$('pVol').value,mVol:+$('mVol').value,chMute,chSolo,studio:studioSettings(),rate:+$('wavRate').value}));
+   $('bandState').textContent=t('✓ Mikser ayarı kaydedildi.|✓ Mixer preset saved.');}catch{$('bandState').textContent=t('Ayar kaydedilemedi.|Could not save preset.');}
+ };
+ // Use the new band for first-time listeners. Pre-4.5.1 saved mixes keep their original defaults.
+ setRig(rigs.glass);
+ try{
+  const savedMix=JSON.parse(localStorage.getItem('altitel-mix-v3')||'null');
+  if(savedMix){
+   setRig(rigs.classic);
+   if(savedMix.g>=0&&savedMix.g<styles.length)$('genre').value=savedMix.g;
+   if(savedMix.k>=0&&savedMix.k<12)$('rootKey').value=savedMix.k;
+   if(savedMix.m!=null)$('mode').value=savedMix.m;
+   if(savedMix.t>=0&&savedMix.t<6)$('tempo').value=savedMix.t;
+   setRig([savedMix.tone,savedMix.studio?.bassTouch,savedMix.studio?.kit,savedMix.studio?.pad]);
+   ['dVol','bVol','gVol','pVol','mVol'].forEach(id=>{if(savedMix[id]!=null&&$(id))$(id).value=savedMix[id]});
+   if(Number.isFinite(savedMix.studio?.width))$('padWidth').value=savedMix.studio.width;
+   if(savedMix.studio)bands.forEach(k=>{if(Number.isFinite(savedMix.studio[k]))$('eq_'+k).value=savedMix.studio[k]});
+   if([24000,44100,48000].includes(savedMix.rate))$('wavRate').value=savedMix.rate;
+   if(savedMix.chMute)Object.assign(chMute,savedMix.chMute);
+   if(savedMix.chSolo)Object.assign(chSolo,savedMix.chSolo);
+  }
+ }catch{}
+ document.addEventListener('keydown',e=>{
+  if(e.target?.matches?.('input,select,textarea,button,summary,a'))return;
+  if(e.code==='Space'&&liveData){e.preventDefault();$('livePlay').click()}
+  else if(['1','2','3','4'].includes(e.key)){const id=['dMute','bMute','gMute','pMute'][+e.key-1];$(id)?.click()}
+ });
+ initRig();preview(false);$('build').onclick=()=>{stopLive();build()};
 }else $('bandForm').hidden=true;
 
 </script></html>

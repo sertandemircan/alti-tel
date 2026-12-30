@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101213"><title>Altı Tel · Egzersizler</title>
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png">
+<style>
+*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:740px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+header,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{margin-bottom:12px}header a{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:750;text-decoration:none;font-size:16px}
+nav{padding:4px;background:#202426;border-radius:14px;margin-bottom:12px;gap:3px;flex-wrap:wrap}
+nav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:13px;font-weight:650;padding:8px 6px;border-radius:10px;white-space:nowrap}
+nav a.on{background:#353b3e;color:#fff}
+button,select{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 13px system-ui;min-height:38px;border-radius:11px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--green);color:#11170b;border:0;font-weight:750;min-height:44px;font-size:15px}
+button.lit{background:#27341e;border-color:var(--green);color:var(--green)}
+select{width:100%;font-size:14px;color-scheme:dark;margin-top:4px;padding:0 6px}
+label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.stat{background:#181c1e;border:1px solid #2b3134;border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:21px;color:var(--green)}.stat small{color:var(--dim);font-size:11px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:radial-gradient(ellipse at 50% 0,#242d2f,#171b1d 70%);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;cursor:pointer}
+.card.active{border-color:var(--green)}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#242c2e;color:#cfd7d9}
+.badge.lv-beginner{color:#b7ff9a}.badge.lv-intermediate{color:#9ad8ff}.badge.lv-advanced{color:#ffd08a}.badge.lv-pro{color:#ff9e9e}
+.badge.done{background:#24381a;color:var(--green);border:1px solid #4d7330}
+.desc{margin:4px 0 0;color:#bcc4c7;font-size:13px;line-height:1.45}
+#detail{background:#15191b;border:1px solid #3c4d35;border-radius:20px;padding:16px;margin:14px 0}
+#detail h2{margin:0 0 6px;font-size:20px}
+.notation{font:600 12px monospace;color:#d6f59e;background:#1b2419;border:1px solid #2e4028;border-radius:10px;padding:7px 10px;margin:10px 0}
+pre.tab{font:600 13px/1.38 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0e1112;border:1px solid #2c3336;border-radius:12px;padding:11px;overflow-x:auto;color:#eef4ee;margin:8px 0}
+.tip{font-size:13px;color:#aeb7ba;background:#1c2123;border-radius:10px;padding:9px 11px;margin:8px 0}
+.beats{display:flex;gap:7px;justify-content:center;margin:10px 0}
+.beats i{width:18px;height:18px;border-radius:50%;background:#323a3d}
+.beats i.on{background:var(--green);box-shadow:0 0 12px #c4ff6480}
+.beats i.first.on{background:#ffb76e}
+.tempoRow{display:flex;gap:6px;align-items:center;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.tempoRow b{font-size:32px;min-width:74px;text-align:center;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);margin:8px 0}
+.actionRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actionRow button{flex:1;min-width:120px}
+[hidden]{display:none!important}
+</style>
+<header>
+<a href="index.html">‹ <img src="small.png" width="30" alt=""> Altı Tel</a>
+<button id="lang">EN</button>
+</header>
+<nav>
+<a href="index.html" data-t="Akort / Metronom|Tuner / Metronom"></a>
+<a href="exercises.html" class="on" data-t="Egzersiz|Exercises"></a>
+<a href="theory.html" data-t="Teori|Theory"></a>
+<a href="ear.html" data-t="Kulak|Ear"></a>
+<a href="practice.html" data-t="Plan|Plan"></a>
+<a href="tabs.html" data-t="Tablar|Tabs"></a>
+
+<a href="tonlar.html" data-t="Tonlar|Tones"></a>
+</nav>
+<h1 style="margin:6px 0 4px;font-size:24px" data-t="Gitar Egzersizleri & İlerleme|Guitar Exercises & Progress"></h1>
+<small style="color:var(--dim)" data-t="11 teknik · 4 seviye · Canlı metronom eşlikli TAB ve BPM takibi|11 techniques · 4 levels · Live click-synced TAB & BPM tracking"></small>
+<div class="stats">
+<div class="stat"><b id="stDone">0/0</b><small data-t="Tamamlanan|Completed"></small></div>
+<div class="stat"><b id="stSessions">0</b><small data-t="Çalışma oturumu|Sessions"></small></div>
+<div class="stat"><b id="stAvg">0</b><small data-t="Ort. en iyi BPM|Avg best BPM"></small></div>
+</div>
+<div class="filters">
+<label><span data-t="Teknik|Technique"></span><select id="fTech"></select></label>
+<label><span data-t="Seviye|Level"></span><select id="fLevel"></select></label>
+<label><span data-t="Durum|Status"></span><select id="fStatus"></select></label>
+</div>
+<section id="detail" hidden>
+<div class="row"><h2 id="dTitle"></h2><button id="dClose">×</button></div>
+<div class="badges" id="dBadges"></div>
+<p class="desc" id="dDesc"></p>
+<div class="notation" id="dNotation"></div>
+<pre class="tab" id="dTab"></pre>
+<div class="tip" id="dTip"></div>
+<div class="beats" id="dBeats"></div>
+<div class="tempoRow">
+<button id="bM5">−5</button><button id="bM1">−1</button>
+<b id="curBpm">80</b>
+<button id="bP1">+1</button><button id="bP5">+5</button>
+</div>
+<input type="range" id="bpmRange" min="40" max="200" value="80" aria-label="BPM">
+<div class="row" style="justify-content:center;margin-bottom:8px">
+<button id="sp50">0.5×</button><button id="sp75">0.75×</button><button id="sp100" class="lit">1× Target</button>
+</div>
+<button class="primary" id="playBtn" style="width:100%"></button>
+<div class="actionRow">
+<button id="saveBpm" data-t="En iyi BPM kaydet|Save best BPM"></button>
+<button id="toggleDone"></button>
+</div>
+<small id="progNote" style="display:block;margin-top:8px;color:var(--green)"></small>
+</section>
+<details class="card" id="customBox" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--green)" data-t="＋ Kendi Egzersizini Ekle|＋ Add Custom Exercise"></summary><div style="display:grid;gap:8px;margin-top:10px"><input type="text" id="cxTitle" maxlength="60" placeholder="Ör. Benim Riff / My Riff" style="width:100%;min-height:38px;border-radius:10px;background:#101415;color:#fff;border:1px solid #333c3f;padding:0 9px"><div class="row" style="flex-wrap:wrap"><label><span data-t="Teknik|Technique"></span><select id="cxTech"></select></label><label><span data-t="Seviye|Level"></span><select id="cxLevel"></select></label><label><span data-t="Hedef BPM|Target BPM"></span><input type="number" id="cxBpm" min="40" max="220" value="110" style="width:100%;min-height:38px;border-radius:10px;background:#101415;color:#fff;border:1px solid #333c3f;padding:0 8px;margin-top:4px"></label></div><textarea id="cxTab" rows="6" style="width:100%;font:600 12px monospace;background:#0e1112;color:#eef4ee;border:1px solid #2c3336;border-radius:10px;padding:8px">e|-----------------|
+B|-----------------|
+G|-----------------|
+D|-----2---5-------|
+A|-----2---5-------|
+E|-0-0-0-0-3-0-0-0-|</textarea><button type="button" class="primary" id="cxAdd" data-t="Egzersizi Kaydet|Save Exercise"></button></div></details>
+<div id="list"></div>
+<script src="ios-audio.js"></script>
+<script src="exercises-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DATA=window.ALTITEL_EXERCISES;
+const CX_KEY='altitel-custom-ex-v3';
+let customEx=[];
+try{customEx=JSON.parse(localStorage.getItem(CX_KEY)||'[]')||[]}catch{}
+function allEx(){return [...DATA.EXERCISES,...customEx]}
+function saveCustom(){try{localStorage.setItem(CX_KEY,JSON.stringify(customEx))}catch{}}
+let settings={};
+try{settings=JSON.parse(localStorage.getItem('altitel1'))||{}}catch{}
+let en=!!settings.en;
+let progress={};
+try{progress=JSON.parse(localStorage.getItem('altitel-exercises-v2'))||{}}catch{}
+function saveProgress(){try{localStorage.setItem('altitel-exercises-v2',JSON.stringify(progress))}catch{}}
+function saveLang(){settings.en=en;try{localStorage.setItem('altitel1',JSON.stringify(settings))}catch{}}
+const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
+const tx=obj=>en?obj.en:obj.tr;
+
+let activeEx=null,bpm=80,ctx=null,timer=null,beat=0,nextTime=0,run=0,pendingTimers=[];
+
+function initCustomSelects(){
+ if(!$('cxTech'))return;
+ $('cxTech').replaceChildren(...DATA.TECHNIQUES.map(t=>new Option(en?t.en:t.tr,t.id)));
+ $('cxLevel').replaceChildren(...DATA.LEVELS.map(l=>new Option(en?l.en:l.tr,l.id)));
+}
+function initFilters(){ initCustomSelects();
+ $('fTech').replaceChildren(new Option(tr('Tüm teknikler|All techniques'),'all'),...DATA.TECHNIQUES.map(t=>new Option(en?t.en:t.tr,t.id)));
+ $('fLevel').replaceChildren(new Option(tr('Tüm seviyeler|All levels'),'all'),...DATA.LEVELS.map(l=>new Option(en?l.en:l.tr,l.id)));
+ $('fStatus').replaceChildren(
+  new Option(tr('Tümü|All'),'all'),
+  new Option(tr('Devam eden|In progress'),'open'),
+  new Option(tr('Tamamlanan|Completed'),'done')
+ );
+}
+
+function updateStats(){
+ const done=allEx().filter(e=>progress[e.id]?.done).length;
+ const sessions=Object.values(progress).reduce((s,p)=>s+(p.count||0),0);
+ const bests=Object.values(progress).map(p=>p.bestBpm||0).filter(Boolean);
+ const avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):0;
+ $('stDone').textContent=done+'/'+allEx().length;
+ $('stSessions').textContent=sessions;
+ $('stAvg').textContent=avg;
+}
+
+function renderList(){
+ const ft=$('fTech').value,fl=$('fLevel').value,fs=$('fStatus').value;
+ const items=allEx().filter(e=>{
+  const p=progress[e.id];
+  if(ft!=='all'&&e.technique!==ft)return false;
+  if(fl!=='all'&&e.level!==fl)return false;
+  if(fs==='done'&&!p?.done)return false;
+  if(fs==='open'&&p?.done)return false;
+  return true;
+ });
+ $('list').replaceChildren(...items.map(e=>{
+  const p=progress[e.id]||{};
+  const tech=DATA.TECHNIQUES.find(t=>t.id===e.technique);
+  const lvl=DATA.LEVELS.find(l=>l.id===e.level);
+  const div=document.createElement('article');
+  div.className='card'+(activeEx?.id===e.id?' active':'');
+  const h=document.createElement('h3');
+  h.innerHTML='<span>'+tx(e.title)+'</span><span style="font-size:12px;color:var(--green)">'+(p.bestBpm?p.bestBpm+' / ':'')+e.targetBpm+' BPM</span>';
+  const badges=document.createElement('div');badges.className='badges';
+  badges.innerHTML='<span class="badge">'+(en?tech.en:tech.tr)+'</span><span class="badge lv-'+e.level+'">'+(en?lvl.en:lvl.tr)+'</span><span class="badge">'+e.meter+'</span>'+(p.done?'<span class="badge done">✓ '+tr('Tamamlandı|Done')+'</span>':'');
+  const d=document.createElement('p');d.className='desc';d.textContent=tx(e.desc);
+  div.append(h,badges,d);
+  div.onclick=()=>openEx(e);
+  return div;
+ }));
+ if(!items.length){
+  const empty=document.createElement('p');empty.className='desc';empty.style.textAlign='center';
+  empty.textContent=tr('Bu filtreye uygun egzersiz bulunamadı.|No exercises match this filter.');
+  $('list').append(empty);
+ }
+}
+
+function stopClick(){
+ run++;clearInterval(timer);timer=null;window.ALTITEL_IOS?.releaseWakeLock();
+ pendingTimers.forEach(clearTimeout);pendingTimers=[];
+ $('playBtn').textContent=tr('▶ Metronomla Başlat|▶ Start with Click');
+ [...$('dBeats').children].forEach(el=>el.classList.remove('on'));
+}
+
+async function ensureAudio(){window.ALTITEL_IOS?.enablePlaybackSession();ctx??=new AudioContext();await ctx.resume()}
+function clickSound(time,accent,sub){
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=sub?'sine':'triangle';
+ o.frequency.value=accent?1280:sub?640:880;
+ const peak=accent?.28:sub?.08:.18;
+ g.gain.setValueAtTime(0,time);
+ g.gain.linearRampToValueAtTime(peak,time+.003);
+ g.gain.exponentialRampToValueAtTime(.0001,time+.055);
+ o.connect(g).connect(ctx.destination);
+ o.start(time);o.stop(time+.06);
+}
+function tick(){
+ const token=run,ex=activeEx;if(!ex)return;
+ if(nextTime<ctx.currentTime-.12)nextTime=ctx.currentTime;
+ while(nextTime<ctx.currentTime+.10){
+  const pos=beat,beatDur=60/bpm;
+  clickSound(nextTime,pos===0,false);
+  if(ex.subdiv>1){
+   for(let s=1;s<ex.subdiv;s++)clickSound(nextTime+(s/ex.subdiv)*beatDur,false,true);
+  }
+  const delay=Math.max(0,(nextTime-ctx.currentTime)*1000);
+  const t=setTimeout(()=>{if(run===token)[...$('dBeats').children].forEach((el,i)=>el.classList.toggle('on',i===pos))},delay);
+  pendingTimers.push(t);
+  beat=(beat+1)%ex.beats;
+  nextTime+=beatDur;
+ }
+}
+$('playBtn').onclick=async()=>{
+ if(timer)return stopClick();
+ await ensureAudio();
+ beat=0;nextTime=ctx.currentTime+.03;
+ window.ALTITEL_IOS?.requestWakeLock();timer=setInterval(tick,20);tick();
+ $('playBtn').textContent=tr('■ Durdur|■ Stop');
+ if(activeEx){
+  const p=progress[activeEx.id]??={done:false,bestBpm:0,count:0};
+  p.count++;p.last=new Date().toISOString().slice(0,10);
+  saveProgress();updateStats();updateProgNote();
+ }
+};
+
+function setBpm(v){
+ bpm=Math.max(40,Math.min(200,Math.round(v)));
+ $('curBpm').textContent=bpm;$('bpmRange').value=bpm;
+}
+function updateProgNote(){
+ if(!activeEx)return;
+ const p=progress[activeEx.id]||{};
+ $('toggleDone').textContent=p.done?tr('✓ Tamamlandı (Geri al)|✓ Completed (Undo)'):tr('✓ Tamamlandı işaretle|✓ Mark completed');
+ $('toggleDone').classList.toggle('lit',!!p.done);
+ $('progNote').textContent=tr('En iyi: |Best: ')+(p.bestBpm||'—')+' BPM · '+tr('Hedef: |Target: ')+activeEx.targetBpm+' BPM · '+tr('Oturum: |Sessions: ')+(p.count||0)+(p.last?' · '+p.last:'');
+}
+function openEx(e){
+ stopClick();activeEx=e;
+ $('detail').hidden=false;
+ $('dTitle').textContent=tx(e.title);
+ const tech=DATA.TECHNIQUES.find(t=>t.id===e.technique);
+ const lvl=DATA.LEVELS.find(l=>l.id===e.level);
+ $('dBadges').innerHTML='<span class="badge">'+(en?tech.en:tech.tr)+'</span><span class="badge lv-'+e.level+'">'+(en?lvl.en:lvl.tr)+'</span><span class="badge">'+e.meter+' · '+e.subdiv+' sub</span>';
+ $('dDesc').textContent=tx(e.desc);
+ $('dNotation').textContent=e.notation;
+ $('dTab').textContent=e.tab.join('\n');
+ $('dTip').textContent='💡 '+tx(e.tips);
+ $('dBeats').replaceChildren(...Array.from({length:e.beats},(_,i)=>{const el=document.createElement('i');if(i===0)el.className='first';return el}));
+ setBpm(progress[e.id]?.bestBpm||e.startBpm);
+ updateProgNote();renderList();
+ $('detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderAll(){
+ document.documentElement.lang=en?'en':'tr';
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ $('lang').textContent=en?'TR':'EN';
+ $('playBtn').textContent=timer?tr('■ Durdur|■ Stop'):tr('▶ Metronomla Başlat|▶ Start with Click');
+ initFilters();updateStats();renderList();
+ if(activeEx)openEx(activeEx);
+}
+$('dClose').onclick=()=>{stopClick();activeEx=null;$('detail').hidden=true;renderList()};
+$('bM5').onclick=()=>setBpm(bpm-5);$('bM1').onclick=()=>setBpm(bpm-1);
+$('bP1').onclick=()=>setBpm(bpm+1);$('bP5').onclick=()=>setBpm(bpm+5);
+$('bpmRange').oninput=e=>setBpm(+e.target.value);
+$('sp50').onclick=()=>{if(activeEx)setBpm(activeEx.targetBpm*.5)};
+$('sp75').onclick=()=>{if(activeEx)setBpm(activeEx.targetBpm*.75)};
+$('sp100').onclick=()=>{if(activeEx)setBpm(activeEx.targetBpm)};
+$('saveBpm').onclick=()=>{
+ if(!activeEx)return;
+ const p=progress[activeEx.id]??={done:false,bestBpm:0,count:0};
+ p.bestBpm=Math.max(p.bestBpm||0,bpm);p.last=new Date().toISOString().slice(0,10);
+ saveProgress();updateStats();updateProgNote();renderList();
+};
+$('toggleDone').onclick=()=>{
+ if(!activeEx)return;
+ const p=progress[activeEx.id]??={done:false,bestBpm:0,count:0};
+ p.done=!p.done;if(p.done)p.bestBpm=Math.max(p.bestBpm||0,bpm);
+ saveProgress();updateStats();updateProgNote();renderList();
+};
+$('fTech').onchange=$('fLevel').onchange=$('fStatus').onchange=renderList;
+$('lang').onclick=()=>{en=!en;saveLang();renderAll()};
+window.addEventListener('pagehide',stopClick);
+if($('cxAdd'))$('cxAdd').onclick=()=>{
+ const title=$('cxTitle').value.trim();if(!title)return;
+ const lines=$('cxTab').value.split('\n').map(l=>l.trimEnd()).slice(0,6);
+ while(lines.length<6)lines.push(['e','B','G','D','A','E'][lines.length]+'|----------------|');
+ const target=Math.max(40,Math.min(220,Math.round(+$('cxBpm').value||110)));
+ customEx.push({id:'cx-'+Date.now(),technique:$('cxTech').value,level:$('cxLevel').value,meter:'4/4',subdiv:4,beats:4,startBpm:Math.max(40,target-30),targetBpm:target,title:{tr:title,en:title},desc:{tr:'Kullanıcı tarafından eklenen özel egzersiz.',en:'Custom user-created exercise.'},tips:{tr:'Temiz artikülasyonla yavaş başlayıp hedef BPM’e çık.',en:'Start slow with clean tone and build up to your target BPM.'},notation:'4/4 · Custom TAB',tab:lines});
+ saveCustom();$('cxTitle').value='';$('customBox').open=false;updateStats();renderList();
+};
+renderAll();
+</script></html>

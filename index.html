@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Altı Tel • Tuner</title>
+<title>Altı Tel • Pro Studio</title>
 <meta name="theme-color" content="#101213"><link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
 <style>
-*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:510px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(15px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
-header,.row,nav,.split,footer{display:flex;align-items:center;gap:9px;justify-content:space-between}header{font-size:23px;font-weight:800;letter-spacing:-1px;margin-bottom:16px}header img{width:36px;border-radius:10px}header span{flex:1}
-button,select{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 14px system-ui;min-height:43px;border-radius:13px;padding:0 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button:focus-visible,select:focus-visible{outline:2px solid var(--green)}select{width:100%;font-size:16px;padding:0 6px;color-scheme:dark;margin-top:5px}label,small,footer,summary{color:var(--dim);font-size:12px;letter-spacing:.25px}label{min-width:0;flex:1}
-nav{padding:4px;background:#202426;border-radius:16px;margin-bottom:15px}nav{gap:2px}nav button{padding:0 3px;flex:1;background:none;border:none;color:var(--dim);min-height:37px}
-nav .on,.selected{background:#353b3e;color:white}#panel,.metro{background:radial-gradient(ellipse at 50% 0,#283133,#181c1e 70%);border:1px solid var(--line);border-radius:24px;text-align:center;padding:12px;margin:13px 0}
+*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:540px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+header,.row,nav,.split,footer{display:flex;align-items:center;gap:9px;justify-content:space-between}header{font-size:23px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}header img{width:36px;border-radius:10px}header span{flex:1}
+button,select{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 14px system-ui;min-height:43px;border-radius:13px;padding:0 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button:focus-visible,select:focus-visible{outline:2px solid var(--green)}select{width:100%;font-size:15px;padding:0 6px;color-scheme:dark;margin-top:5px}label,small,footer,summary{color:var(--dim);font-size:12px;letter-spacing:.25px}label{min-width:0;flex:1}
+nav{padding:4px;background:#202426;border-radius:16px;margin-bottom:12px;gap:3px;flex-wrap:wrap}
+nav button,nav a{padding:0 8px;flex:1 1 auto;background:none;border:none;color:var(--dim);min-height:36px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;font-weight:650;border-radius:12px;white-space:nowrap}
+nav .on,.selected{background:#353b3e;color:white}
+nav a.accent{color:var(--green)}
+.quickRow{display:flex;gap:8px;margin-bottom:13px}
+.quickRow a{flex:1;display:flex;justify-content:space-between;align-items:center;padding:10px 13px;background:#1d2720;color:#c4ff64;border:1px solid #2e4030;border-radius:13px;text-decoration:none;font-weight:700;font-size:13px}
+.quickRow a.alt{background:#1c2128;color:#b8d7ff;border-color:#2c3a4c}
+#panel,.metro{background:radial-gradient(ellipse at 50% 0,#283133,#181c1e 70%);border:1px solid var(--line);border-radius:24px;text-align:center;padding:14px;margin:13px 0}
 #panel button,.split button{padding:0 10px;font-size:12px;min-height:35px;border-radius:10px}#panel label{flex:none}#ref{margin:0;width:auto;font-size:14px;min-height:35px}
 #display{position:relative;height:clamp(180px,26vh,225px);margin:3px auto;width:100%}svg{width:100%;height:100%;overflow:visible}#needle{transition:transform .09s linear;transform-origin:175px 202px}
 #reading{position:absolute;bottom:0;left:0;right:0;pointer-events:none}#note{font-size:65px;line-height:1.07;font-weight:750;letter-spacing:-3px;text-shadow:0 0 15px #161b1e}#note sub{font-size:28px;vertical-align:baseline;color:var(--dim);margin-left:4px}
@@ -16,13 +22,51 @@ nav .on,.selected{background:#353b3e;color:white}#panel,.metro{background:radial
 #strings{display:flex;gap:5px;margin:9px 0 13px}#strings button{flex:1;padding:8px 0;min-width:0;font-size:clamp(14px,4.4vw,19px)}#strings small{display:block;font-weight:500;margin-bottom:3px}
 .lit,#strings .lit{background:#27341e;border-color:var(--green);color:var(--green)}
 .primary{background:var(--green);font-size:17px;border:0;min-height:53px;width:100%;color:#12170c;font-weight:750;border-radius:16px}
-#tone{margin-top:9px;width:100%}footer{justify-content:center;flex-wrap:wrap;font-size:11px;margin-top:18px}details{margin-top:15px;line-height:1.6;color:#c4cacd;font-size:14px}summary{cursor:pointer;text-align:center}#bpm{font-size:82px;font-weight:750;letter-spacing:-4px}input{width:100%;accent-color:var(--green);margin:19px 0}#dots{display:flex;gap:7px;justify-content:center;margin:25px auto}#dots i{width:23px;background:#434a4d;height:23px;border-radius:50%}#dots .beat{background:var(--green);box-shadow:0 0 15px #c4ff6470}#dots .beat:first-child{background:#ffb76e}#tap{width:100%;margin:14px 0;font-size:18px;min-height:70px}
-[hidden]{display:none!important}@media(max-height:700px){header{margin-bottom:7px}nav{margin-bottom:6px}#display{height:161px}#note{font-size:48px}#panel{margin:7px 0;padding:7px}}
-#dots{margin:9px auto 5px;gap:4px}#dots button{flex:1;min-width:0;max-width:52px;padding:0;font-size:12px;border-radius:9px;color:#c6cdd0}#dots button span{display:block;font-weight:700;font-size:12px}#dots button[data-level="3"]{color:#ffbc78;border-color:#99643c}#dots button[data-level="0"]{color:#92999a;background:#121617}#dots button.beat{background:var(--green);color:#101213}#dots button.beat[data-level="3"]{background:#ffb76e}#previewClick{align-self:end;color:var(--green)}#soundRow{margin-top:9px}#clickVoice{padding:0 4px}#tap{min-height:48px}
+#tone{margin-top:9px;width:100%}footer{justify-content:center;flex-wrap:wrap;font-size:11px;margin-top:18px}details{margin-top:13px;line-height:1.6;color:#c4cacd;font-size:14px}summary{cursor:pointer;text-align:center}
+#bpm{font-size:78px;line-height:1.05;font-weight:750;letter-spacing:-4px}input[type=range]{width:100%;accent-color:var(--green);margin:14px 0}
+#dots{display:flex;gap:4px;justify-content:center;margin:9px auto 5px;flex-wrap:wrap}
+#dots button{flex:1;min-width:30px;max-width:52px;padding:0;font-size:12px;border-radius:9px;color:#c6cdd0;min-height:46px}
+#dots button span{display:block;font-weight:700;font-size:11px}
+#dots button[data-level="3"]{color:#ffbc78;border-color:#99643c}
+#dots button[data-level="0"]{color:#92999a;background:#121617}
+#dots button.beat{background:var(--green);color:#101213;box-shadow:0 0 15px #c4ff6465}
+#dots button.beat[data-level="3"]{background:#ffb76e;box-shadow:0 0 15px #ffb76e70}
+#dots.muted-bar button{opacity:.38}
+#metroMeta{display:flex;justify-content:center;gap:12px;margin:4px 0 8px;font-size:12px;color:#c4ff64;min-height:16px}
+#subRow{margin-top:8px;align-items:flex-end}
+#subRow label{text-align:left}
+#soundRow{margin-top:9px;text-align:left}
+#clickVoice{padding:0 4px}#previewClick{align-self:end;color:var(--green)}
+#tap{width:100%;margin:12px 0;font-size:17px;min-height:48px}
+.trainerBox{background:#121618;border:1px solid #2a3134;border-radius:14px;padding:10px 12px;margin-top:10px;text-align:left}
+.trainerBox summary{text-align:left;color:#d2dad7;font-weight:650;font-size:13px;padding:2px 0}
+.trainerGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.trainerGrid label{font-size:11px}
+.trainerGrid input[type=number],.trainerGrid select{width:100%;min-height:36px;padding:4px 8px;font-size:14px;border-radius:9px;background:#1c2022;color:#f6f7f1;border:1px solid var(--line);margin-top:4px}
+.metroBtns{display:flex;gap:6px;align-items:center}
+.metroBtns button{min-height:40px;padding:0 11px;font-size:13px}
+.subDot{display:flex;justify-content:center;gap:6px;margin:4px 0 8px;min-height:8px}
+.subDot i{width:7px;height:7px;border-radius:50%;background:#3a4245;transition:background .04s}
+.subDot i.on{background:var(--green);box-shadow:0 0 8px #c4ff6488}
+.presetRow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
+.presetRow button{min-height:30px;padding:0 9px;font-size:11px;border-radius:9px;background:#181d1f;color:#c9d3d0;border-color:#2d3538}
+[hidden]{display:none!important}@media(max-height:700px){header{margin-bottom:7px}nav{margin-bottom:6px}#display{height:161px}#note{font-size:48px}#panel{margin:7px 0;padding:7px}#bpm{font-size:62px}}
 </style>
 <header><img src="logo.svg" alt=""><span>Altı Tel</span><button id="lang">EN</button><button id="help" aria-label="Help">?</button></header>
-<nav><button id="tuneTab" class="on" data-t="Akort|Tuner"></button><button id="metroTab" data-t="Metronom|Metronome"></button><a href="tabs.html" style="color:#fff;text-decoration:none;text-align:center;font-weight:650;font-size:14px;flex:1" data-t="Tablar|Tabs"></a></nav>
-<a href="tabs.html#backing" style="display:flex;justify-content:space-between;padding:11px 15px;background:#222b23;color:#c4ff64;border-radius:13px;margin-bottom:14px;text-decoration:none;font-weight:700"><span>▷  Backing Track</span><span>→</span></a>
+<nav>
+<button id="tuneTab" class="on" data-t="Akort|Tuner"></button>
+<button id="metroTab" data-t="Metronom|Metronome"></button>
+<a href="exercises.html" data-t="Egzersiz|Exercises"></a>
+<a href="theory.html" data-t="Teori|Theory"></a>
+<a href="ear.html" data-t="Kulak|Ear"></a>
+<a href="practice.html" data-t="Plan|Plan"></a>
+
+<a href="tabs.html" data-t="Tablar|Tabs"></a>
+</nav>
+<div class="quickRow">
+<a href="tabs.html#backing"><span>▷ Backing Track</span><span>→</span></a>
+<a class="alt" href="exercises.html"><span data-t="♪ Günlük Egzersiz|♪ Daily Drills"></span><span>→</span></a>
+</div>
 <main id="tuning">
 <div class="row"><label><span data-t="Enstrüman|Instrument"></span><select id="instrument"></select></label><label><span data-t="Düzen|Tuning"></span><select id="preset"></select></label></div>
 <div id="panel"><div class="row"><div><button id="analog" data-t="İbre|Needle"></button> <button id="strobe">Strobe</button></div><label>A4 <select id="ref"></select></label></div>
@@ -32,23 +76,44 @@ nav .on,.selected{background:#353b3e;color:white}#panel,.metro{background:radial
 <div id="manual"><div class="split"><small id="order"></small><button id="auto" data-t="Otomatik|Auto"></button></div><div id="strings"></div></div>
 <button id="mic" class="primary"></button><button id="tone"></button>
 </main>
-<main id="metronome" hidden><div class="metro"><div id="dots"></div><small data-t="Vurguyu değiştirmek için vuruşa dokun|Tap a beat to change its accent"></small><div class="row"><button id="minus">−1</button><div><div id="bpm"></div><small>BPM</small></div><button id="plus">+1</button></div>
+<main id="metronome" hidden><div class="metro">
+<div id="dots"></div>
+<div class="subDot" id="subDots"></div>
+<div id="metroMeta"><span id="barCount"></span><span id="trainerState"></span></div>
+<small data-t="Vurguyu değiştirmek için vuruşa dokun|Tap a beat to change its accent"></small>
+<div class="row" style="margin-top:8px"><div class="metroBtns"><button id="minus5">−5</button><button id="minus">−1</button></div><div><div id="bpm"></div><small>BPM</small></div><div class="metroBtns"><button id="plus">+1</button><button id="plus5">+5</button></div></div>
 <input aria-label="BPM" id="tempo" type="range" min="30" max="250" value="100">
-<div class="row"><label><span data-t="Ölçü|Meter"></span><select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option></select></label><label><span data-t="Ses|Volume"></span> <span aria-hidden="true" id="volumePct">55%</span><input type="range" min="0" max="100" value="55" id="volume"></label></div>
+<div class="row" style="text-align:left"><label><span data-t="Ölçü|Meter"></span><select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>5/8</option><option>6/8</option><option>7/8</option><option>7/4</option><option>9/8</option><option>11/8</option><option>12/8</option></select></label><label><span data-t="Ses|Volume"></span> <span aria-hidden="true" id="volumePct">55%</span><input type="range" min="0" max="100" value="55" id="volume" style="margin:10px 0 6px"></label></div>
+<div class="row" id="subRow"><label><span data-t="Bölüntü|Subdivision"></span><select id="subdiv"><option value="1" data-t="Dörtlük (1)|Quarter (1)"></option><option value="2" data-t="Sekizlik (2)|Eighths (2)"></option><option value="3" data-t="Üçleme (3)|Triplets (3)"></option><option value="4" data-t="Onaltılık (4)|Sixteenths (4)"></option><option value="swing" data-t="Swing sekizlik|Swing 8ths"></option><option value="5" data-t="Beşleme (5)|Quintuplets (5)"></option></select></label><label><span data-t="Alt vuruş sesi|Sub volume"></span> <span id="subPct">45%</span><input type="range" min="0" max="100" value="45" id="subVol" style="margin:10px 0 6px"></label></div>
 <div class="row" id="soundRow"><label><span data-t="Metronom sesi|Click sound"></span><select id="clickVoice"></select></label><button id="previewClick" data-t="▷ Dinle|▷ Preview"></button></div>
+<label style="display:flex;align-items:center;gap:9px;text-align:left;min-height:42px;font-size:14px;cursor:pointer"><input type="checkbox" id="stageClick" style="width:20px;height:20px;margin:0;accent-color:var(--green)"><span data-t="Sahne modu · +4 dB giriş kazancı|Stage mode · +4 dB input gain"></span></label>
+<details class="trainerBox">
+<summary data-t="⏱ Pro Çalışma Araçları (Count-in · Gap · Tempo Artırıcı)|⏱ Pro Trainers (Count-in · Gap · Speed Trainer)"></summary>
+<div class="trainerGrid">
+<label><span data-t="Giriş sayımı (ölçü)|Count-in (bars)"></span><select id="countIn"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+<label><span data-t="Gap Trainer (Çal / Sessiz)|Gap Trainer (Play / Mute)"></span><select id="gapMode"><option value="0" data-t="Kapalı|Off"></option><option value="3:1">3 / 1</option><option value="4:1">4 / 1</option><option value="2:2">2 / 2</option><option value="4:4">4 / 4</option></select></label>
+<label><span data-t="Her kaç ölçüde artır|Speed up every (bars)"></span><select id="incBars"><option value="0" data-t="Kapalı|Off"></option><option value="2">2</option><option value="4">4</option><option value="8">8</option><option value="16">16</option></select></label>
+<label><span data-t="Artış miktarı (BPM)|Step (+BPM)"></span><select id="incStep"><option value="1">+1</option><option value="2">+2</option><option value="5">+5</option><option value="10">+10</option></select></label>
+<label style="grid-column:1/-1"><span data-t="Hedef maksimum BPM|Target max BPM"></span><input id="incMax" type="number" min="40" max="250" value="180"></label>
+</div>
+</details>
+<div class="presetRow" id="metroPresets"><button type="button" data-p="120,4/4,1,0">Rock 120</button><button type="button" data-p="90,4/4,swing,0">Blues 90</button><button type="button" data-p="140,4/4,3,0">Jazz 140</button><button type="button" data-p="160,4/4,4,0">Metal 160</button><button type="button" data-p="115,7/8,1,0">7/8 Prog</button></div>
 <button id="tap">Tap tempo</button><button id="play" class="primary"></button><p><small id="unit"></small></p></div></main>
 <details id="guide"><summary data-t="Kullanım ve ana ekrana ekleme|How to use and install"></summary><div id="tips"></div></details>
-<footer>Developed by Sertan Demircan · v1.6.2 <span id="offline"></span></footer>
+<footer>Developed by Sertan Demircan · v4.5.1 <span id="offline"></span></footer>
+<script src="ios-audio.js"></script>
 <script src="pitch.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let settings={};
 try{settings=JSON.parse(localStorage.getItem('altitel1'))||{}}catch{}
-let {en=false,inst=0,preset=0,a=440,stro=false,bpm=100,meter='4/4'}=settings;
+let {en=false,inst=0,preset=0,a=440,stro=false,bpm=100,meter='4/4',subdiv='1',subVol=45}=settings;
 const voices=[["Klasik|Classic", 1.614, [[880, 88, 1, 0]]], ["Ahşap blok|Woodblock", 1.27, [[645, 36, 0.86, 82], [1295, 58, 0.37, 0], [2200, 135, 0.26, 0], [-1, 340, 0.29, 0]]], ["Baget|Sticks", 1.17, [[1190, 94, 0.65, 50], [2400, 110, 0.65, 0], [3730, 182, 0.45, 0], [-1, 168, 0.84, 0]]], ["Rimshot", 1.21, [[405, 47, 0.73, 92], [830, 68, 0.5, 0], [1660, 44, 0.29, 0], [-1, 75, 0.55, 0]]], ["Kapalı hi-hat|Closed hi-hat", 1.09, [[-2, 46, 0.8, 0], [4700, 75, 0.14, 0], [5871, 55, 0.19, 0], [6430, 70, 0.16, 0]]], ["Trampet|Snare", 1.16, [[193, 25, 0.8, 100], [321, 41, 0.46, 0], [-1, 25, 0.78, 0], [-2, 52, 0.26, 0]]], ["Kick", 1.36, [[68, 21, 0.94, 197], [136, 34, 0.4, 191], [-1, 200, 0.22, 0]]], ["Cowbell", 1.22, [[540, 19, 0.72, 0], [804, 26, 0.66, 0], [1610, 82, 0.21, 0], [-1, 120, 0.16, 0]]], ["Çan|Bell", 1.33, [[1120, 16, 0.56, 0], [1685, 24, 0.34, 0], [2780, 36, 0.19, 0]]], ["Bongo", 1.39, [[311, 28, 0.83, 120], [489, 45, 0.38, 82], [-1, 149, 0.3, 0]]], ["Marakas|Shaker", 1.14, [[-2, 26, 0.53, 0], [-1, 58, 0.57, 0]]], ["Dijital|Digital", 1.25, [[1420, 68, 0.68, 0], [2840, 73, 0.37, 0], [4260, 84, 0.17, 0]]], ["Yumuşak|Soft", 1.5, [[494, 32, 0.85, 0], [988, 72, 0.1, 0]]]];
 let clickVoice=voices[settings.clickVoice]&&Number.isInteger(settings.clickVoice)?settings.clickVoice:0;
-const levels=Array.from({length:9},(_,i)=>[0,1,2,3].includes(settings.levels?.[i])?settings.levels[i]:(i?2:3));
+const levels=Array.from({length:12},(_,i)=>[0,1,2,3].includes(settings.levels?.[i])?settings.levels[i]:(i?2:3));
 let metroVolume=Number.isInteger(settings.metroVolume)?Math.max(0,Math.min(100,settings.metroVolume)):55;
+subVol=Number.isInteger(subVol)?Math.max(0,Math.min(100,subVol)):45;
+if(!['1','2','3','4','swing','5'].includes(String(subdiv)))subdiv='1';
 $('volume').value=metroVolume;
 $('volumePct').textContent=metroVolume+'%';
 $('volume').oninput=()=>{
@@ -56,13 +121,35 @@ $('volume').oninput=()=>{
  $('volumePct').textContent=metroVolume+'%';
  save();
 };
-function clickGain(level){return metroVolume*.0098*[0,.42,.81,1][level]}
-function save(){try{localStorage.setItem('altitel1',JSON.stringify({en,inst,preset,a,stro,bpm,meter,clickVoice,levels,metroVolume}))}catch{}}
+if($('subVol')){
+ $('subVol').value=subVol;
+ $('subPct').textContent=subVol+'%';
+ $('subVol').oninput=()=>{
+  subVol=Number($('subVol').value);
+  $('subPct').textContent=subVol+'%';
+  save();
+ };
+}
+let stageClick=settings.stageClick===true;
+$('stageClick').checked=stageClick;
+$('stageClick').onchange=()=>{stageClick=$('stageClick').checked;save()};
+function clickLevel(){return metroVolume*.0098*(stageClick?10**(.2):1)}
+function clickGain(level){return clickLevel()*[0,.42,.81,1][level]}
+function subClickGain(){return clickLevel()*(subVol/100)*.58}
+function subdivisionOffsets(kind){
+ if(kind==='2')return [0,.5];
+ if(kind==='3')return [0,1/3,2/3];
+ if(kind==='4')return [0,.25,.5,.75];
+ if(kind==='swing')return [0,2/3];
+ if(kind==='5')return [0,.2,.4,.6,.8];
+ return [0];
+}
+function save(){try{localStorage.setItem('altitel1',JSON.stringify({en,inst,preset,a,stro,bpm,meter,clickVoice,levels,metroVolume,stageClick,subdiv,subVol,countIn:$('countIn')?.value||'0',gapMode:$('gapMode')?.value||'0',incBars:$('incBars')?.value||'0',incStep:$('incStep')?.value||'2',incMax:$('incMax')?.value||'180'}))}catch{}}
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 const instruments=['Gitar|Guitar','Bas gitar|Bass','Ukulele','Bağlama','Kromatik|Chromatic'];
 const notes=()=>banks[inst][preset].slice(1);
 const nameOf=m=>('C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ')[m%12])+ (Math.floor(m/12)-1);
-let lock=null,target=40,historyHz=[],stream,ctx,timer,osc,miss=0,offline=false,session=0;
+let lock=null,target=40,historyHz=[],stream,ctx,masterBus,timer,osc,miss=0,offline=false,session=0;
 function options(id,names,value){
  $(id).replaceChildren(...names.map((s,i)=>new Option(tr(s),i)));$(id).value=value;
 }
@@ -75,8 +162,14 @@ function render(){
  $('preset').disabled=inst===4;$('manual').hidden=inst===4;
  $('order').textContent=inst===3?tr('Tel grubu · Üstten alta|Course · Top to bottom'):tr('Tel seç · Elle sabitle|Tap a string to lock');
  $('guide').querySelector('summary').title='Altı Tel';
- $('tips').innerHTML=tr('<p>Mikrofona izin ver. Diğer telleri susturup tek tel çal. Gösterilen nota hedef, soldaki Hz ölçümdür. Tel çok bozuksa elle seç ve oktavı doğrula. ±3 cent yeşil onay verir. Strobe bantları pes seste sola, tizde sağa kayar. Referans sesini dinlemek mikrofonu kapatır.</p><p>Bağlamada grupları ayrı ayrı çal. Oktav telleri için Kromatik seç. Ses yalnızca cihazda işlenir. Arka plana geçince ses durur.</p><p>iPhone: Safari → Paylaş → Ana Ekrana Ekle. Android: Chrome → ⋮ → Ana ekrana ekle. İlk açılışta çevrimdışı onayını bekle.</p>|<p>Allow microphone access. Mute other strings and play one open string. The note is your target. The first Hz value is measured. Lock a string and check its octave before large adjustments. ±3 cents is in tune. Strobe stripes move left when flat and right when sharp. Reference playback stops the mic.</p><p>Play one bağlama course at a time. Use Chromatic for octave strings. Audio stays on this device and stops in the background.</p><p>iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Add to Home screen. Wait for offline readiness on first launch.</p>');
+ $('tips').innerHTML=tr('<p>Mikrofona izin ver. Diğer telleri susturup tek tel çal. Gösterilen nota hedef, soldaki Hz ölçümdür. Tel çok bozuksa elle seç ve oktavı doğrula. ±3 cent yeşil onay verir. Strobe bantları pes seste sola, tizde sağa kayar. Referans sesini dinlemek mikrofonu kapatır.</p><p>Metronomda her vuruşa dokunarak aksan (f / mf / p / sessiz) ayarlayabilir, alt bölüntüleri, Gap Trainer ve tempo artırıcıyı kullanabilirsin. Egzersizler ve Teori sekmeleri çevrimdışı çalışır.</p><p>iPhone: Safari → Paylaş → Ana Ekrana Ekle. Android: Chrome → ⋮ → Ana ekrana ekle. İlk açılışta çevrimdışı onayını bekle.</p>|<p>Allow microphone access. Mute other strings and play one open string. The note is your target. The first Hz value is measured. Lock a string and check its octave before large adjustments. ±3 cents is in tune. Strobe stripes move left when flat and right when sharp. Reference playback stops the mic.</p><p>In the Metronome, tap any beat to cycle accents (f / mf / p / mute) and use subdivisions, Gap Trainer, and Speed Trainer. Exercises and Theory work fully offline.</p><p>iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Add to Home screen. Wait for offline readiness on first launch.</p>');
  $('ref').value=a;$('meter').value=meter;$('tempo').value=bpm;
+ if($('subdiv'))$('subdiv').value=subdiv;
+ if($('countIn')&&settings.countIn)$('countIn').value=settings.countIn;
+ if($('gapMode')&&settings.gapMode)$('gapMode').value=settings.gapMode;
+ if($('incBars')&&settings.incBars)$('incBars').value=settings.incBars;
+ if($('incStep')&&settings.incStep)$('incStep').value=settings.incStep;
+ if($('incMax')&&settings.incMax)$('incMax').value=settings.incMax;
  $('offline').textContent=offline?tr('✓ Çevrimdışı hazır|✓ Offline ready'):'';
  mode(stro);choose(lock);updateMetro();save();
 }
@@ -132,7 +225,24 @@ function measure(f){
  drift=Math.abs(c)<.5?0:Math.max(-135,Math.min(135,c*5));$('band').style.opacity=1;
  if(stro&&!frame)frame=requestAnimationFrame(animate);
 }
-async function audio(){ctx??=new AudioContext();await ctx.resume()}
+async function audio(){
+ window.ALTITEL_IOS?.enablePlaybackSession();
+ ctx??=new AudioContext();
+ if(!masterBus&&typeof ctx.createDynamicsCompressor==='function'){
+  const comp=ctx.createDynamicsCompressor();
+  comp.threshold.value=-10;comp.knee.value=12;comp.ratio.value=8;comp.attack.value=.002;comp.release.value=.09;
+  if(ctx.createWaveShaper){
+   const safety=ctx.createWaveShaper();
+   safety.curve=Float32Array.from({length:4097},(_,i)=>{
+    const v=i/2048-1,a=Math.abs(v);
+    return a<=.82?v:Math.sign(v)*(.82+.145*Math.tanh((a-.82)/.145));
+   });
+   comp.connect(safety);safety.connect(ctx.destination);
+  }else comp.connect(ctx.destination);
+  masterBus=comp;
+ }
+ await ctx.resume();
+}
 function stop(){
  session++;clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;
  if(osc){osc.stop();osc=null}
@@ -166,7 +276,7 @@ $('tone').onclick=async()=>{
  $('hint').textContent=nameOf(target)+tr(' · Referans sesi| · Reference tone');
  osc.onended=()=>{if(session===key){osc=null;reset()}};
 };
-let clock=null,beat=0,nextTime=0,taps=[],run=0,pending=new Set();
+let clock=null,beat=0,bar=0,nextTime=0,taps=[],run=0,pending=new Set(),pendingTimers=[];
 const clickCache=new Map();
 function clickFrames(id,accent,rate){
  const [,ratio,layers]=voices[id],frames=new Float32Array(Math.ceil(rate*.2));
@@ -185,7 +295,6 @@ function clickFrames(id,accent,rate){
   frames[i]=sample*Math.min(1,t*(id===10?95:1100),(.2-t)*120);
   peak=Math.max(peak,Math.abs(frames[i]));
  }
- // Round the transients and lift the body of the click before matching levels.
  const drive=2.6/peak;
  peak=0;
  for(let i=0;i<frames.length;i++){
@@ -196,18 +305,25 @@ function clickFrames(id,accent,rate){
  const scale=Math.min(.93/peak,.185/Math.sqrt(energy/frames.length));
  return frames.map(x=>x*scale);
 }
-function metClick(level,time){
- if(!level)return;
- const key=clickVoice*2+Number(level===3);
+function ensureClickBuffer(voiceId,isAccent){
+ const key=voiceId*2+Number(isAccent);
  if(!clickCache.has(key)){
-  const samples=clickFrames(clickVoice,level===3,ctx.sampleRate);
+  const samples=clickFrames(voiceId,isAccent,ctx.sampleRate);
   const buffer=ctx.createBuffer(1,samples.length,ctx.sampleRate);
   buffer.getChannelData(0).set(samples);clickCache.set(key,buffer);
  }
+ return clickCache.get(key);
+}
+function playClickBuffer(voiceId,isAccent,gainVal,time){
+ if(gainVal<=0.0001)return;
  const o=ctx.createBufferSource(),g=ctx.createGain();
- o.buffer=clickCache.get(key);g.gain.value=clickGain(level);
- o.connect(g).connect(ctx.destination);pending.add(o);
+ o.buffer=ensureClickBuffer(voiceId,isAccent);g.gain.value=gainVal;
+ o.connect(g).connect(masterBus||ctx.destination);pending.add(o);
  o.onended=()=>pending.delete(o);o.start(time);
+}
+function metClick(level,time){
+ if(!level)return;
+ playClickBuffer(clickVoice,level===3,clickGain(level),time);
 }
 async function previewClick(){
  if(clock)return;
@@ -215,7 +331,12 @@ async function previewClick(){
  pending.forEach(o=>o.stop());pending.clear();
  metClick(3,ctx.currentTime+.015);metClick(2,ctx.currentTime+.31);
 }
-
+function drawSubDots(){
+ const el=$('subDots');if(!el||!el.replaceChildren)return;
+ const offs=subdivisionOffsets(subdiv);
+ if(offs.length<=1){el.replaceChildren();return}
+ el.replaceChildren(...offs.map(()=>{const i=document.createElement('i');return i}));
+}
 function updateMetro(){
  $('bpm').textContent=bpm;$('tempo').value=bpm;
  $('play').textContent=tr(clock?'■  Durdur|■  Stop':'▶  Başlat|▶  Start');
@@ -234,26 +355,79 @@ function updateMetro(){
   b.setAttribute('data-level',l);b.title=tr(['Sessiz|Muted','Hafif|Soft','Normal','Güçlü|Strong'][l]);
   b.setAttribute('aria-label',(i+1)+' · '+b.title);
  });
+ drawSubDots();
+}
+function isGapMuted(barIndex,countInBars){
+ if(barIndex<countInBars)return false;
+ const gm=$('gapMode')?.value||'0';
+ if(gm==='0')return false;
+ const [playB,muteB]=gm.split(':').map(Number);
+ const cycle=(barIndex-countInBars)%(playB+muteB);
+ return cycle>=playB;
 }
 function tick(){
  const token=run;
+ const beatsInBar=parseInt(meter);
+ const countInBars=Number($('countIn')?.value||0);
+ const incBars=Number($('incBars')?.value||0);
+ const incStep=Number($('incStep')?.value||2);
+ const incMax=Math.max(40,Math.min(250,Number($('incMax')?.value||180)));
  if(nextTime<ctx.currentTime-.12)nextTime=ctx.currentTime;
  while(nextTime<ctx.currentTime+.10){
-  const pos=beat,delay=(nextTime-ctx.currentTime)*1000;
-  metClick(levels[pos],nextTime);
-  setTimeout(()=>{if(run===token)[...$('dots').children].forEach((el,i)=>el.classList.toggle('beat',i===pos))},Math.max(0,delay));
-  beat=(beat+1)%parseInt(meter);nextTime+=60/bpm;
+  const pos=beat,curBar=bar,delay=(nextTime-ctx.currentTime)*1000;
+  const inCount=curBar<countInBars;
+  const mutedBar=isGapMuted(curBar,countInBars);
+  const beatDur=60/bpm;
+  if(!mutedBar){
+   const lvl=inCount?(pos===0?3:2):levels[pos];
+   metClick(lvl,nextTime);
+   if(!inCount){
+    const offs=subdivisionOffsets(subdiv);
+    const sg=subClickGain();
+    for(let s=1;s<offs.length;s++){
+     const st=nextTime+offs[s]*beatDur;
+     playClickBuffer(clickVoice===4?10:4,false,sg,st);
+     const sd=Math.max(0,(st-ctx.currentTime)*1000);
+     const tSub=setTimeout(()=>{if(run===token&&$('subDots')?.children){[...$('subDots').children].forEach((el,idx)=>el.classList.toggle('on',idx===s))}},sd);
+     pendingTimers.push(tSub);
+    }
+   }
+  }
+  const tVis=setTimeout(()=>{
+   if(run!==token)return;
+   [...$('dots').children].forEach((el,i)=>el.classList.toggle('beat',i===pos));
+   $('dots').classList?.toggle('muted-bar',mutedBar);
+   if($('subDots')?.children)[...$('subDots').children].forEach((el,idx)=>el.classList.toggle('on',idx===0&&!mutedBar));
+   if($('barCount'))$('barCount').textContent=inCount?tr('Giriş |Count-in ')+(curBar+1)+'/'+countInBars:tr('Ölçü |Bar ')+(curBar-countInBars+1);
+   if($('trainerState'))$('trainerState').textContent=mutedBar?tr('🔇 Sessiz ölçü|🔇 Gap mute'):'';
+  },Math.max(0,delay));
+  pendingTimers.push(tVis);
+  beat=(beat+1)%beatsInBar;
+  if(beat===0){
+   bar++;
+   const realBars=bar-countInBars;
+   if(incBars>0&&realBars>0&&realBars%incBars===0&&bpm<incMax){
+    bpm=Math.min(incMax,bpm+incStep);
+    $('bpm').textContent=bpm;$('tempo').value=bpm;save();
+   }
+  }
+  nextTime+=beatDur;
  }
 }
 function stopMetro(){
- run++;clearInterval(clock);clock=null;
- pending.forEach(o=>o.stop());pending.clear();
- $('dots').replaceChildren();updateMetro();
+ run++;clearInterval(clock);clock=null;window.ALTITEL_IOS?.releaseWakeLock();
+ pendingTimers.forEach(clearTimeout);pendingTimers=[];
+ pending.forEach(o=>{try{o.stop()}catch{}});pending.clear();
+ $('dots').replaceChildren();
+ $('dots').classList?.toggle('muted-bar',false);
+ if($('barCount'))$('barCount').textContent='';
+ if($('trainerState'))$('trainerState').textContent='';
+ updateMetro();
 }
 $('play').onclick=async()=>{
  if(clock)return stopMetro();
  stop();const key=session;await audio();if(key!==session)return;
- pending.forEach(o=>o.stop());pending.clear();beat=0;nextTime=ctx.currentTime+.03;clock=setInterval(tick,25);tick();updateMetro();
+ pending.forEach(o=>{try{o.stop()}catch{}});pending.clear();beat=0;bar=0;nextTime=ctx.currentTime+.03;window.ALTITEL_IOS?.requestWakeLock();clock=setInterval(tick,20);tick();updateMetro();
 };
 function tempo(n){bpm=Math.max(30,Math.min(250,Math.round(n)));updateMetro();save()}
 $('tap').onclick=()=>{
@@ -262,10 +436,13 @@ $('tap').onclick=()=>{
  if(taps.length>1)tempo(60000*(taps.length-1)/(now-taps[0]));
 };
 $('minus').onclick=()=>tempo(bpm-1);$('plus').onclick=()=>tempo(bpm+1);
+if($('minus5'))$('minus5').onclick=()=>tempo(bpm-5);
+if($('plus5'))$('plus5').onclick=()=>tempo(bpm+5);
 $('tempo').oninput=e=>tempo(+e.target.value);
+if($('subdiv'))$('subdiv').onchange=e=>{subdiv=e.target.value;drawSubDots();save()};
 $('clickVoice').onchange=e=>{clickVoice=Number(e.target.value);save();if(!clock)previewClick()};
 $('previewClick').onclick=previewClick;
-$('meter').onchange=e=>{meter=e.target.value;beat=0;updateMetro();save()};
+$('meter').onchange=e=>{meter=e.target.value;beat=0;bar=0;updateMetro();save()};
 $('instrument').onchange=e=>{inst=+e.target.value;preset=0;lock=null;render()};
 $('preset').onchange=e=>{preset=+e.target.value;choose(null)};
 $('ref').onchange=e=>{a=+e.target.value;choose(lock)};
@@ -277,6 +454,22 @@ function tab(m){
  $('tuneTab').classList.toggle('on',!m);$('metroTab').classList.toggle('on',m);
 }
 $('tuneTab').onclick=()=>tab(false);$('metroTab').onclick=()=>tab(true);
+['countIn','gapMode','incBars','incStep','incMax'].forEach(id=>{if($(id))$(id).onchange=save});
+if($('metroPresets')&&typeof $('metroPresets').querySelectorAll==='function'){
+ $('metroPresets').querySelectorAll('button').forEach(btn=>{btn.onclick=()=>{
+  const [nb,nm,ns]=btn.dataset.p.split(',');
+  meter=nm;subdiv=ns;beat=0;bar=0;tempo(+nb);
+  if($('meter'))$('meter').value=nm;if($('subdiv'))$('subdiv').value=ns;
+  drawSubDots();save();
+ }});
+}
+if(typeof document.addEventListener==='function'){
+ document.addEventListener('keydown',e=>{
+  if($('metronome').hidden||e.target?.matches?.('input,select,textarea'))return;
+  if(e.code==='Space'){e.preventDefault();$('play').click()}
+  else if(e.key==='t'||e.key==='T')$('tap').click();
+ });
+}
 document.onvisibilitychange=()=>{if(document.hidden)stop()};window.onpagehide=stop;
 render();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
@@ -286,7 +479,7 @@ if(typeof document.querySelector==='function'){
 const storeLink=document.createElement('a');
 storeLink.href='tonlar.html';storeLink.dataset.t='Tonlar|Tones';
 storeLink.textContent=tr(storeLink.dataset.t);
-storeLink.style.cssText='color:var(--green);text-decoration:none;text-align:center;font-weight:650;font-size:14px;flex:1';
+storeLink.className='accent';
 document.querySelector('nav').append(storeLink);
 }
 </script></html>

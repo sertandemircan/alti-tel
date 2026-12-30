@@ -7,7 +7,7 @@ src = root / "src/main"
 assets = src / "assets"
 for folder in (assets,src/"java",src/"res/drawable-nodpi"):
     folder.mkdir(parents=True,exist_ok=True)
-for name in ("band.js","tabs.html","pdf.min.mjs","pdf.worker.min.mjs","PDFJS-LICENSE.txt","privacy.html","pitch.js","logo.svg","small.png"):
+for name in ("band.js","sample-loader.js","tabs.html","exercises.html","exercises-data.js","theory.html","theory-data.js","practice.html","ear.html","pdf.min.mjs","pdf.worker.min.mjs","PDFJS-LICENSE.txt","privacy.html","ios-audio.js","pitch.js","logo.svg","small.png"):
     copyfile(name, assets/name)
 copyfile("icon.png",src/"res/drawable-nodpi/app_icon.png")
 copyfile("MainActivity.java",src/"java/MainActivity.java")
@@ -38,8 +38,8 @@ android {
         applicationId 'com.sertandemircan.altitel'
         minSdk 30
         targetSdk 36
-        versionCode 3
-        versionName '1.3'
+        versionCode 16
+        versionName '4.5.1'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

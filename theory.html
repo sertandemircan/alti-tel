@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101213"><title>Altı Tel · Teori & Klavye</title>
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png">
+<style>
+*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:960px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+header,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{margin-bottom:12px}header a{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:750;text-decoration:none;font-size:16px}
+nav{padding:4px;background:#202426;border-radius:14px;margin-bottom:12px;gap:3px;flex-wrap:wrap;max-width:620px}
+nav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:13px;font-weight:650;padding:8px 6px;border-radius:10px;white-space:nowrap}
+nav a.on{background:#353b3e;color:#fff}
+button,select{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 13px system-ui;min-height:38px;border-radius:11px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button.on{background:var(--green);color:#11170b;border-color:transparent;font-weight:750}
+select{width:100%;font-size:14px;color-scheme:dark;margin-top:4px;padding:0 6px}
+label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
+.modeBar{display:flex;gap:8px;margin:10px 0}
+.modeBar button{flex:1}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:10px 0 14px}
+.summary{background:#181d1f;border:1px solid #2e3a32;border-radius:14px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.summary strong{color:var(--green);font-size:17px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#242c2e;color:#e8efe8;border:1px solid #354043;border-radius:9px;padding:4px 9px;font-size:12px;font-weight:650}
+.chip.root{background:#2f4419;border-color:var(--green);color:var(--green)}
+.boardWrap{overflow-x:auto;background:#151819;border:1px solid #32393c;border-radius:16px;padding:12px 10px;margin:12px 0}
+.board{min-width:1180px;display:grid;grid-template-columns:44px repeat(25,1fr);gap:0;user-select:none}
+.fretNum{text-align:center;font-size:11px;color:#899396;padding-bottom:6px;font-weight:600}
+.fretNum.mark{color:var(--green)}
+.strLabel{display:flex;align-items:center;justify-content:center;font-size:12px;color:#b2bcc0;font-weight:700;padding-right:6px}
+.cell{position:relative;height:38px;display:flex;align-items:center;justify-content:center;border-right:2px solid #4d5558;background:#1f211e}
+.cell.open{background:#141718;border-right:4px solid #d7dcc8}
+.cell::before{content:'';position:absolute;left:0;right:0;top:50%;height:var(--sw,1.5px);background:#6c716d;transform:translateY(-50%);z-index:0}
+.cell.dimmed .dot{opacity:.22}
+.dot{position:relative;z-index:1;min-width:26px;height:26px;padding:0 5px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:750;cursor:pointer;border:1px solid transparent;transition:transform .08s}
+.dot:active{transform:scale(.9)}
+.dot.scale{background:#2c3b3d;color:#eef7f5;border-color:#537378}
+.dot.chord{background:#4c3b1e;color:#ffdca3;border-color:#c49345}
+.dot.root{background:var(--green);color:#10160b;border-color:#e8ffbd;box-shadow:0 0 10px #c4ff6466}
+.sectionTitle{font-size:14px;color:var(--dim);margin:14px 0 8px;font-weight:650}
+.diatonic{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px}
+.diaBtn{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:#1a1f21;border:1px solid #30383b}
+.diaBtn b{font-size:15px;color:#fff}.diaBtn small{font-size:11px;color:#9da8ab;margin-top:2px}
+.diaBtn.on{background:#27341e;border-color:var(--green)}.diaBtn.on b{color:var(--green)}
+.compat{display:flex;gap:6px;flex-wrap:wrap}
+.compat button{font-size:12px;min-height:32px;padding:0 10px;border-radius:9px}
+.chordDiagram{background:#141819;border:1px solid #2e373a;border-radius:14px;padding:12px;margin:10px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.chordDiagram svg{width:142px;height:164px;flex:0 0 auto}
+[hidden]{display:none!important}
+</style>
+<header>
+<a href="index.html">‹ <img src="small.png" width="30" alt=""> Altı Tel</a>
+<button id="lang">EN</button>
+</header>
+<nav>
+<a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a>
+<a href="exercises.html" data-t="Egzersiz|Exercises"></a>
+<a href="theory.html" class="on" data-t="Teori|Theory"></a>
+<a href="ear.html" data-t="Kulak|Ear"></a>
+<a href="practice.html" data-t="Plan|Plan"></a>
+<a href="tabs.html" data-t="Tablar|Tabs"></a>
+
+<a href="tonlar.html" data-t="Tonlar|Tones"></a>
+</nav>
+<h1 style="margin:6px 0 4px;font-size:24px" data-t="Müzik Teorisi & İnteraktif Klavye|Music Theory & Interactive Fretboard"></h1>
+<small style="color:var(--dim)" data-t="Gamlar, modlar, akor çevrimleri, arpejler · Notaları dinlemek için perdeye dokun|Scales, modes, chord inversions, arpeggios · Tap any fret to hear the note"></small>
+
+<div class="modeBar">
+<button id="mScale" class="on" data-t="Gamlar ve Modlar|Scales & Modes"></button>
+<button id="mChord" data-t="Akor & Arpejler|Chords & Arpeggios"></button>
+<button id="flatBtn">♯ / ♭</button>
+</div>
+
+<div class="controls">
+<label><span data-t="Ton (Kök)|Root Key"></span><select id="rootKey"></select></label>
+<label id="scaleLabel"><span data-t="Gam / Mod|Scale / Mode"></span><select id="scaleSel"></select></label>
+<label id="chordLabel" hidden><span data-t="Akor / Arpej|Chord / Arpeggio"></span><select id="chordSel"></select></label>
+<label id="invLabel" hidden><span data-t="Çevrim|Inversion"></span><select id="invSel"></select></label>
+<label><span data-t="Gösterim|Display"></span><select id="dispMode"><option value="note" data-t="Notalar|Notes"></option><option value="deg" data-t="Dereceler|Degrees"></option><option value="both" data-t="Nota + Derece|Note + Degree"></option></select></label>
+<label><span data-t="Pozisyon|Position"></span><select id="posSel"><option value="all" data-t="Tüm klavye (0–24)|Full neck (0–24)"></option><option value="0-4">0 – 4</option><option value="2-6">2 – 6</option><option value="5-9">5 – 9</option><option value="7-11">7 – 11</option><option value="10-14">10 – 14</option><option value="12-16">12 – 16</option><option value="15-19">15 – 19</option><option value="19-24">19 – 24</option></select></label>
+<label><span data-t="Akort düzeni|Tuning"></span><select id="tunSel"></select></label>
+</div>
+
+<div class="summary">
+<div><strong id="sumTitle"></strong><div id="sumSub" style="font-size:12px;color:var(--dim);margin-top:3px"></div></div>
+<div class="chips" id="sumChips"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button id="playSeq" data-t="▷ Arpej / Dizi|▷ Play Seq"></button><button id="strumBtn" data-t="♫ Akor Vur|♫ Strum" hidden></button></div>
+</div>
+
+<div class="chordDiagram" id="chordDiagramBox" hidden><svg id="chordSvg" viewBox="0 0 142 164" aria-label="Chord diagram"></svg><div><strong id="cdName" style="font-size:18px;color:var(--green)"></strong><div id="cdFrets" style="font:600 13px monospace;color:#d0dad6;margin-top:4px"></div><small id="cdHint" style="display:block;color:var(--dim);margin-top:6px"></small></div></div>
+<div class="boardWrap"><div class="board" id="board"></div></div>
+
+<div id="diaBox">
+<div class="sectionTitle" data-t="Diyatonik akorlar (Klavyede vurgulamak için bir akora dokun)|Diatonic chords (Tap a chord to highlight its tones on the neck)"></div>
+<div class="diatonic" id="diatonic"></div>
+</div>
+
+<div id="compatBox" hidden>
+<div class="sectionTitle" data-t="Bu akorla uyumlu gamlar (Seçmek için dokun)|Compatible scales for this chord (Tap to view)"></div>
+<div class="compat" id="compat"></div>
+</div>
+
+<script src="ios-audio.js"></script>
+<script src="theory-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const T=window.ALTITEL_THEORY;
+let settings={};
+try{settings=JSON.parse(localStorage.getItem('altitel1'))||{}}catch{}
+let en=!!settings.en,mode='scale',flat=false,rootPc=9,scaleId='pent-min',chordId='m7',inv=0,hlChord=null,tunId='std',ctx=null;
+const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
+function saveLang(){settings.en=en;try{localStorage.setItem('altitel1',JSON.stringify(settings))}catch{}}
+
+async function ensureAudio(){window.ALTITEL_IOS?.enablePlaybackSession();ctx??=new AudioContext();await ctx.resume()}
+function playMidi(midi,delay=0,dur=.9){
+ ensureAudio().then(()=>{
+  const t=ctx.currentTime+delay,freq=440*2**((midi-69)/12);
+  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+  o1.type='triangle';o2.type='sawtooth';o1.frequency.value=freq;o2.frequency.value=freq;
+  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(4200,freq*5.5),t);lp.frequency.exponentialRampToValueAtTime(Math.max(500,freq*1.8),t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  const g2=ctx.createGain();g2.gain.value=.25;
+  o1.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(ctx.destination);
+  o1.start(t);o2.start(t);o1.stop(t+dur+.05);o2.stop(t+dur+.05);
+ });
+}
+
+function populateSelects(){
+ $('rootKey').replaceChildren(...Array.from({length:12},(_,i)=>new Option(T.noteName(i,flat),i)));
+ $('rootKey').value=rootPc;
+ $('scaleSel').replaceChildren(...T.SCALES.map(s=>new Option(en?s.en:s.tr,s.id)));
+ $('scaleSel').value=scaleId;
+ $('chordSel').replaceChildren(...T.CHORDS.map(c=>new Option(en?c.en:c.tr,c.id)));
+ $('chordSel').value=chordId;
+ $('tunSel').replaceChildren(...T.TUNINGS.map(t=>new Option(en?t.en:t.tr,t.id)));
+ $('tunSel').value=tunId;
+ const ch=T.CHORDS.find(c=>c.id===chordId)||T.CHORDS[0];
+ const invLabels=[tr('Kök pozisyon|Root position'),tr('1. Çevrim|1st Inversion'),tr('2. Çevrim|2nd Inversion'),tr('3. Çevrim|3rd Inversion'),tr('4. Çevrim|4th Inversion')];
+ $('invSel').replaceChildren(...ch.intervals.map((_,i)=>new Option(invLabels[i]||i,i)));
+ inv=Math.min(inv,ch.intervals.length-1);
+ $('invSel').value=inv;
+}
+
+
+function solveVoicing(rootPc,chordPcs,tun){
+ // Low-to-high string order for classic chord diagram
+ const lowToHigh=[...tun.midi].reverse();
+ const set=new Set(chordPcs);
+ let best=null,bestScore=999;
+ for(let start=0;start<=10;start++){
+  const frets=lowToHigh.map((openMidi,si)=>{
+   if(set.has(openMidi%12)&&start<=3)return 0;
+   for(let f=Math.max(1,start);f<=start+3;f++){
+    if(set.has((openMidi+f)%12))return f;
+   }
+   return -1;
+  });
+  const played=frets.filter(f=>f>=0);
+  if(played.length<Math.min(4,chordPcs.length+1))continue;
+  const covered=new Set(frets.map((f,i)=>f>=0?(lowToHigh[i]+f)%12:-1).filter(x=>x>=0));
+  if(!chordPcs.every(pc=>covered.has(pc)))continue;
+  const first=frets.findIndex(f=>f>=0);
+  const bassBonus=first>=0&&((lowToHigh[first]+frets[first])%12===rootPc)?0:4;
+  const openBonus=frets.filter(f=>f===0).length*0.6;
+  const score=start*0.35+bassBonus-openBonus+(6-played.length)*1.5;
+  if(score<bestScore){bestScore=score;best=frets}
+ }
+ return best||lowToHigh.map(openMidi=>{
+  for(let f=0;f<=4;f++)if(set.has((openMidi+f)%12))return f;
+  return -1;
+ });
+}
+function renderChordDiagram(rootPc,chordId,chordPcs,tun){
+ const svg=$('chordSvg');if(!svg)return;
+ const frets=solveVoicing(rootPc,chordPcs,tun);
+ const posFrets=frets.filter(f=>f>0);
+ const minF=posFrets.length?Math.min(...posFrets):1;
+ const baseFret=minF>2?minF:1;
+ let out='';
+ const x0=22,y0=30,cw=20,ch=26;
+ // Nut or base fret indicator
+ out+=`<line x1="${x0}" y1="${y0}" x2="${x0+5*cw}" y2="${y0}" stroke="${baseFret===1?'#eef2e6':'#75807d'}" stroke-width="${baseFret===1?5:2}"/>`;
+ if(baseFret>1)out+=`<text x="3" y="${y0+ch*0.7}" fill="#c4ff64" font-size="11" font-weight="700">${baseFret}fr</text>`;
+ // Horizontal fret wires
+ for(let r=1;r<=4;r++)out+=`<line x1="${x0}" y1="${y0+r*ch}" x2="${x0+5*cw}" y2="${y0+r*ch}" stroke="#485053" stroke-width="1.5"/>`;
+ // Vertical strings + markers
+ const lowToHigh=[...tun.midi].reverse();
+ frets.forEach((f,i)=>{
+  const x=x0+i*cw;
+  out+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+4*ch}" stroke="#7b8380" stroke-width="${2.2-i*0.25}"/>`;
+  if(f<0)out+=`<text x="${x}" y="${y0-10}" text-anchor="middle" fill="#a8b0b3" font-size="12" font-weight="700">×</text>`;
+  else if(f===0)out+=`<circle cx="${x}" cy="${y0-13}" r="4.5" fill="none" stroke="#c4ff64" stroke-width="1.8"/>`;
+  else{
+   const row=f-baseFret+1;
+   if(row>=1&&row<=4){
+    const isRoot=(lowToHigh[i]+f)%12===rootPc;
+    out+=`<circle cx="${x}" cy="${y0+(row-0.5)*ch}" r="7.5" fill="${isRoot?'#c4ff64':'#e6eee9'}"/>`;
+   }
+  }
+  out+=`<text x="${x}" y="${y0+4*ch+18}" text-anchor="middle" fill="#929d9f" font-size="10">${T.noteName(lowToHigh[i]%12,flat)}</text>`;
+ });
+ svg.innerHTML=out;
+ const chObj=T.CHORDS.find(c=>c.id===chordId)||T.CHORDS[0];
+ $('cdName').textContent=T.noteName(rootPc,flat)+chObj.suffix;
+ $('cdFrets').textContent='E–e: '+frets.map(f=>f<0?'x':f).join(' ');
+ $('cdHint').textContent=tr('Yeşil nokta = kök nota · × = sustur · ○ = açık tel|Green dot = root · × = mute · ○ = open');
+}
+
+function render(){
+ document.documentElement.lang=en?'en':'tr';
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ $('lang').textContent=en?'TR':'EN';
+ $('mScale').classList.toggle('on',mode==='scale');
+ $('mChord').classList.toggle('on',mode==='chord');
+ $('scaleLabel').hidden=mode!=='scale';
+ $('chordLabel').hidden=mode!=='chord';
+ $('invLabel').hidden=mode!=='chord';
+ $('diaBox').hidden=mode!=='scale';
+ $('compatBox').hidden=mode!=='chord';
+ $('strumBtn').hidden=mode!=='chord';
+ $('chordDiagramBox').hidden=mode!=='chord';
+ populateSelects();
+
+ const activePcs=mode==='scale'?T.getScaleNotes(rootPc,scaleId):T.getChordNotes(rootPc,chordId,inv);
+ const activeSet=new Set(activePcs);
+ const hlSet=hlChord?new Set(hlChord.tones):null;
+ const basePc=mode==='chord'?activePcs[0]:rootPc;
+ const disp=$('dispMode').value;
+ const pos=$('posSel').value;
+ const [pMin,pMax]=pos==='all'?[0,24]:pos.split('-').map(Number);
+
+ if(mode==='scale'){
+  const sc=T.SCALES.find(s=>s.id===scaleId);
+  $('sumTitle').textContent=T.noteName(rootPc,flat)+' '+(en?sc.en:sc.tr);
+  $('sumSub').textContent=sc.intervals.map(i=>T.DEGREE_NAMES[i]).join(' · ');
+ }else{
+  const ch=T.CHORDS.find(c=>c.id===chordId);
+  $('sumTitle').textContent=T.noteName(rootPc,flat)+ch.suffix+(inv?' / '+T.noteName(activePcs[0],flat):'');
+  $('sumSub').textContent=ch.intervals.map(i=>T.DEGREE_NAMES[i]).join(' · ')+(inv?' · '+tr('Çevrim |Inv ')+inv:'');
+ }
+ $('sumChips').replaceChildren(...activePcs.map(pc=>{
+  const s=document.createElement('span');
+  s.className='chip'+(pc===rootPc?' root':'');
+  s.textContent=T.noteName(pc,flat)+' ('+T.DEGREE_NAMES[(pc-rootPc+12)%12]+')';
+  return s;
+ }));
+
+ // Build Fretboard
+ const tun=T.TUNINGS.find(t=>t.id===tunId)||T.TUNINGS[0];
+ const board=$('board');board.replaceChildren();
+ const corner=document.createElement('div');corner.className='fretNum';board.append(corner);
+ for(let f=0;f<=24;f++){
+  const fn=document.createElement('div');
+  fn.className='fretNum'+([0,3,5,7,9,12,15,17,19,21,24].includes(f)?' mark':'');
+  fn.textContent=f;board.append(fn);
+ }
+ tun.midi.forEach((openMidi,sIdx)=>{
+  const lbl=document.createElement('div');lbl.className='strLabel';
+  lbl.textContent=T.noteName(openMidi%12,flat);
+  board.append(lbl);
+  const sw=(1+sIdx*.45)+'px';
+  for(let f=0;f<=24;f++){
+   const midi=openMidi+f,pc=midi%12;
+   const cell=document.createElement('div');
+   cell.className='cell'+(f===0?' open':'')+(f<pMin||f>pMax?' dimmed':'');
+   cell.style.setProperty('--sw',sw);
+   if(activeSet.has(pc)){
+    const dot=document.createElement('div');
+    const isRoot=pc===rootPc||(mode==='chord'&&pc===basePc);
+    const inHl=hlSet&&hlSet.has(pc);
+    dot.className='dot '+(isRoot?'root':inHl||mode==='chord'?'chord':'scale');
+    const n=T.noteName(pc,flat),d=T.DEGREE_NAMES[(pc-rootPc+12)%12];
+    dot.textContent=disp==='deg'?d:disp==='both'?n+'·'+d:n;
+    dot.title=n+' ('+d+') · MIDI '+midi;
+    dot.onclick=()=>playMidi(midi,0,1.1);
+    cell.append(dot);
+   }
+   board.append(cell);
+  }
+ });
+
+ // Diatonic chords for 7-note scales
+ if(mode==='scale'){
+  const dias=T.getDiatonicChords(rootPc,scaleId,flat);
+  $('diatonic').replaceChildren(...dias.map(ch=>{
+   const b=document.createElement('button');
+   b.className='diaBtn'+(hlChord&&hlChord.degree===ch.degree?' on':'');
+   b.innerHTML='<b>'+ch.name7+'</b><small>'+ch.roman+' · '+ch.name+'</small>';
+   b.onclick=()=>{hlChord=hlChord?.degree===ch.degree?null:ch;render()};
+   return b;
+  }));
+  if(!dias.length){
+   const p=document.createElement('small');p.style.color='var(--dim)';
+   p.textContent=tr('Diyatonik akor tablosu 7 notalı gamlar için gösterilir.|Diatonic chord strip is shown for 7-note scales.');
+   $('diatonic').append(p);
+  }
+ }else{
+  renderChordDiagram(rootPc,chordId,activePcs,tun);
+  const compat=T.findCompatibleScales(rootPc,chordId);
+  $('compat').replaceChildren(...compat.map(sc=>{
+   const b=document.createElement('button');
+   b.textContent=en?sc.en:sc.tr;
+   b.onclick=()=>{scaleId=sc.id;mode='scale';hlChord=null;render()};
+   return b;
+  }));
+ }
+}
+
+$('mScale').onclick=()=>{mode='scale';hlChord=null;render()};
+$('mChord').onclick=()=>{mode='chord';hlChord=null;render()};
+$('flatBtn').onclick=()=>{flat=!flat;render()};
+$('rootKey').onchange=e=>{rootPc=+e.target.value;hlChord=null;render()};
+$('scaleSel').onchange=e=>{scaleId=e.target.value;hlChord=null;render()};
+$('chordSel').onchange=e=>{chordId=e.target.value;inv=0;render()};
+$('invSel').onchange=e=>{inv=+e.target.value;render()};
+$('dispMode').onchange=render;
+$('posSel').onchange=render;
+$('tunSel').onchange=e=>{tunId=e.target.value;render()};
+$('playSeq').onclick=()=>{
+ const pcs=mode==='scale'?T.getScaleNotes(rootPc,scaleId):T.getChordNotes(rootPc,chordId,inv);
+ let prev=52+pcs[0];
+ pcs.forEach((pc,i)=>{
+  let m=52+pc;while(i>0&&m<=prev)m+=12;prev=m;
+  playMidi(m,i*(mode==='scale'?.24:.18),mode==='scale'?.6:1.4);
+ });
+};
+$('strumBtn').onclick=()=>{
+ const pcs=T.getChordNotes(rootPc,chordId,inv);
+ let prev=48+pcs[0];
+ pcs.forEach((pc,i)=>{let m=48+pc;while(i>0&&m<=prev)m+=12;prev=m;playMidi(m,i*0.036,1.65)});
+};
+$('lang').onclick=()=>{en=!en;saveLang();render()};
+render();
+</script></html>

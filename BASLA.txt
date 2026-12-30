@@ -1,0 +1,49 @@
+ALTI TEL  /  4.5.1 BAND STUDIO
+────────────────────────────────
+
+İLK PROVA
+1. ZIP’i ayrı bir klasöre çıkar. Önceki sürümün varsa sakla.
+2. Bilgisayarda tabs.html dosyasını aç ve Backing Track başlığına dokun.
+   Tarz, ton, dizi ve BPM seç. İlk denemede sesi düşük tut.
+3. Grup tonu → Clean → Canlı 4-Kanal. Gitar satırında S ile gitarı
+   tek başına dinle. A’yı sakla, Crunch’a dokun. A’ya dön / B’ye dön
+   ile aynı döngüde karşılaştır. Ton değişimi hazırlanırken önceki ses sürer.
+4. S’yi kapat. Kendi gitarını çalacaksan gitar satırındaki M’ye dokun.
+   Ana miks → Soloya yer aç seçeneğini dene. Beğendiğin ayarı kaydet.
+   Ayarı kaydet, aktif miks içindir; geçici A/B çifti kaydedilmez.
+5. Dosya için 4:00 WAV’a, hazır olduğunda WAV indir’e dokun. 48 kHz
+   seçeneğinde yaklaşık 46 MB stereo, 16 bit PCM dosya oluşur. Hız ve
+   giriş sayımı dosyaya uygulanmaz. Tonu değiştirirsen WAV’ı yeniden oluştur.
+6. Metronom ve akort cihazı için index.html dosyasını aç.
+
+TÜM UYGULAMA / iPHONE
+• Bu bir web uygulaması kaynak paketidir, APK veya IPA değildir.
+• Mac / Linux: index.html'nin bulunduğu klasörde Terminal'i aç:
+  python3 -m http.server 8000 --bind 127.0.0.1
+• Windows: aynı klasörde komut satırında:
+  py -m http.server 8000 --bind 127.0.0.1
+• O bilgisayarda http://127.0.0.1:8000/ adresine gir. Durdurmak için Ctrl+C.
+  Bu adres başka bir cihazdaki sunucuya bağlanmaz.
+• iPhone'da ZIP önizlemesi yerine web dosyalarının bulunduğu güvenilir
+  HTTPS adresini Safari'de aç. İstersen Paylaş → Ana Ekrana Ekle.
+  Bu paket internete otomatik yayımlanmaz. Mikrofon ve çevrimdışı kurulum
+  için güvenli bağlantı veya aynı bilgisayarda localhost kullan.
+• Mevcut web sürümünü güncellerken önce kişisel kayıtlarını yedekle.
+  Örnekler ve ayarlar tarayıcıya ve site adresine bağlıdır.
+
+KENDİ SESLERİN
+• Backing Track → Özel WAV / SFZ. Tek bir slot seçebilir veya paketi
+  birlikte yükleyebilirsin. Stereo dosya, slotun yanında stereo diye görünür.
+  İlk iki kanal, örnek başına en fazla 4,5 saniye. SFZ ile ses dosyalarını
+  birlikte seç. Gitar, power, bas ve pad için kanal başına 12 ayrı kök nota seçebilirsin.
+  Davul yuvalarında tek kayıt kullanılır. Tam SFZ motoru değildir.
+• İçe aktarma hedefi 48 kHz; 44,1 kHz dosyalar da kabul edilir. Önceden
+  monoya çevrilip saklanmış dosyalarda stereo için orijinali yeniden yükle.
+• Canlı özel akor döngüleri en çok 68 saniye. Daha uzun çalışma için WAV
+  kullan. WAV'da girilen dizi 4 dakika boyunca tekrarlanır; giriş, geçiş
+  ve kapanış dinamikleri canlı döngüden farklıdır.
+• Çok uzun WAV hazırlamak telefonun belleğini zorlayabilir. Bu durumda
+  44,1 veya 24 kHz seç ya da çıktıyı bilgisayarda hazırla.
+
+Kayıt isimleri ve ton rehberi: TON-REHBERI.md
+Teknik ayrıntılar ve doğrulama: STUDIO-SOUND.md

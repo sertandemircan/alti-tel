@@ -35,11 +35,19 @@ public final class MainActivity extends Activity {
     }
     private PermissionRequest pending;
     private boolean foreground;
-    private static final Map<String,String> types = Map.of(
-        "band.js","application/javascript","tabs.html","text/html","pdf.min.mjs","application/javascript",
-        "pdf.worker.min.mjs","application/javascript","PDFJS-LICENSE.txt","text/plain",
-        "index.html","text/html","pitch.js","application/javascript",
-        "logo.svg","image/svg+xml","small.png","image/png","privacy.html","text/html");
+    private static final Map<String,String> types = Map.ofEntries(
+        Map.entry("band.js","application/javascript"),
+        Map.entry("tabs.html","text/html"),
+        Map.entry("pdf.min.mjs","application/javascript"),
+        Map.entry("pdf.worker.min.mjs","application/javascript"),
+        Map.entry("PDFJS-LICENSE.txt","text/plain"),
+        Map.entry("index.html","text/html"),
+        Map.entry("pitch.js","application/javascript"),
+        Map.entry("logo.svg","image/svg+xml"),
+        Map.entry("small.png","image/png"),
+        Map.entry("privacy.html","text/html"),
+        Map.entry("sample-loader.js","application/javascript"),
+        Map.entry("ios-audio.js","application/javascript"));
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
