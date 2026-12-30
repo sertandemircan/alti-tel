@@ -114,8 +114,8 @@ final class SoundEngine: ObservableObject {
                     let level = j < levels.count ? min(3,max(0,levels[j])) : 2
                     let index = max(0,Int((u*rate).rounded()))
                     let tick = ticks[level == 3 ? 1 : 0]
-                    let gain = [0.0,0.36,0.72,1.0][level]
-                    data[i] = index < tick.count ? Float(0.75*gain)*tick[index] : 0
+                    let gain = [0.0,0.42,0.81,1.0][level]
+                    data[i] = index < tick.count ? Float(0.98*gain)*tick[index] : 0
                 }
             }
             if hz == nil { metronomePlayer = player; setMetroVolume(volume) }
@@ -194,15 +194,22 @@ enum MetroVoice {
                 let f = layer[0]
                 let phase = (f*t+layer[3]*(1-exp(-160*t))/160)*ratio
                 let wave = f == -2 ? (noise-prev)*0.67 : f < 0 ? noise : sin(2*Double.pi*phase)
-                sample += layer[2]*exp(-layer[1]*t)*wave
+                sample += layer[2]*exp(-layer[1]*t*0.76)*wave
             }
             prev = noise
             sample *= min(1,t*(id == 10 ? 95 : 1100),(0.2-t)*120)
             peak = max(peak,abs(sample))
-            energy += sample*sample
             out[i] = Float(sample)
         }
-        let scale = Float(min(0.97/peak,0.098/sqrt(energy/Double(out.count))))
+        let drive = 2.6/peak
+        peak = 0
+        for i in out.indices {
+            let y = tanh(Double(out[i])*drive)
+            out[i] = Float(y)
+            peak = max(peak,abs(y))
+            energy += y*y
+        }
+        let scale = Float(min(0.93/peak,0.185/sqrt(energy/Double(out.count))))
         return out.map { $0*scale }
     }
 }

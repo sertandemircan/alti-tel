@@ -20,12 +20,13 @@ for(const value of [0,55,100]){
  $('volume').value=value;$('volume').oninput();
  assert.equal($('volumePct').textContent,value+'%');
  assert.equal(clickGain(0),0);
- assert.ok(Math.abs(clickGain(3)-value*.0075)<1e-10);
+ assert.ok(Math.abs(clickGain(3)-value*.0098)<1e-10);
  if(value)assert.ok(clickGain(3)>clickGain(2)&&clickGain(2)>clickGain(1));
 }
 for(let i=0;i<voices.length;i++)for(let accent of [true,false]){
  const frames=clickFrames(i,accent,44100);
- assert.ok(frames.every(Number.isFinite));assert.ok(Math.max(...frames)>.05&&Math.max(...frames)<=1);
+ assert.ok(frames.every(Number.isFinite));assert.ok(Math.max(...frames)>.05&&frames.every(x=>Math.abs(x)<=.931));
+ assert.ok(Math.sqrt(frames.reduce((s,x)=>s+x*x,0)/frames.length)>.1);
 }
 for(let expected of [2,1,0,3]){$('dots').children[0].onclick();assert.equal(levels[0],expected)}
 $('meter').onchange({target:{value:'9/8'}});assert.equal($('dots').children.length,9);

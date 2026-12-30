@@ -38,7 +38,7 @@ nav .on,.selected{background:#353b3e;color:white}#panel,.metro{background:radial
 <div class="row" id="soundRow"><label><span data-t="Metronom sesi|Click sound"></span><select id="clickVoice"></select></label><button id="previewClick" data-t="▷ Dinle|▷ Preview"></button></div>
 <button id="tap">Tap tempo</button><button id="play" class="primary"></button><p><small id="unit"></small></p></div></main>
 <details id="guide"><summary data-t="Kullanım ve ana ekrana ekleme|How to use and install"></summary><div id="tips"></div></details>
-<footer>Developed by Sertan Demircan · v1.6.1 <span id="offline"></span></footer>
+<footer>Developed by Sertan Demircan · v1.6.2 <span id="offline"></span></footer>
 <script src="pitch.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -56,7 +56,7 @@ $('volume').oninput=()=>{
  $('volumePct').textContent=metroVolume+'%';
  save();
 };
-function clickGain(level){return metroVolume*.0075*[0,.36,.72,1][level]}
+function clickGain(level){return metroVolume*.0098*[0,.42,.81,1][level]}
 function save(){try{localStorage.setItem('altitel1',JSON.stringify({en,inst,preset,a,stro,bpm,meter,clickVoice,levels,metroVolume}))}catch{}}
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 const instruments=['Gitar|Guitar','Bas gitar|Bass','Ukulele','Bağlama','Kromatik|Chromatic'];
@@ -179,13 +179,21 @@ function clickFrames(id,accent,rate){
   for(const [freq,decay,amp,sweep] of layers){
    const phase=(freq*t+sweep*(1-Math.exp(-160*t))/160)*(accent?ratio:1);
    const wave=freq===-2?(noise-prev)*.67:freq<0?noise:Math.sin(2*Math.PI*phase);
-   sample+=amp*Math.exp(-decay*t)*wave;
+   sample+=amp*Math.exp(-decay*t*.76)*wave;
   }
   prev=noise;
   frames[i]=sample*Math.min(1,t*(id===10?95:1100),(.2-t)*120);
-  energy+=frames[i]**2;peak=Math.max(peak,Math.abs(frames[i]));
+  peak=Math.max(peak,Math.abs(frames[i]));
  }
- const scale=Math.min(.97/peak,.098/Math.sqrt(energy/frames.length));
+ // Round the transients and lift the body of the click before matching levels.
+ const drive=2.6/peak;
+ peak=0;
+ for(let i=0;i<frames.length;i++){
+  frames[i]=Math.tanh(frames[i]*drive);
+  peak=Math.max(peak,Math.abs(frames[i]));
+  energy+=frames[i]**2;
+ }
+ const scale=Math.min(.93/peak,.185/Math.sqrt(energy/frames.length));
  return frames.map(x=>x*scale);
 }
 function metClick(level,time){
