@@ -37,14 +37,14 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <label><span data-t="Ton|Key"></span><select id="rootKey"></select></label>
 <label><span data-t="Dizi|Mode"></span><select id="mode"><option value="1" data-t="Minör|Minor"></option><option value="0" data-t="Majör|Major"></option></select></label>
 <label>BPM<select id="tempo"></select></label></div>
-<label><span data-t="Ritim gitar tonu|Rhythm guitar tone"></span><select id="gTone"><option value="clean">Clean</option><option value="od">Overdrive</option><option value="auto" data-t="Tarza göre|Match style"></option></select></label>
+<label><span data-t="Ritim gitar tonu|Rhythm guitar tone"></span><select id="gTone"><option value="clean">Clean</option><option value="od">Overdrive</option><option selected value="auto" data-t="Tarza göre|Match style"></option></select></label>
 <div class="row">
 <label><span data-t="Ritim gitar|Guitar"></span> <output id="gOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="gVol" aria-label="Gitar / Guitar"></label>
 <label>Pad <output id="pOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="pVol" aria-label="Pad"></label>
 </div>
 <small id="preview"></small>
 <button class="on" id="build" data-t="Altyapı hazırla · 4:00|Prepare track · 4:00"></button>
-<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad|Bass · Drums · Rhythm guitar · Stereo pad"></small>
+<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad  /  v1.5|Bass · Drums · Rhythm guitar · Stereo pad  /  v1.5"></small>
 </div>
 <div class="row"><button class="on" id="choose" data-t="Ses seç|Choose audio"></button><span class="grow" id="trackName">MP3 · WAV · M4A</span></div>
 <input type="file" id="music" hidden accept="audio/*">
@@ -366,7 +366,7 @@ function build(){
  }catch{fallback()}
 }
 if(typeof styles!=='undefined'){
- optionsFor('genre',styles.map(s=>s[0]),16);optionsFor('rootKey',keys,9);
+ optionsFor('genre',styles.map(s=>s[0]),17);optionsFor('rootKey',keys,9);
  optionsFor('tempo',[90,100,110,120,130,140],0);
  $('gTone').onchange=$('gVol').oninput=$('pVol').oninput=$('mode').onchange=preview;preview();$('build').onclick=build;
 }else $('bandForm').hidden=true;
