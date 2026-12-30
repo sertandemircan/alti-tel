@@ -21,6 +21,7 @@ private struct Studio: View {
     @State private var volume = 0.45
     @State private var taps = [TimeInterval]()
     @State private var showGuide = false
+    @State private var showTabs = false
     func tr(_ s:String) -> String {
         let pair = s.components(separatedBy:"|")
         return english ? pair.last! : pair[0]
@@ -59,6 +60,7 @@ private struct Studio: View {
                         Text(tr("Metronom|Metronome")).tag(true)
                     }.pickerStyle(.segmented).onChange(of:metro) { audio.stop() }
                     if metro { metronome } else { tuner }
+                    Button { audio.stop(); showTabs = true } label: { Label(tr("Tab arşivi|Tab library"),systemImage:"music.note.list").frame(maxWidth:.infinity,minHeight:40) }.buttonStyle(.bordered)
                     if audio.problem {
                         Text(tr("Ses açılamadı. Mikrofon iznini ve ses bağlantısını kontrol et.|Audio unavailable. Check microphone permission and audio route.")).foregroundStyle(.orange)
                     }
@@ -66,6 +68,7 @@ private struct Studio: View {
                 }.padding(18)
             }
         }.tint(lime).monospacedDigit()
+        .sheet(isPresented:$showTabs) { TabLibrary(english:english,tempo:$bpm).tint(lime).preferredColorScheme(.dark) }
         .onChange(of:phase) { if phase == .background { audio.stop() } }
         .onReceive(NotificationCenter.default.publisher(for:AVAudioSession.interruptionNotification)) { _ in audio.stop() }
         .alert(tr("Kullanım ve gizlilik|Usage and privacy"),isPresented:$showGuide) {
@@ -222,5 +225,177 @@ private struct MeterView: View {
             }
         }
         .onChange(of:cents) { _, new in speed = new; if abs(new)<0.5 { phase=0 } }
+    }
+}
+
+import PDFKit
+import UniformTypeIdentifiers
+
+private struct Chart: Identifiable, Codable {
+    var id = UUID()
+    var title: String
+    var artist = ""
+    var note = ""
+    var tuning = "E A D G B E"
+    var tempo = 100
+    var star = false
+    var inSet = false
+    var page = 0
+    var file: URL {
+        URL.documentsDirectory.appending(path:id.uuidString+".pdf")
+    }
+}
+private struct TabLibrary: View {
+    let english: Bool
+    @Binding var tempo: Int
+    @Environment(\.dismiss) private var dismiss
+    @State private var items:[Chart] = []
+    @State private var search = ""
+    @State private var filter = 0
+    @State private var importing = false
+    @State private var openID: UUID?
+    @State private var deleting: Chart?
+    @State private var message = ""
+    private let catalog = URL.documentsDirectory.appending(path:"charts.json")
+    func t(_ a:String,_ b:String)->String { english ? b:a }
+    func save() {
+        do { try JSONEncoder().encode(items).write(to:catalog,options:.atomic) }
+        catch { message=t("Arşiv kaydedilemedi.","Could not save library.") }
+    }
+    func add(_ urls:[URL]) {
+        var skipped = 0
+        for url in urls {
+            let access = url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
+            let c=Chart(title:url.deletingPathExtension().lastPathComponent)
+            guard let doc=PDFDocument(url:url), !doc.isLocked, doc.pageCount>0 else { skipped+=1;continue }
+            do {
+                try FileManager.default.copyItem(at:url,to:c.file)
+                items.append(c)
+            } catch { skipped+=1 }
+        }
+        save();filter=0;search=""
+        if skipped>0 {message="\(skipped) "+t("PDF açılamadı.","PDFs could not be opened.")}
+    }
+    var visible:[Chart] { items.filter{ c in
+        (filter==0 || (filter==1 ? c.star:c.inSet)) &&
+        (search.isEmpty || (c.title+" "+c.artist+" "+c.tuning).localizedCaseInsensitiveContains(search))
+    }}
+    var body:some View {
+        NavigationStack {
+            VStack {
+                Picker("",selection:$filter) {
+                    Text(t("Tümü","All")).tag(0)
+                    Text(t("Favori","Stars")).tag(1)
+                    Text(t("Sahne","Setlist")).tag(2)
+                }.pickerStyle(.segmented).padding(.horizontal)
+                List {
+                    ForEach(visible) { chart in
+                        Button {
+                            openID=chart.id
+                        } label: {
+                            VStack(alignment:.leading,spacing:5) {
+                                Text((chart.star ? "★ ":"")+chart.title).font(.headline)
+                                if !chart.artist.isEmpty { Text(chart.artist) }
+                                Text("\(chart.tempo) BPM · "+chart.tuning).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }.swipeActions {
+                            Button(role:.destructive){ deleting=chart } label:{ Image(systemName:"trash") }
+                        }
+                    }.onMove { offsets,to in
+                        var list=visible
+                        list.move(fromOffsets:offsets,toOffset:to)
+                        let ids=Set(list.map(\.id))
+                        var j=0
+                        for i in items.indices where ids.contains(items[i].id) { items[i]=list[j];j+=1 }
+                        save()
+                    }
+                    if visible.isEmpty {
+                        Text(t("PDF ekle veya filtreyi değiştir. Dosyaların bu uygulamada kalır.","Add a PDF or change the filter. Files stay in this app.")).foregroundStyle(.secondary)
+                    }
+                }
+                Button { importing=true } label: {Label(t("PDF ekle","Add PDF"),systemImage:"plus.circle.fill")}.padding()
+            }.navigationTitle(t("Tab arşivi","Tab library"))
+            .searchable(text:$search)
+            .toolbar {
+                ToolbarItem(placement:.cancellationAction){Button(t("Kapat","Close")){dismiss()}}
+                ToolbarItem(placement:.primaryAction){EditButton()}
+            }
+            .fileImporter(isPresented:$importing,allowedContentTypes:[.pdf],allowsMultipleSelection:true) { result in
+                if case .success(let urls)=result {add(urls)}
+            }
+            .onAppear {
+                if let data=try? Data(contentsOf:catalog), let saved=try? JSONDecoder().decode([Chart].self,from:data) {items=saved}
+            }
+            .alert(t("Bu kopya silinsin mi?","Delete this copy?"),isPresented:Binding(get:{deleting != nil},set:{if !$0{deleting=nil}}),presenting:deleting) { item in
+                Button(t("Sil","Delete"),role:.destructive) {
+                    items.removeAll{$0.id==item.id};save();try? FileManager.default.removeItem(at:item.file)
+                }
+                Button(t("Vazgeç","Cancel"),role:.cancel){}
+            }
+            .alert(message,isPresented:Binding(get:{!message.isEmpty},set:{if !$0{message=""}})){Button("OK"){}}
+            .sheet(isPresented:Binding(get:{openID != nil},set:{if !$0{openID=nil}}),onDismiss:{save()}) {
+                if let i=items.firstIndex(where:{$0.id==openID}) {
+                    ChartReader(item:$items[i],english:english,tempo:$tempo)
+                }
+            }
+        }
+    }
+}
+private struct ChartReader: View {
+    @Binding var item:Chart
+    let english:Bool
+    @Binding var tempo:Int
+    @Environment(\.dismiss) var dismiss
+    @State private var settings=false
+    @State private var count=1
+    func t(_ a:String,_ b:String)->String {english ? b:a}
+    var body:some View {
+        VStack {
+            HStack {
+                Button(t("Geri","Back")){dismiss()}
+                Spacer()
+                Text(item.title).lineLimit(1).bold()
+                Spacer()
+                Button { settings.toggle() } label:{Image(systemName:settings ? "checkmark":"slider.horizontal.3")}
+            }.padding()
+            if settings {
+                Form {
+                    TextField(t("Parça","Title"),text:$item.title)
+                    TextField(t("Sanatçı","Artist"),text:$item.artist)
+                    TextField(t("Akort","Tuning"),text:$item.tuning)
+                    Stepper("\(item.tempo) BPM",value:$item.tempo,in:30...250)
+                    Button(t("Metronom temposunu ayarla","Set metronome tempo")){tempo=item.tempo}
+                    Toggle(t("Favori","Favorite"),isOn:$item.star)
+                    Toggle(t("Sahne listesi","Setlist"),isOn:$item.inSet)
+                    TextField(t("Notlar","Notes"),text:$item.note,axis:.vertical)
+                }
+            } else {
+                Text("\(item.tempo) BPM · "+item.tuning).font(.caption)
+                if !item.note.isEmpty {Text(item.note).lineLimit(3).font(.caption).padding(.horizontal)}
+                PagePDF(file:item.file,page:item.page)
+                HStack {
+                    Button {item.page-=1} label:{Image(systemName:"chevron.left").frame(width:50,height:44)}.disabled(item.page<=0)
+                    Spacer()
+                    Text("\(item.page+1) / \(count)")
+                    Spacer()
+                    Button {item.page+=1} label:{Image(systemName:"chevron.right").frame(width:50,height:44)}.disabled(item.page>=count-1)
+                }.padding(.horizontal)
+            }
+        }.onAppear{count=PDFDocument(url:item.file)?.pageCount ?? 1}
+    }
+}
+private struct PagePDF:UIViewRepresentable {
+    let file:URL
+    let page:Int
+    func makeUIView(context:Context)->PDFView {
+        let v=PDFView()
+        v.displayMode = .singlePage
+        v.document=PDFDocument(url:file)
+        v.autoScales=true
+        return v
+    }
+    func updateUIView(_ view:PDFView,context:Context){
+        if let p=view.document?.page(at:page),view.currentPage !== p {view.go(to:p)}
     }
 }
