@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altı Tel • Gitar Akordu</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:480px;padding:22px 18px;background:#0d1015;color:#f3f4f5;font:15px system-ui;--lime:#cdfd69}
+header,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}header{margin-bottom:22px;font-size:21px;font-weight:800;letter-spacing:-.6px}small,footer,label{font-size:12px;color:#a5adba;font-weight:500;letter-spacing:0}b{color:var(--lime)}
+select,button{font:inherit;background:#202630;color:inherit;border:1px solid #343c48;border-radius:13px;padding:12px;cursor:pointer}
+select{display:block;width:100%;margin-top:6px;font-size:16px;color:white}label:first-child{flex:1}
+section{text-align:center;margin:16px 0;background:radial-gradient(ellipse at top,#253037,#171c24 70%);border:1px solid #303947;border-radius:24px;padding:22px 14px}
+#note{font:bold 78px system-ui;letter-spacing:-4px;line-height:1.2}#delta{font:16px monospace;color:var(--lime)}
+.track{height:38px;position:relative;margin:20px 7px 4px;background:repeating-linear-gradient(90deg,#687382 0 1px,transparent 1px 5%);border-right:1px solid #687382}
+.track:before{content:"";position:absolute;inset:0 45%;background:#bcff4d33;border-inline:1px solid var(--lime)}
+#needle{position:absolute;width:4px;top:-6px;bottom:-6px;border-radius:6px;background:white;transition:left .09s;transform:translateX(-50%)}
+#hint{margin:19px 0 0;font-weight:600;min-height:22px}#strings{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 16px}
+#strings button{padding:10px 0;font-size:18px;font-weight:bold}#strings small{display:block;margin-bottom:5px}
+.on{border-color:var(--lime);color:var(--lime);background:#273322}#mic{width:100%;font-weight:750;background:var(--lime);color:#12170b;font-size:17px;padding:16px}
+#tone{width:100%;margin:10px 0 16px}#auto{padding:8px 12px}footer{justify-content:center;text-align:center;line-height:1.6}
+</style>
+<header><span><b>〽</b> Altı Tel</span><small>GİTAR AKORDU</small></header>
+<div class="row"><label>Akort düzeni<select id="preset"></select></label><label>Referans · La<select id="ref"></select></label></div>
+<section><small id="hz">Ses bekleniyor</small><div id="note">—</div><div id="delta">— cent</div>
+<div class="track"><div id="needle" hidden></div></div><div class="row"><small>−50</small><b>0</b><small>+50</small></div>
+<div id="hint" role="status">Mikrofonu aç ve tek tel çal</div></section>
+<div class="row"><small>Kalından inceye · Tel seç</small><button id="auto">Otomatik</button></div>
+<div id="strings"></div><button id="mic">Mikrofonu aç</button><button id="tone"></button>
+<footer>Ses yalnızca cihazında işlenir. Kayıt yapılmaz.</footer>
+<script id="pitch">
+// Normalized squared difference on a fixed window. Return the first strong period.
+function pitch(x,sr){
+ const step=Math.max(1,Math.floor(sr/12000)),rate=sr/step;
+ const max=Math.ceil(rate/55),n=Math.floor(x.length/step)-max;
+ if(n<max)return 0;
+ let power=0;
+ for(let i=0;i<n;i++)power+=x[i*step]**2;
+ if(power/n<0.000009)return 0;
+ const d=new Float32Array(max+1);
+ let total=0;
+ for(let lag=1;lag<=max;lag++){
+   let sum=0;
+   for(let j=0;j<n*step;j+=step)sum+=(x[j]-x[j+lag*step])**2;
+   total+=sum;
+   d[lag]=total?sum*lag/total:1;
+   let k=lag-1;
+   if(k>=rate/410 && d[k]<.15 && d[k]<d[k-1] && d[k]<=d[lag]){
+     const offset=.5*(d[k-1]-d[lag])/(d[k-1]+d[lag]-2*d[k]);
+     return rate/(k+offset);
+   }
+ }
+ return 0;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const tunings={'Standart':[40,45,50,55,59,64],'Drop D':[38,45,50,55,59,64],'Mi bemol':[39,44,49,54,58,63],'Re standart':[38,43,48,53,57,62],'Drop C':[36,43,48,53,57,62],'DADGAD':[38,45,50,55,57,62]};
+for(let key in tunings)$('preset').add(new Option(key,key));
+for(let a=432;a<=446;a++)$('ref').add(new Option(a+' Hz',a,false,a===440));
+const midi=i=>tunings[$('preset').value][i];
+const freq=i=>+$('ref').value*2**((midi(i)-69)/12);
+const nameOf=i=>'C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ')[midi(i)%12]+(Math.floor(midi(i)/12)-1);
+let locked=null,index=0,ctx,stream,timer,osc,historyHz=[];
+function draw(){
+ $('auto').classList.toggle('on',locked===null);
+ $('auto').setAttribute('aria-pressed',locked===null);
+ $('strings').replaceChildren();
+ for(let i=0;i<6;i++){
+  let b=document.createElement('button');
+  b.innerHTML='<small>'+(6-i)+'</small>'+nameOf(i);
+  b.onclick=()=>select(i);
+  if(i===index&&(locked!==null||historyHz.length))b.className='on';
+  $('strings').append(b);
+ }
+ $('tone').textContent='▷  '+nameOf(index)+' dinle · '+freq(index).toFixed(1)+' Hz';
+}
+function reset(msg){
+ historyHz=[];$('needle').hidden=true;$('note').textContent=locked===null?'—':nameOf(index);
+ $('hz').textContent='Ses bekleniyor';$('delta').textContent='— cent';$('hint').textContent=msg;draw();
+}
+function select(i){locked=i;index=i??0;reset(stream?'Tek tel çal':'Mikrofonu aç ve tek tel çal')}
+$('auto').onclick=()=>select(null);
+$('preset').onchange=$('ref').onchange=()=>select(locked);
+function listen(analyser,buffer){
+ let misses=0;
+ timer=setInterval(()=>{
+  analyser.getFloatTimeDomainData(buffer);
+  const f=pitch(buffer,ctx.sampleRate);
+  if(!f){if(++misses===5)reset('Tek tel çal');return}
+  misses=0;historyHz.push(f);if(historyHz.length>3)historyHz.shift();
+  const hz=[...historyHz].sort((a,b)=>a-b)[Math.floor(historyHz.length/2)];
+  const diff=i=>1200*Math.log2(hz/freq(i));
+  let next=locked??[0,1,2,3,4,5].reduce((a,b)=>Math.abs(diff(a))<Math.abs(diff(b))?a:b);
+  if(next!==index||historyHz.length===1){index=next;draw()}
+  const c=Math.round(diff(index));
+  $('note').textContent=nameOf(index);$('hz').textContent=hz.toFixed(1)+' Hz · Hedef '+freq(index).toFixed(1)+' Hz';
+  $('delta').textContent=(c>0?'+':'')+c+' cent';
+  $('needle').hidden=false;$('needle').style.left=Math.max(0,Math.min(100,50+c))+'%';
+  $('hint').textContent=Math.abs(c)>100?'Teli ve oktavı kontrol et':Math.abs(c)<=5?'✓ Akort tamam':c<0?'↑ Biraz sık':'↓ Biraz gevşet';
+ },80);
+}
+async function audio(){ctx??=new AudioContext();await ctx.resume()}
+function stop(){
+ clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;
+ $('mic').textContent='Mikrofonu aç';reset('Mikrofon kapalı');
+}
+$('mic').onclick=async()=>{
+ if(stream)return stop();
+ if(!navigator.mediaDevices?.getUserMedia)return reset('HTTPS üzerinden Safari veya Chrome ile aç');
+ $('mic').disabled=true;
+ try{
+  await audio();osc?.stop();
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  if(document.hidden)return stop();
+  const a=ctx.createAnalyser();a.fftSize=ctx.sampleRate>96000?16384:ctx.sampleRate>48000?8192:4096;
+  ctx.createMediaStreamSource(stream).connect(a);
+  stream.getAudioTracks()[0].onended=stop;
+  $('mic').textContent='Mikrofonu kapat';reset('Tek tel çal');listen(a,new Float32Array(a.fftSize));
+ }catch(e){stop();reset(e.name==='NotAllowedError'?'Tarayıcıdan mikrofon izni ver':'Mikrofon açılamadı')}
+ finally{$('mic').disabled=false}
+};
+$('tone').onclick=async()=>{
+ if(stream)stop();
+ await audio();osc?.stop();osc=ctx.createOscillator();
+ let g=ctx.createGain(),t=ctx.currentTime;
+ osc.frequency.value=freq(index);osc.type='triangle';
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.24,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);
+ osc.connect(g).connect(ctx.destination);osc.start();osc.stop(t+2.5);
+ $('hint').textContent=nameOf(index)+' referans sesi · Mikrofon kapalı';
+};
+document.onvisibilitychange=()=>{if(document.hidden){stop();osc?.stop()}};
+draw();
+</script></html>
