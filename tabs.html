@@ -37,9 +37,14 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <label><span data-t="Ton|Key"></span><select id="rootKey"></select></label>
 <label><span data-t="Dizi|Mode"></span><select id="mode"><option value="1" data-t="Minör|Minor"></option><option value="0" data-t="Majör|Major"></option></select></label>
 <label>BPM<select id="tempo"></select></label></div>
+<label><span data-t="Ritim gitar tonu|Rhythm guitar tone"></span><select id="gTone"><option value="clean">Clean</option><option value="od">Overdrive</option><option value="auto" data-t="Tarza göre|Match style"></option></select></label>
+<div class="row">
+<label><span data-t="Ritim gitar|Guitar"></span> <output id="gOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="gVol" aria-label="Gitar / Guitar"></label>
+<label>Pad <output id="pOut">100%</output><input type="range" min="0" max="140" step="5" value="100" id="pVol" aria-label="Pad"></label>
+</div>
 <small id="preview"></small>
 <button class="on" id="build" data-t="Altyapı hazırla · 4:00|Prepare track · 4:00"></button>
-<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Klavye|Bass · Drums · Rhythm guitar · Keys"></small>
+<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad|Bass · Drums · Rhythm guitar · Stereo pad"></small>
 </div>
 <div class="row"><button class="on" id="choose" data-t="Ses seç|Choose audio"></button><span class="grow" id="trackName">MP3 · WAV · M4A</span></div>
 <input type="file" id="music" hidden accept="audio/*">
@@ -305,9 +310,11 @@ function optionsFor(id,options,selected){
  options.forEach((n,i)=>sel.add(new Option(n,i)));
  sel.selectedIndex=selected;sel.onchange=preview;
 }
-function selection(){return [+$('genre').value,+$('rootKey').value,$('mode').value==='1',Number($('tempo').selectedOptions[0].textContent)]}
+function selection(){return [+$('genre').value,+$('rootKey').value,$('mode').value==='1',Number($('tempo').selectedOptions[0].textContent),$('gTone').value,+$('gVol').value/100,+$('pVol').value/100]}
 function preview(){
  const args=selection();
+ $('gOut').textContent=$('gVol').value+'%';$('pOut').textContent=$('pVol').value+'%';
+ if(current||worker){cancelBuild();$('bandState').textContent=t('Yeni ayarlar için altyapıyı tekrar hazırla.|Prepare again to apply changes.')}
  $('preview').textContent=chart(...args).slice(0,styles[args[0]][6].length).map(x=>x.name).join('  ·  ');
 }
 function follow(){
@@ -328,7 +335,8 @@ function cancelBuild(){
 function build(){
  cancelBuild();const id=job;
  const args=selection(),[style,key,minor,bpm]=args;
- const title=styles[style][0]+' · '+keys[key]+(minor?'m':'')+' · '+bpm+' BPM';
+ const toneName=args[4]==='od'||(args[4]==='auto'&&styles[style][8]>=1)?'Overdrive':'Clean';
+ const title=styles[style][0]+' · '+keys[key]+(minor?'m':'')+' · '+bpm+' BPM · '+toneName;
  $('build').disabled=true;$('bandState').textContent=title+t(' hazırlanıyor…| preparing…');
  sound.pause();
  function finish(buffer){
@@ -358,9 +366,9 @@ function build(){
  }catch{fallback()}
 }
 if(typeof styles!=='undefined'){
- optionsFor('genre',styles.map(s=>s[0]),0);optionsFor('rootKey',keys,9);
- optionsFor('tempo',[90,100,110,120,130,140],1);
- $('mode').onchange=preview;preview();$('build').onclick=build;
+ optionsFor('genre',styles.map(s=>s[0]),16);optionsFor('rootKey',keys,9);
+ optionsFor('tempo',[90,100,110,120,130,140],0);
+ $('gTone').onchange=$('gVol').oninput=$('pVol').oninput=$('mode').onchange=preview;preview();$('build').onclick=build;
 }else $('bandForm').hidden=true;
 
 </script></html>
