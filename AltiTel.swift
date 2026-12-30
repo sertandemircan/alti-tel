@@ -60,6 +60,9 @@ private struct Studio: View {
                         Text(tr("Metronom|Metronome")).tag(true)
                     }.pickerStyle(.segmented).onChange(of:metro) { audio.stop() }
                     if metro { metronome } else { tuner }
+                    Link(destination:URL(string:"https://sertandemircan.github.io/alti-tel/tabs.html#backing")!) {
+                        Label("Backing Track · Web",systemImage:"play.circle.fill").frame(maxWidth:.infinity,minHeight:38)
+                    }.simultaneousGesture(TapGesture().onEnded { audio.stop() })
                     Button { audio.stop(); showTabs = true } label: { Label(tr("Tab arşivi|Tab library"),systemImage:"music.note.list").frame(maxWidth:.infinity,minHeight:40) }.buttonStyle(.bordered)
                     if audio.problem {
                         Text(tr("Ses açılamadı. Mikrofon iznini ve ses bağlantısını kontrol et.|Audio unavailable. Check microphone permission and audio route.")).foregroundStyle(.orange)

@@ -36,7 +36,7 @@ public final class MainActivity extends Activity {
     private PermissionRequest pending;
     private boolean foreground;
     private static final Map<String,String> types = Map.of(
-        "tabs.html","text/html","pdf.min.mjs","application/javascript",
+        "band.js","application/javascript","tabs.html","text/html","pdf.min.mjs","application/javascript",
         "pdf.worker.min.mjs","application/javascript","PDFJS-LICENSE.txt","text/plain",
         "index.html","text/html","pitch.js","application/javascript",
         "logo.svg","image/svg+xml","small.png","image/png","privacy.html","text/html");
@@ -64,7 +64,7 @@ public final class MainActivity extends Activity {
         settings.setBlockNetworkLoads(true);
         view.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return !r.getUrl().toString().equals(ORIGIN+"/tabs.html") && !r.getUrl().toString().equals(ORIGIN+"/index.html") &&
+                return !r.getUrl().toString().split("#")[0].equals(ORIGIN+"/tabs.html") && !r.getUrl().toString().equals(ORIGIN+"/index.html") &&
                     !r.getUrl().toString().equals(ORIGIN+"/privacy.html");
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -84,10 +84,11 @@ public final class MainActivity extends Activity {
         });
         view.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
-                if(!foreground || picker!=null || !(ORIGIN+"/tabs.html").equals(v.getUrl()))return false;
+                if(!foreground || picker!=null || !(ORIGIN+"/tabs.html").equals(v.getUrl().split("#")[0]))return false;
                 picker=cb;
+                boolean audio=Arrays.asList(params.getAcceptTypes()).contains("audio/*");
                 Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("application/pdf").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);
+                    .setType(audio?"audio/*":"application/pdf").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
                 try{startActivityForResult(intent,43);}
                 catch(android.content.ActivityNotFoundException e){picker=null;cb.onReceiveValue(null);}
                 return true;

@@ -6,9 +6,65 @@
 main{max-width:620px;margin:auto}header,.row,article,nav{display:flex;align-items:center;gap:7px}header{justify-content:space-between;margin:22px 0}a{color:var(--lime);text-decoration:none}header a{display:flex;align-items:center;gap:8px;font-weight:700}h1{font-size:30px;letter-spacing:-1px;margin:16px 0}small,p,label,summary{color:#b3bcbe;font-size:14px;line-height:1.5}button,input,textarea{border:1px solid #363e40;border-radius:12px;background:#202527;font:inherit;color:inherit;min-height:44px;padding:9px;min-width:0}button{cursor:pointer;font-weight:650;font-size:14px;touch-action:manipulation}button:disabled{opacity:.45}input,textarea{width:100%;margin:4px 0}button.on{color:#111;background:var(--lime);border-color:transparent}nav{margin:10px 0 20px}nav button,label,.grow{flex:1;min-width:0}
 article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;border:1px solid #34393c;border-radius:16px;margin:10px 0;gap:3px}article button{background:transparent;min-width:36px;border:0;padding:6px;font-size:20px;color:var(--lime)}article .grow{color:white;font-size:16px;text-align:left;overflow-wrap:anywhere}small{display:block;font-weight:400;font-size:13px;margin-top:5px}
 #bar{position:sticky;top:env(safe-area-inset-top);background:#101213;padding:8px 0;z-index:2}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#paper{overflow:auto;border-radius:5px;background:#272d30}canvas{display:block;width:100%}summary{cursor:pointer;padding:15px 0}#del{color:#ff998c}#msg{color:var(--lime)}#jump{width:60px;text-align:center}#count{font-size:14px}#empty{padding:28px 15px;text-align:center;border:1px dashed #475154;border-radius:15px}#note{white-space:pre-wrap;overflow-wrap:anywhere}#bar button{min-width:40px}
+
+#player,#cloud{margin:12px auto;max-width:620px;background:#1a2021;border:1px solid #364241;padding:0 14px 14px;border-radius:18px}
+#player{background:linear-gradient(125deg,#243129,#161d1f);padding-bottom:0}
+#player summary,#cloud summary{font-weight:650;color:var(--lime);font-size:16px}
+#player[open]{padding-bottom:14px}
+#player input[type=range]{accent-color:var(--lime);padding:0;margin:0;min-height:32px}
+#trackName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white}
+#player audio{width:100%;height:42px;margin:10px 0;color-scheme:dark}
+#player .row{margin-top:8px}#player output{font-variant-numeric:tabular-nums;color:var(--lime)}
+#cloud a{display:block;margin:10px 0}#cloud p{margin:8px 0}#cloud summary{padding-bottom:5px}
+#reader #player{margin:4px auto}#reader #player summary{padding:9px 0}
+
+#player select{width:100%;border-radius:10px;font:600 16px system-ui;background:#101617;color:#fff;border:1px solid #394942;padding:10px 5px;min-height:44px;margin:4px 0 9px}
+#bandForm{border-bottom:1px solid #38413a;padding-bottom:13px;margin-bottom:12px}
+#build{width:100%;margin-top:8px}
+#chord{font-size:32px;color:var(--lime);font-weight:700}
+#barInfo{font-size:14px;text-align:right}
+#beatLine{height:4px;accent-color:var(--lime);width:100%;display:block;margin:7px 0}
+#bandForm .row{margin-top:0}#trackName{font-size:13px}
 </style>
 <main id="library">
 <header><a href="index.html">‹ <img src="small.png" width="32" alt=""> Altı Tel</a><button id="add" class="on" data-t="＋ PDF ekle|＋ Add PDF"></button><input type="file" multiple hidden id="files" accept="application/pdf,.pdf"></header>
+<div id="dock">
+<details id="player">
+<summary>▷ &nbsp;Backing Track</summary>
+<div id="bandForm">
+<label><span data-t="Tarz|Style"></span><select id="genre"></select></label>
+<div class="row">
+<label><span data-t="Ton|Key"></span><select id="rootKey"></select></label>
+<label><span data-t="Dizi|Mode"></span><select id="mode"><option value="1" data-t="Minör|Minor"></option><option value="0" data-t="Majör|Major"></option></select></label>
+<label>BPM<select id="tempo"></select></label></div>
+<small id="preview"></small>
+<button class="on" id="build" data-t="Altyapı hazırla · 4:00|Prepare track · 4:00"></button>
+<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Klavye|Bass · Drums · Rhythm guitar · Keys"></small>
+</div>
+<div class="row"><button class="on" id="choose" data-t="Ses seç|Choose audio"></button><span class="grow" id="trackName">MP3 · WAV · M4A</span></div>
+<input type="file" id="music" hidden accept="audio/*">
+<div hidden id="deck">
+<div id="chords" hidden><div class="row"><span id="chord" class="grow"></span><span id="barInfo"></span></div><progress id="beatLine" max="1"></progress></div>
+<audio controls id="sound" preload="metadata"></audio>
+<div class="row"><label for="rate" data-t="Hız|Speed"></label><output id="pct">100%</output><button id="normal">1×</button></div>
+<input id="rate" type="range" min="50" max="150" value="100" step="5">
+<div class="row"><button id="setA" class="grow">A</button><button id="setB" class="grow">B</button><button id="repeat" data-t="↻ Tekrar|↻ Loop"></button><button id="clearLoop" aria-label="Sıfırla / Reset">×</button></div>
+<small role="status" id="loopHint"></small>
+</div>
+<small id="soundMsg" data-t="Dosya kaydedilmez. Tabı aynı sayfadan açarak eşlik edebilirsin.|Audio is temporary. Open a tab below to play along."></small>
+</details></div>
+<details id="cloud">
+<summary data-t="☁  Buluttan aç|☁  Open from cloud"></summary>
+<p data-t="Drive klasörüne bilgisayarından yükle. Telefonda aynı hesapla Dosyalar’dan seç. Buradan açılan PDF arşive kopyalanmaz.|Upload from your computer to Drive. Choose it from Files with the same account. This opens the PDF without saving to your library."></p>
+<button id="quick" class="on" data-t="PDF’yi kaydetmeden aç|Open PDF without saving"></button>
+<input type="file" id="tempPDF" hidden accept="application/pdf,.pdf">
+<div id="driveLinks">
+<a id="drive" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer">Google Drive ↗</a>
+<details><summary data-t="Drive klasörü bağla|Link a Drive folder"></summary>
+<input id="folder" type="url" aria-label="Google Drive" placeholder="https://drive.google.com/drive/folders/…">
+<button id="remember" data-t="Kısayolu kaydet|Save shortcut"></button>
+<small data-t="Bu bir klasör kısayoludur. Yerel arşiv ve notlar otomatik yüklenmez.|Shortcut only. Local tabs and notes are not uploaded automatically."></small>
+</details></div></details>
 <h1 data-t="Tab arşivim|My tabs"></h1>
 <input type="search" id="q" aria-label="Ara / Search">
 <nav><button class="on" data-t="Tümü|All"></button><button data-t="Favoriler|Favorites"></button><button data-t="Sahne|Set list"></button></nav>
@@ -21,7 +77,7 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <div class="row"><button id="back" data-t="‹ Arşiv|‹ Library"></button><strong class="grow" id="title"></strong><button id="star">☆</button><button id="stage"></button></div>
 <div class="row"><button id="prev">◀</button><input id="jump" type="number" min="1" aria-label="Sayfa / Page"><span class="grow" id="count"></span><button id="next">▶</button><button id="zoom">100%</button></div>
 </div>
-<div id="paper"><canvas></canvas></div>
+<div id="playing"></div><div id="paper"><canvas></canvas></div>
 <p id="note"></p>
 <details><summary data-t="Şarkı bilgileri ve çalışma notları|Song details and practice notes"></summary>
 <label><span data-t="Şarkı|Title"></span><input id="song" maxlength="180"></label>
@@ -30,6 +86,7 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <textarea id="notes" rows="3" maxlength="2000" aria-label="Notlar / Notes"></textarea>
 <div class="row"><button class="on grow" id="save" data-t="Kaydet|Save"></button><button id="del" data-t="Arşivden sil|Remove"></button></div>
 </details></section>
+<script src="band.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let en=false;
@@ -58,7 +115,7 @@ function get(store,key){
  });
 }
 function error(){alert(t('İşlem tamamlanamadı. Boş alanı ve tarayıcı depolama iznini kontrol et.|Could not complete the action. Check free space and browser storage permissions.'))}
-function update(...rows){return tx(m=>rows.forEach(c=>m.put(c,c.id))).catch(error)}
+function update(...rows){if(rows.some(r=>r.temporary))return;return tx(m=>rows.forEach(c=>m.put(c,c.id))).catch(error)}
 function action(row,label,fn,hint){
  const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.title=hint;b.setAttribute('aria-label',hint);row.append(b);return b;
 }
@@ -125,11 +182,15 @@ function info(){
  $('stage').textContent=(active.set?'✓ ':'+ ')+t('Sahne|Set');
  $('note').textContent=[active.artist,active.tuning,active.bpm&&active.bpm+' BPM',active.notes].filter(Boolean).join(' · ');
 }
-async function openTab(c){
+async function openTab(c,source){
  if(active)return;
  active=c;
  try{
- doc=await loadPDF(await (await get('pdf',c.id)).arrayBuffer());
+ doc=await loadPDF(await (source||await get('pdf',c.id)).arrayBuffer());
+ c.pages=doc.numPages;
+ for(const key of ['star','stage','save','del'])$(key).hidden=!!source;
+ $('notes').closest('details').hidden=!!source;
+ $('playing').append($('player'));$('player').open=!sound.paused;
  $('library').hidden=true;$('reader').hidden=false;
  $('song').value=c.title;for(const k of ['artist','tuning','bpm','notes'])$(k).value=c[k];
  $('jump').max=c.pages;$('count').textContent='/ '+c.pages;
@@ -162,16 +223,144 @@ $('save').onclick=()=>{
  if(!$('bpm').reportValidity())return;
  active.title=$('song').value.trim()||active.title;
  for(const k of ['artist','tuning','bpm','notes'])active[k]=$(k).value.trim();
- update(active);info();document.querySelector('details').open=false;
+ update(active);info();$('notes').closest('details').open=false;
 };
 $('back').onclick=()=>{
  generation++;task?.cancel();doc.destroy();active=doc=task=null;
- document.querySelector('canvas').width=0;document.querySelector('details').open=false;
- $('reader').hidden=true;$('library').hidden=false;$('msg').textContent='';draw();window.scrollTo(0,0);
+ document.querySelector('canvas').width=0;$('notes').closest('details').open=false;
+ $('dock').append($('player'));$('reader').hidden=true;$('library').hidden=false;$('msg').textContent='';draw();window.scrollTo(0,0);
 };
 $('del').onclick=async()=>{
  if(!confirm(t('Bu PDF ve notları arşivden silinsin mi?|Remove this PDF and notes from your library?')))return;
  const id=active.id;
  try{await tx((m,p)=>{m.delete(id);p.delete(id)});items=items.filter(c=>c.id!==id);if(active?.id===id)$('back').click();else draw()}catch{error()}
 };
+const sound=$('sound'),player=$('player');
+let url='',a=0,b=null,loop=false,frame;
+function stamp(sec){return Math.floor(sec/60)+':'+(sec%60).toFixed(1).padStart(4,'0')}
+function loopUI(){
+ $('setA').textContent='A '+stamp(a);
+ $('setB').textContent=b===null?'B —':'B '+stamp(b);
+ $('repeat').classList.toggle('on',loop);
+ $('repeat').setAttribute('aria-pressed',String(loop));
+ $('loopHint').textContent=loop?(b===null?t('Tüm parça|Full track'):stamp(a)+' → '+stamp(b)):t('Başlangıçta A’ya, bitişte B’ye dokun.|Tap A at the start, then B at the end.');
+ sound.loop=loop&&b===null;
+}
+function resetLoop(){a=0;b=null;loop=false;loopUI()}
+function checkLoop(){if(loop&&b!==null&&sound.currentTime>=b)sound.currentTime=a}
+function tick(){checkLoop();follow();if(!sound.paused)frame=requestAnimationFrame(tick)}
+sound.onplay=()=>{cancelAnimationFrame(frame);tick()};
+sound.onpause=()=>cancelAnimationFrame(frame);
+sound.ontimeupdate=checkLoop;
+sound.onended=()=>{if(loop&&b!==null){sound.currentTime=a;sound.play().catch(()=>{})}};
+$('setA').onclick=()=>{a=sound.currentTime;b=null;loop=false;loopUI()};
+$('setB').onclick=()=>{
+ if(sound.currentTime<a+.25){$('loopHint').textContent=t('B noktası A’dan en az 0,25 sn sonra olmalı.|Set B at least 0.25s after A.');return}
+ b=sound.currentTime;loop=true;sound.currentTime=a;loopUI();
+};
+$('repeat').onclick=()=>{loop=!loop;if(loop&&b!==null)sound.currentTime=a;loopUI()};
+$('clearLoop').onclick=resetLoop;
+$('rate').oninput=()=>{sound.preservesPitch=true;sound.playbackRate=+$('rate').value/100;$('pct').textContent=$('rate').value+'%'};
+$('normal').onclick=()=>{$('rate').value=100;$('rate').oninput()};
+$('choose').onclick=()=>$('music').click();
+$('music').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ cancelBuild();current=null;$('chords').hidden=true;sound.pause();resetLoop();if(url)URL.revokeObjectURL(url);
+ url=URL.createObjectURL(f);sound.src=url;$('trackName').textContent=f.name;
+ $('soundMsg').textContent=t($('soundMsg').dataset.t);
+ $('normal').click();$('deck').hidden=false;e.target.value='';
+};
+sound.onerror=()=>{$('deck').hidden=true;$('soundMsg').textContent=t('Bu ses dosyası açılamadı. MP3 veya WAV dene.|Cannot play this audio. Try MP3 or WAV.')};
+window.addEventListener('pagehide',()=>sound.pause());
+window.stopStudio=()=>sound.pause();
+if(location.hash==='#backing')player.open=true;
+$('quick').onclick=()=>$('tempPDF').click();
+$('tempPDF').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ openTab({temporary:true,title:f.name,page:1,artist:'',tuning:'',bpm:'',notes:''},f);
+};
+function useFolder(id){
+ if(!/^[A-Za-z0-9_-]{12,160}$/.test(id))return false;
+ $('drive').href='https://drive.google.com/drive/folders/'+id;
+ $('drive').textContent=t('Drive klasörüm ↗|My Drive folder ↗');
+ $('folder').value=$('drive').href;
+ try{localStorage.setItem('altiFolder',id)}catch{}
+ return true;
+}
+if(location.hostname==='appassets.androidplatform.net')$('driveLinks').hidden=true;
+else{
+ const folder=new URLSearchParams(location.hash.slice(1)).get('drive');
+ if(folder&&useFolder(folder))$('cloud').open=true;
+ else try{useFolder(localStorage.getItem('altiFolder')||'')}catch{}
+ $('remember').onclick=()=>{
+ const m=$('folder').value.trim().match(/^https:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)(?:[/?#].*)?$/);
+ if(!m||!useFolder(m[1]))return alert(t('Drive klasör bağlantısı gerekli.|Enter a Google Drive folder link.'));
+ $('folder').closest('details').open=false;
+ };
+}
+
+let current=null,worker=null,job=0;
+function optionsFor(id,options,selected){
+ const sel=$(id);
+ options.forEach((n,i)=>sel.add(new Option(n,i)));
+ sel.selectedIndex=selected;sel.onchange=preview;
+}
+function selection(){return [+$('genre').value,+$('rootKey').value,$('mode').value==='1',Number($('tempo').selectedOptions[0].textContent)]}
+function preview(){
+ const args=selection();
+ $('preview').textContent=chart(...args).slice(0,styles[args[0]][6].length).map(x=>x.name).join('  ·  ');
+}
+function follow(){
+ if(!current)return;
+ const pos=sound.currentTime*current.bpm/240;
+ const i=Math.min(current.bpm-1,Math.floor(pos));
+ $('beatLine').value=pos-i;
+ if(i===current.bar)return;
+ current.bar=i;
+ $('chord').textContent=current.rows[i].name;
+ $('barInfo').textContent=(i+1)+' / '+current.bpm+'   →   '+(current.rows[i+1]?.name||'■');
+}
+sound.onseeked=follow;
+function cancelBuild(){
+ job++;worker?.terminate();worker=null;
+ $('build').disabled=false;$('bandState').textContent=t($('bandState').dataset.t);
+}
+function build(){
+ cancelBuild();const id=job;
+ const args=selection(),[style,key,minor,bpm]=args;
+ const title=styles[style][0]+' · '+keys[key]+(minor?'m':'')+' · '+bpm+' BPM';
+ $('build').disabled=true;$('bandState').textContent=title+t(' hazırlanıyor…| preparing…');
+ sound.pause();
+ function finish(buffer){
+ if(id!==job)return;
+ cancelBuild();resetLoop();
+ if(url)URL.revokeObjectURL(url);
+ current={bpm,rows:chart(...args),bar:-1};
+ url=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));
+ sound.src=url;$('trackName').textContent=title;
+ $('normal').click();$('chords').hidden=false;$('deck').hidden=false;
+ $('soundMsg').textContent=t('Hazır. Oynatmak için ▶ düğmesine dokun.|Ready. Tap ▶ to play.');
+ $('bandState').textContent='✓ '+title+' · 4:00';
+ follow();sound.scrollIntoView({block:'nearest'});
+ }
+ function fallback(){
+ worker?.terminate();worker=null;
+ setTimeout(()=>{
+ if(job!==id)return;
+ try{finish(renderBand(...args))}catch{cancelBuild();$('bandState').textContent=t('Altyapı hazırlanamadı.|Could not render track.')}
+ },30);
+ }
+ try{
+ const source='const styles='+JSON.stringify(styles)+',keys='+JSON.stringify(keys)+';\n'+chart.toString()+'\n'+renderBand.toString()+'\nonmessage=e=>{const bytes=renderBand(...e.data);postMessage(bytes,[bytes])}';
+ const u=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+ try{worker=new Worker(u)}finally{URL.revokeObjectURL(u)}
+ worker.onmessage=e=>finish(e.data);worker.onerror=fallback;worker.postMessage(args);
+ }catch{fallback()}
+}
+if(typeof styles!=='undefined'){
+ optionsFor('genre',styles.map(s=>s[0]),0);optionsFor('rootKey',keys,9);
+ optionsFor('tempo',[90,100,110,120,130,140],1);
+ $('mode').onchange=preview;preview();$('build').onclick=build;
+}else $('bandForm').hidden=true;
+
 </script></html>
