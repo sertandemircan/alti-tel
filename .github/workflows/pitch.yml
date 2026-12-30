@@ -1,0 +1,19 @@
+name: Swift pitch verification
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Pitch.swift', 'PitchTests.swift', '.github/workflows/pitch.yml']
+permissions:
+  contents: read
+jobs:
+  pitch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test Swift pitch detection
+        run: |
+          swiftc -O Pitch.swift PitchTests.swift -o "$RUNNER_TEMP/pitch-tests"
+          "$RUNNER_TEMP/pitch-tests"
