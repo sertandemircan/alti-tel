@@ -1,25 +1,27 @@
-# Altı Tel • v0.1.0
+# Altı Tel • v1.0
 
-[Akort uygulamasını aç](https://sertandemircan.github.io/alti-tel/)
+[Akort uygulamasını aç / Open tuner](https://sertandemircan.github.io/alti-tel/)
 
-A Turkish, dependency-free six-string guitar tuner. Audio processing stays in the browser.
+Tarayıcıda çalışan Türkçe ve İngilizce akort cihazı ve metronom. Reklam, hesap ve harici bağımlılık yok. Mikrofon sesi kaydedilmez veya sunucuya gönderilmez.
 
-## Çalıştırma
+## Hızlı başlangıç
 
-Bu dizinde `python3 -m http.server 8000 --bind 127.0.0.1` çalıştırıp aynı bilgisayarda http://localhost:8000 adresini açın. Telefonda mikrofon erişimi için HTTPS üzerinden açın. Dosya önizlemeleri mikrofonu engelleyebilir.
+Enstrüman ve düzen seçin, mikrofonu açın. Diğer telleri susturup tek açık tel çalın. Gösterilen nota hedef, ilk Hz değeri ölçümdür. ±3 cent içinde onay görünür. Otomatik mod en yakın hedefi seçer. Büyük değişikliklerde teli elle kilitleyin ve oktavı doğrulayın. Strobe, ölçülen cent sapmasına göre kayan bir görselleştirmedir. Referans sesi ve metronom mikrofonu kapatır. Sekme arka plana geçince ses durur.
 
-## Kullanım
+- Gitar için 10 düzen, bas için 3, ukulele için 3, bağlama için 2 düzen ve kromatik mod.
+- Bağlama grupları üstten alta A3 G3 D4 veya G3 D3 A3. Bunlar örnek konser perdeleridir. Sazınızın tel ve boyuna uygun düzeni kontrol edin. Oktav tellerini ayrı ölçün.
+- A4 432–446 Hz. Akort ve tempo seçimi yerel olarak hatırlanır.
+- Metronom 30–250 BPM, tap tempo ve 7 ölçü. İlk vuruş vurgulu. 6/8, 7/8 ve 9/8 için her tık bir sekizliktir.
+- Safari paylaşım menüsünden veya Android Chrome menüsünden ana ekrana eklenebilir. İlk açılışta çevrimdışı hazır işaretini bekleyin. Tarayıcının önbelleği silinirse yeniden bağlanın.
 
-Akort düzenini ve La referansını seçin. Mikrofon izni verin. Diğer telleri susturup tek tel çalın. Otomatik mod en yakın hedefi seçer. Akort çok bozuksa önce doğru teli elle seçin ve oktavı kontrol edin. Gösterilen nota hedef, Hz değeri ölçümdür. ±5 cent içinde onay görünür. Referans sesi mikrofonu kapatır.
+## English
 
-## GitHub Pages
+Bilingual, dependency-free instrument tuner and metronome. Tap EN to switch languages. Play one open string at a time. Select a string to lock it. The animated strobe shows estimated pitch deviation. Background noise and overtones can cause octave errors. Audio stays on the device.
 
-Herkese açık bir depoya bu klasörün içeriğini yükleyin. index.html ana dizinde olmalı. Settings → Pages → Deploy from a branch → main → / (root) → Save. Yayınlanan HTTPS adresini Safari veya Chrome'da açın.
+## Development
 
-## Test ve katkı
+Serve with HTTPS or run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000. Run `node test.cjs` and `node smoke.cjs` with Node 22+. Synthetic pitch tests and mocked controls do not replace hardware testing. Increment the cache version in sw.js when publishing changes.
 
-Node.js ile `node test.cjs` ve `node smoke.cjs` çalıştırın. İlk test 44,1 ve 48 kHz örneklemede 6 düzen × 6 tel × 3 sapma ile sessizliği dener. İkincisi sahte arayüz ve yapay sesle Drop D akışını sınar. Gerçek mikrofon testleri bekleniyor. Gürültü ve güçlü üst harmonikler oktav hatasına neden olabilir.
+Report issues with your browser, instrument, tuning, string and measured deviation. No audio recording needed.
 
-Hata bildirirken cihaz, tarayıcı, akort düzeni, tel ve karşılaştırdığınız akort cihazındaki farkı belirtin. Ses kaydı paylaşmanız gerekmez.
-
-MIT
+MIT · Developed by Sertan Demircan
