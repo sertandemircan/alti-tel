@@ -1,0 +1,46 @@
+name: Altı Tel Android
+on:
+  workflow_dispatch:
+  push:
+    paths: ['MainActivity.java', 'make_android.py', 'index.html', 'pitch.js', 'privacy.html', 'small.png', 'icon.png', 'logo.svg', '.github/workflows/android.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+      - name: Test pitch and generate project
+        run: |
+          node test.cjs
+          node smoke.cjs
+          python3 make_android.py
+      - name: Android test APK and unsigned bundle
+        run: gradle -p AndroidApp --no-daemon assembleDebug bundleRelease
+      - name: Verify output files and contents
+        run: |
+          cd AndroidApp/build/outputs
+          cp apk/debug/*.apk AltiTel-debug.apk
+          cp bundle/release/*.aab AltiTel-unsigned.aab
+          unzip -tq AltiTel-debug.apk
+          unzip -tq AltiTel-unsigned.aab
+          unzip -Z1 AltiTel-unsigned.aab | grep '^base/assets/index.html$'
+          unzip -Z1 AltiTel-unsigned.aab | grep '^base/assets/pitch.js$'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AltiTel-Android
+          if-no-files-found: error
+          path: |
+            AndroidApp/build/outputs/AltiTel-debug.apk
+            AndroidApp/build/outputs/AltiTel-unsigned.aab
