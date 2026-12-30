@@ -1,6 +1,8 @@
 package com.sertandemircan.altitel;
 
 import android.Manifest;
+import android.content.Intent;
+import android.net.Uri;
 import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
@@ -14,9 +16,28 @@ public final class MainActivity extends Activity {
     private static final String ORIGIN = "https://" + HOST;
     private static final String AUDIO = PermissionRequest.RESOURCE_AUDIO_CAPTURE;
     private WebView view;
+    private ValueCallback<Uri[]> picker;
+    @Override protected void onActivityResult(int code,int result,Intent data){
+        super.onActivityResult(code,result,data);
+        if(code!=43 || picker==null)return;
+        ValueCallback<Uri[]> callback=picker;
+        picker=null;
+        List<Uri> files=new ArrayList<>();
+        if(result==RESULT_OK && data!=null){
+            android.content.ClipData clip=data.getClipData();
+            for(int i=0;i<(clip==null?1:clip.getItemCount());i++){
+                Uri uri=clip==null?data.getData():clip.getItemAt(i).getUri();
+                if(uri!=null && "content".equals(uri.getScheme()) && checkUriPermission(uri,
+                    android.os.Process.myPid(),android.os.Process.myUid(),Intent.FLAG_GRANT_READ_URI_PERMISSION)==PackageManager.PERMISSION_GRANTED)files.add(uri);
+            }
+        }
+        callback.onReceiveValue(files.isEmpty()?null:files.toArray(new Uri[0]));
+    }
     private PermissionRequest pending;
     private boolean foreground;
     private static final Map<String,String> types = Map.of(
+        "tabs.html","text/html","pdf.min.mjs","application/javascript",
+        "pdf.worker.min.mjs","application/javascript","PDFJS-LICENSE.txt","text/plain",
         "index.html","text/html","pitch.js","application/javascript",
         "logo.svg","image/svg+xml","small.png","image/png","privacy.html","text/html");
 
@@ -43,7 +64,7 @@ public final class MainActivity extends Activity {
         settings.setBlockNetworkLoads(true);
         view.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return !r.getUrl().toString().equals(ORIGIN+"/index.html") &&
+                return !r.getUrl().toString().equals(ORIGIN+"/tabs.html") && !r.getUrl().toString().equals(ORIGIN+"/index.html") &&
                     !r.getUrl().toString().equals(ORIGIN+"/privacy.html");
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -62,6 +83,15 @@ public final class MainActivity extends Activity {
             }
         });
         view.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
+                if(!foreground || picker!=null || !(ORIGIN+"/tabs.html").equals(v.getUrl()))return false;
+                picker=cb;
+                Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/pdf").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);
+                try{startActivityForResult(intent,43);}
+                catch(android.content.ActivityNotFoundException e){picker=null;cb.onReceiveValue(null);}
+                return true;
+            }
             @Override public void onPermissionRequest(PermissionRequest r) {
                 if (!foreground || pending != null || !ORIGIN.equals(r.getOrigin().getScheme()+"://"+r.getOrigin().getAuthority()) ||
                     !Arrays.asList(r.getResources()).contains(AUDIO)) { r.deny(); return; }

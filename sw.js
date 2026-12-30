@@ -1,5 +1,5 @@
-const version='alti-tel-1.1.0';
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','pitch.js','logo.svg','icon.png','small.png','app.webmanifest'])).then(()=>self.skipWaiting())));
+const version='alti-tel-1.2.0';
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','pitch.js','tabs.html','pdf.min.mjs','pdf.worker.min.mjs','PDFJS-LICENSE.txt','logo.svg','icon.png','small.png','app.webmanifest'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('alti-tel-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  if(/\/tonlar\.(html|json)$/.test(new URL(e.request.url).pathname))return;

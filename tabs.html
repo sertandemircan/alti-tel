@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101213"><title>Altı Tel · Tablar</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;background:#101213;color:#f6f7f1;font:16px system-ui;--lime:#c4ff64;padding:env(safe-area-inset-top) 12px calc(22px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}header,.row,article,nav{display:flex;align-items:center;gap:7px}header{justify-content:space-between;margin:22px 0}a{color:var(--lime);text-decoration:none}header a{display:flex;align-items:center;gap:8px;font-weight:700}h1{font-size:30px;letter-spacing:-1px;margin:16px 0}small,p,label,summary{color:#b3bcbe;font-size:14px;line-height:1.5}button,input,textarea{border:1px solid #363e40;border-radius:12px;background:#202527;font:inherit;color:inherit;min-height:44px;padding:9px;min-width:0}button{cursor:pointer;font-weight:650;font-size:14px;touch-action:manipulation}button:disabled{opacity:.45}input,textarea{width:100%;margin:4px 0}button.on{color:#111;background:var(--lime);border-color:transparent}nav{margin:10px 0 20px}nav button,label,.grow{flex:1;min-width:0}
+article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;border:1px solid #34393c;border-radius:16px;margin:10px 0;gap:3px}article button{background:transparent;min-width:36px;border:0;padding:6px;font-size:20px;color:var(--lime)}article .grow{color:white;font-size:16px;text-align:left;overflow-wrap:anywhere}small{display:block;font-weight:400;font-size:13px;margin-top:5px}
+#bar{position:sticky;top:env(safe-area-inset-top);background:#101213;padding:8px 0;z-index:2}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#paper{overflow:auto;border-radius:5px;background:#272d30}canvas{display:block;width:100%}summary{cursor:pointer;padding:15px 0}#del{color:#ff998c}#msg{color:var(--lime)}#jump{width:60px;text-align:center}#count{font-size:14px}#empty{padding:28px 15px;text-align:center;border:1px dashed #475154;border-radius:15px}#note{white-space:pre-wrap;overflow-wrap:anywhere}#bar button{min-width:40px}
+</style>
+<main id="library">
+<header><a href="index.html">‹ <img src="small.png" width="32" alt=""> Altı Tel</a><button id="add" class="on" data-t="＋ PDF ekle|＋ Add PDF"></button><input type="file" multiple hidden id="files" accept="application/pdf,.pdf"></header>
+<h1 data-t="Tab arşivim|My tabs"></h1>
+<input type="search" id="q" aria-label="Ara / Search">
+<nav><button class="on" data-t="Tümü|All"></button><button data-t="Favoriler|Favorites"></button><button data-t="Sahne|Set list"></button></nav>
+<p id="msg" role="status"></p><div id="list"></div>
+<p data-t="PDF’ler bu cihazda kalır. Tarayıcı veya uygulama verilerini silersen arşivin de silinebilir. Orijinalleri sakla.|PDFs stay on this device. Clearing browser or app data may erase this library. Keep your originals."></p>
+<small><a href="PDFJS-LICENSE.txt">PDF.js · Apache 2.0</a></small>
+</main>
+<section hidden id="reader">
+<div id="bar">
+<div class="row"><button id="back" data-t="‹ Arşiv|‹ Library"></button><strong class="grow" id="title"></strong><button id="star">☆</button><button id="stage"></button></div>
+<div class="row"><button id="prev">◀</button><input id="jump" type="number" min="1" aria-label="Sayfa / Page"><span class="grow" id="count"></span><button id="next">▶</button><button id="zoom">100%</button></div>
+</div>
+<div id="paper"><canvas></canvas></div>
+<p id="note"></p>
+<details><summary data-t="Şarkı bilgileri ve çalışma notları|Song details and practice notes"></summary>
+<label><span data-t="Şarkı|Title"></span><input id="song" maxlength="180"></label>
+<label><span data-t="Sanatçı|Artist"></span><input id="artist" maxlength="140"></label>
+<div class="row"><label><span data-t="Akort|Tuning"></span><input id="tuning" maxlength="50"></label><label>BPM<input id="bpm" type="number" min="20" max="400"></label></div>
+<textarea id="notes" rows="3" maxlength="2000" aria-label="Notlar / Notes"></textarea>
+<div class="row"><button class="on grow" id="save" data-t="Kaydet|Save"></button><button id="del" data-t="Arşivden sil|Remove"></button></div>
+</details></section>
+<script>
+const $=id=>document.getElementById(id);
+let en=false;
+try{en=!!JSON.parse(localStorage.altitel1).en}catch{}
+const t=s=>s.split('|')[+en],lower=s=>s.toLocaleLowerCase(en?'en':'tr').replaceAll('ı','i');
+document.documentElement.lang=en?'en':'tr';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+$('q').placeholder=t('Şarkı, sanatçı veya not ara|Search titles, artists or notes');
+let db,items=[],filter=0,active,doc,lib,task,generation=0;
+const ready=new Promise((ok,fail)=>{
+ const r=indexedDB.open('altitel-tabs',1);
+ r.onupgradeneeded=()=>['meta','pdf'].forEach(n=>r.result.createObjectStore(n));
+ r.onerror=fail;r.onsuccess=()=>{db=r.result;ok()};
+});
+function tx(fn){
+ return new Promise((ok,fail)=>{
+ const tr=db.transaction(['meta','pdf'],'readwrite');
+ tr.oncomplete=ok;tr.onabort=fail;
+ fn(tr.objectStore('meta'),tr.objectStore('pdf'));
+ });
+}
+function get(store,key){
+ return new Promise((ok,fail)=>{
+ const s=db.transaction(store).objectStore(store),r=key?s.get(key):s.getAll();
+ r.onsuccess=()=>ok(r.result);r.onerror=fail;
+ });
+}
+function error(){alert(t('İşlem tamamlanamadı. Boş alanı ve tarayıcı depolama iznini kontrol et.|Could not complete the action. Check free space and browser storage permissions.'))}
+function update(...rows){return tx(m=>rows.forEach(c=>m.put(c,c.id))).catch(error)}
+function action(row,label,fn,hint){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.title=hint;b.setAttribute('aria-label',hint);row.append(b);return b;
+}
+function draw(){
+ const term=lower($('q').value.trim()),list=$('list');list.replaceChildren();
+ const shown=items.filter(c=>(!filter||(filter===1?c.star:c.set))&&lower([c.title,c.artist,c.notes,c.tuning].join(' ')).includes(term));
+ shown.forEach((c,i)=>{
+ const row=document.createElement('article');
+ action(row,c.star?'★':'☆',()=>{c.star=!c.star;update(c);draw()},t('Favori|Favorite'));
+ const b=action(row,c.title,()=>openTab(c),c.title);b.className='grow';
+ const sub=document.createElement('small');sub.textContent=[c.artist,c.tuning,c.bpm&&c.bpm+' BPM',c.page+' / '+c.pages].filter(Boolean).join(' · ');b.append(sub);
+ if(filter===2&&!term){
+ for(const d of [-1,1]){
+ const other=shown[i+d];
+ action(row,d<0?'↑':'↓',()=>{
+ const a=items.indexOf(c),b=items.indexOf(other);
+ [items[a],items[b]]=[other,c];[c.order,other.order]=[other.order,c.order];update(c,other);draw();
+ },d<0?t('Yukarı|Up'):t('Aşağı|Down')).disabled=!other;
+ }
+ }else action(row,c.set?'✓':'+',()=>{c.set=!c.set;update(c);draw()},t('Sahne listesi|Set list'));
+ list.append(row);
+ });
+ if(!shown.length){
+ const empty=document.createElement('p');empty.id='empty';
+ empty.textContent=term?t('Eşleşme bulunamadı.|No matches.'):t(['İlk tabını eklemek için “PDF ekle”ye dokun. Birden fazla dosya seçebilirsin.|Tap Add PDF to choose one or more tabs.','Favori tabların için ☆ simgesine dokun.|Tap ☆ to add favorites.','Tümü bölümünde + ile parçaları ekle. Burada oklarla sırala.|Use + in All to add songs, then use the arrows here to reorder.'][filter]);list.append(empty);
+ }
+}
+const filters=[...document.querySelectorAll('nav button')];
+filters.forEach((b,i)=>b.onclick=()=>{filter=i;filters.forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('q').oninput=draw;
+$('add').disabled=true;
+ready.then(async()=>{items=(await get('meta')).sort((a,b)=>a.order-b.order);draw();$('add').disabled=false}).catch(error);
+async function loadPDF(bytes){
+ if(!lib){
+ lib=await import('./pdf.min.mjs');
+ lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.min.mjs',location.href).href;
+ if(location.hostname==='appassets.androidplatform.net')await import('./pdf.worker.min.mjs');
+ }
+ return lib.getDocument({data:new Uint8Array(bytes),useWasm:false,isEvalSupported:false,useSystemFonts:true}).promise;
+}
+$('add').onclick=()=>$('files').click();
+$('files').onchange=async e=>{
+ const files=Array.from(e.target.files);e.target.value='';if(!files.length)return;
+ $('add').disabled=true;let added=0,same=0,bad=0;
+ for(const f of files){
+ $('msg').textContent=t('Kontrol ediliyor… |Checking… ')+f.name;
+ try{
+ const data=await f.arrayBuffer(),id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).join('-');
+ if(items.some(c=>c.id===id)){same++;continue}
+ const pdf=await loadPDF(data),pages=pdf.numPages;
+ await pdf.destroy();
+ const parts=f.name.replace(/\.pdf$/i,'').replace(/ - Songsterr(?:\s*\(\d+\))?$/i,'').split(' - ');
+ const artist=parts.length>1?parts.shift():'';
+ const c={id,title:parts.join(' - ')||'PDF',artist,page:1,pages,star:false,set:false,tuning:'',notes:'',bpm:'',order:(items.at(-1)?.order||0)+1};
+ await tx((m,p)=>{m.add(c,id);p.add(new Blob([f],{type:'application/pdf'}),id)});
+ items.push(c);added++;
+ }catch{bad++}
+ }
+ $('add').disabled=false;$('q').value='';filters[0].click();
+ $('msg').textContent=[added+' '+t('eklendi|added'),same&&same+' '+t('zaten arşivde|already saved'),bad&&bad+' '+t('eklenemedi. PDF’yi ve boş alanı kontrol et.|failed. Check PDF and storage.')].filter(Boolean).join(' · ');
+};
+function info(){
+ $('title').textContent=active.title;$('star').textContent=active.star?'★':'☆';
+ $('stage').textContent=(active.set?'✓ ':'+ ')+t('Sahne|Set');
+ $('note').textContent=[active.artist,active.tuning,active.bpm&&active.bpm+' BPM',active.notes].filter(Boolean).join(' · ');
+}
+async function openTab(c){
+ if(active)return;
+ active=c;
+ try{
+ doc=await loadPDF(await (await get('pdf',c.id)).arrayBuffer());
+ $('library').hidden=true;$('reader').hidden=false;
+ $('song').value=c.title;for(const k of ['artist','tuning','bpm','notes'])$(k).value=c[k];
+ $('jump').max=c.pages;$('count').textContent='/ '+c.pages;
+ info();zoom(100);show(c.page);
+ }catch{active=null;alert(t('PDF açılamadı.|Unable to open PDF.'))}
+}
+async function show(n){
+ const seq=++generation;task?.cancel();
+ n=Math.max(1,Math.min(active.pages,Math.round(n)||1));
+ $('jump').value=n;$('prev').disabled=n===1;$('next').disabled=n===active.pages;
+ const canvas=document.querySelector('canvas');canvas.width=0;
+ window.scrollTo(0,0);$('paper').scrollLeft=0;
+ try{
+ const page=await doc.getPage(n);if(seq!==generation)return;
+ const v=page.getViewport({scale:1}),viewport=page.getViewport({scale:Math.min(1900/v.width,2600/v.height)});
+ canvas.width=viewport.width;canvas.height=viewport.height;
+ task=page.render({canvasContext:canvas.getContext('2d'),viewport});
+ await task.promise;
+ if(seq===generation){active.page=n;update(active);page.cleanup()}
+ }catch{if(seq===generation)alert(t('Sayfa açılamadı.|Could not display page.'))}
+}
+function zoom(n){$('zoom').textContent=n+'%';document.querySelector('canvas').style.width=n+'%'}
+$('zoom').onclick=()=>zoom(({100:150,150:200,200:100})[parseInt($('zoom').textContent)]);
+$('jump').onchange=()=>show(+$('jump').value);
+$('prev').onclick=()=>show(+$('jump').value-1);$('next').onclick=()=>show(+$('jump').value+1);
+document.onkeydown=e=>{if(active&&!e.target.matches('input,textarea')&&['ArrowLeft','ArrowRight'].includes(e.key))$(e.key==='ArrowLeft'?'prev':'next').click()};
+$('star').onclick=()=>{active.star=!active.star;info();update(active)};
+$('stage').onclick=()=>{active.set=!active.set;info();update(active)};
+$('save').onclick=()=>{
+ if(!$('bpm').reportValidity())return;
+ active.title=$('song').value.trim()||active.title;
+ for(const k of ['artist','tuning','bpm','notes'])active[k]=$(k).value.trim();
+ update(active);info();document.querySelector('details').open=false;
+};
+$('back').onclick=()=>{
+ generation++;task?.cancel();doc.destroy();active=doc=task=null;
+ document.querySelector('canvas').width=0;document.querySelector('details').open=false;
+ $('reader').hidden=true;$('library').hidden=false;$('msg').textContent='';draw();window.scrollTo(0,0);
+};
+$('del').onclick=async()=>{
+ if(!confirm(t('Bu PDF ve notları arşivden silinsin mi?|Remove this PDF and notes from your library?')))return;
+ const id=active.id;
+ try{await tx((m,p)=>{m.delete(id);p.delete(id)});items=items.filter(c=>c.id!==id);if(active?.id===id)$('back').click();else draw()}catch{error()}
+};
+</script></html>
