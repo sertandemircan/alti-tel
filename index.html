@@ -34,11 +34,11 @@ nav .on,.selected{background:#353b3e;color:white}#panel,.metro{background:radial
 </main>
 <main id="metronome" hidden><div class="metro"><div id="dots"></div><small data-t="Vurguyu değiştirmek için vuruşa dokun|Tap a beat to change its accent"></small><div class="row"><button id="minus">−1</button><div><div id="bpm"></div><small>BPM</small></div><button id="plus">+1</button></div>
 <input aria-label="BPM" id="tempo" type="range" min="30" max="250" value="100">
-<div class="row"><label><span data-t="Ölçü|Meter"></span><select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option></select></label><label><span data-t="Ses|Volume"></span><input type="range" min="0" max="100" value="45" id="volume"></label></div>
+<div class="row"><label><span data-t="Ölçü|Meter"></span><select id="meter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option></select></label><label><span data-t="Ses|Volume"></span> <span aria-hidden="true" id="volumePct">55%</span><input type="range" min="0" max="100" value="55" id="volume"></label></div>
 <div class="row" id="soundRow"><label><span data-t="Metronom sesi|Click sound"></span><select id="clickVoice"></select></label><button id="previewClick" data-t="▷ Dinle|▷ Preview"></button></div>
 <button id="tap">Tap tempo</button><button id="play" class="primary"></button><p><small id="unit"></small></p></div></main>
 <details id="guide"><summary data-t="Kullanım ve ana ekrana ekleme|How to use and install"></summary><div id="tips"></div></details>
-<footer>Developed by Sertan Demircan · v1.6 <span id="offline"></span></footer>
+<footer>Developed by Sertan Demircan · v1.6.1 <span id="offline"></span></footer>
 <script src="pitch.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -48,7 +48,16 @@ let {en=false,inst=0,preset=0,a=440,stro=false,bpm=100,meter='4/4'}=settings;
 const voices=[["Klasik|Classic", 1.614, [[880, 88, 1, 0]]], ["Ahşap blok|Woodblock", 1.27, [[645, 36, 0.86, 82], [1295, 58, 0.37, 0], [2200, 135, 0.26, 0], [-1, 340, 0.29, 0]]], ["Baget|Sticks", 1.17, [[1190, 94, 0.65, 50], [2400, 110, 0.65, 0], [3730, 182, 0.45, 0], [-1, 168, 0.84, 0]]], ["Rimshot", 1.21, [[405, 47, 0.73, 92], [830, 68, 0.5, 0], [1660, 44, 0.29, 0], [-1, 75, 0.55, 0]]], ["Kapalı hi-hat|Closed hi-hat", 1.09, [[-2, 46, 0.8, 0], [4700, 75, 0.14, 0], [5871, 55, 0.19, 0], [6430, 70, 0.16, 0]]], ["Trampet|Snare", 1.16, [[193, 25, 0.8, 100], [321, 41, 0.46, 0], [-1, 25, 0.78, 0], [-2, 52, 0.26, 0]]], ["Kick", 1.36, [[68, 21, 0.94, 197], [136, 34, 0.4, 191], [-1, 200, 0.22, 0]]], ["Cowbell", 1.22, [[540, 19, 0.72, 0], [804, 26, 0.66, 0], [1610, 82, 0.21, 0], [-1, 120, 0.16, 0]]], ["Çan|Bell", 1.33, [[1120, 16, 0.56, 0], [1685, 24, 0.34, 0], [2780, 36, 0.19, 0]]], ["Bongo", 1.39, [[311, 28, 0.83, 120], [489, 45, 0.38, 82], [-1, 149, 0.3, 0]]], ["Marakas|Shaker", 1.14, [[-2, 26, 0.53, 0], [-1, 58, 0.57, 0]]], ["Dijital|Digital", 1.25, [[1420, 68, 0.68, 0], [2840, 73, 0.37, 0], [4260, 84, 0.17, 0]]], ["Yumuşak|Soft", 1.5, [[494, 32, 0.85, 0], [988, 72, 0.1, 0]]]];
 let clickVoice=voices[settings.clickVoice]&&Number.isInteger(settings.clickVoice)?settings.clickVoice:0;
 const levels=Array.from({length:9},(_,i)=>[0,1,2,3].includes(settings.levels?.[i])?settings.levels[i]:(i?2:3));
-function save(){try{localStorage.setItem('altitel1',JSON.stringify({en,inst,preset,a,stro,bpm,meter,clickVoice,levels}))}catch{}}
+let metroVolume=Number.isInteger(settings.metroVolume)?Math.max(0,Math.min(100,settings.metroVolume)):55;
+$('volume').value=metroVolume;
+$('volumePct').textContent=metroVolume+'%';
+$('volume').oninput=()=>{
+ metroVolume=Number($('volume').value);
+ $('volumePct').textContent=metroVolume+'%';
+ save();
+};
+function clickGain(level){return metroVolume*.0075*[0,.36,.72,1][level]}
+function save(){try{localStorage.setItem('altitel1',JSON.stringify({en,inst,preset,a,stro,bpm,meter,clickVoice,levels,metroVolume}))}catch{}}
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 const instruments=['Gitar|Guitar','Bas gitar|Bass','Ukulele','Bağlama','Kromatik|Chromatic'];
 const notes=()=>banks[inst][preset].slice(1);
@@ -188,7 +197,7 @@ function metClick(level,time){
   buffer.getChannelData(0).set(samples);clickCache.set(key,buffer);
  }
  const o=ctx.createBufferSource(),g=ctx.createGain();
- o.buffer=clickCache.get(key);g.gain.value=Number($('volume').value)*.0032*[0,.36,.72,1][level];
+ o.buffer=clickCache.get(key);g.gain.value=clickGain(level);
  o.connect(g).connect(ctx.destination);pending.add(o);
  o.onended=()=>pending.delete(o);o.start(time);
 }

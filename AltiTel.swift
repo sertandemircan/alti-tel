@@ -21,7 +21,7 @@ private struct Studio: View {
     @AppStorage("clickVoice") private var clickVoice = 0
     @AppStorage("accents") private var accents = "322222222"
     private var levels: [Int] { Array((accents.compactMap { $0.wholeNumberValue } + [Int](repeating:2,count:9)).prefix(9)) }
-    @State private var volume = 0.45
+    @AppStorage("metroVolume") private var volume = 0.55
     @State private var taps = [TimeInterval]()
     @State private var showGuide = false
     @State private var showTabs = false
@@ -206,7 +206,7 @@ private struct Studio: View {
             Picker(tr("Ölçü|Meter"),selection:$meter) {
                 ForEach(["2/4","3/4","4/4","5/4","6/8","7/8","9/8"],id:\.self) { Text($0).tag($0) }
             }.pickerStyle(.menu)
-            HStack { Image(systemName:"speaker.wave.2"); Slider(value:$volume,in:0...1) }
+            HStack { Image(systemName:"speaker.wave.2"); Slider(value:$volume,in:0...1,step:0.01); Text("\(Int((volume*100).rounded()))%").monospacedDigit() }
             voiceMenu
             Button("Tap tempo",action:tap).buttonStyle(.bordered).controlSize(.large)
             action(tr(audio.playing ? "Durdur|Stop" : "Başlat|Start")) {
@@ -217,7 +217,7 @@ private struct Studio: View {
         .onChange(of:meter) { if audio.playing { startBeat() } }
         .onChange(of:clickVoice) { if audio.playing { startBeat() } }
         .onChange(of:accents) { if audio.playing { startBeat() } }
-        .onChange(of:volume) { if audio.playing { startBeat() } }
+        .onChange(of:volume) { audio.setMetroVolume(volume) }
     }
 }
 

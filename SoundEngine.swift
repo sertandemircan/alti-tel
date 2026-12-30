@@ -8,6 +8,10 @@ final class SoundEngine: ObservableObject {
     @Published var problem = false
     @Published var beat = -1
     private var engine: AVAudioEngine?
+    private weak var metronomePlayer: AVAudioPlayerNode?
+    func setMetroVolume(_ volume:Double) {
+        metronomePlayer?.volume = Float(max(0,min(1,volume)))
+    }
     private var tapped = false
     private var token = UUID()
     private var timer: Timer?
@@ -22,6 +26,7 @@ final class SoundEngine: ObservableObject {
         if tapped { engine?.inputNode.removeTap(onBus: 0) }
         tapped = false
         engine?.stop()
+        metronomePlayer = nil
         engine = nil
         if listening || playing { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
         frequency = nil
@@ -110,9 +115,10 @@ final class SoundEngine: ObservableObject {
                     let index = max(0,Int((u*rate).rounded()))
                     let tick = ticks[level == 3 ? 1 : 0]
                     let gain = [0.0,0.36,0.72,1.0][level]
-                    data[i] = index < tick.count ? Float(volume*0.5*gain)*tick[index] : 0
+                    data[i] = index < tick.count ? Float(0.75*gain)*tick[index] : 0
                 }
             }
+            if hz == nil { metronomePlayer = player; setMetroVolume(volume) }
             graph.attach(player)
             graph.connect(player,to:graph.mainMixerNode,format:fmt)
             try graph.start()

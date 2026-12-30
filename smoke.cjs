@@ -15,6 +15,14 @@ assert.equal(target,69);assert.equal($('manual').hidden,true);
 $('metroTab').onclick();$('plus').onclick();assert.equal(bpm,101);
 $('lang').onclick();assert.equal($('play').textContent,'▶  Start');
 assert.equal(voices.length,13);
+assert.equal(metroVolume,55);
+for(const value of [0,55,100]){
+ $('volume').value=value;$('volume').oninput();
+ assert.equal($('volumePct').textContent,value+'%');
+ assert.equal(clickGain(0),0);
+ assert.ok(Math.abs(clickGain(3)-value*.0075)<1e-10);
+ if(value)assert.ok(clickGain(3)>clickGain(2)&&clickGain(2)>clickGain(1));
+}
 for(let i=0;i<voices.length;i++)for(let accent of [true,false]){
  const frames=clickFrames(i,accent,44100);
  assert.ok(frames.every(Number.isFinite));assert.ok(Math.max(...frames)>.05&&Math.max(...frames)<=1);
