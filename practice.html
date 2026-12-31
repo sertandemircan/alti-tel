@@ -214,7 +214,7 @@ $('preBlues').onclick=()=>loadPreset([{name:'Kulak Eğitimi (Aralıklar)',min:5}
 
 // Full JSON backup & restore
 $('exportBtn').onclick=()=>{
- const payload={app:'alti-tel',version:'4.5.1',exportedAt:new Date().toISOString(),data:{}};
+ const payload={app:'alti-tel',version:'4.6.1',exportedAt:new Date().toISOString(),data:{}};
  BACKUP_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)payload.data[k]=JSON.parse(v)}catch{}});
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const u=URL.createObjectURL(blob);

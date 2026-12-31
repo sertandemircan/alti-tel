@@ -1,0 +1,252 @@
+{
+  "compared": "v4.6.0 vs v4.6.1",
+  "stylesTested": 24,
+  "avgStemDiffPct": {
+    "drums": 45.7,
+    "bass": 17.1,
+    "guitar": 15.6,
+    "pad": 79
+  },
+  "styles": [
+    {
+      "index": 0,
+      "style": "Blues Rock",
+      "oldDrumDb": -24.03,
+      "newDrumDb": -22.98,
+      "drumDeltaPct": 45.6,
+      "bassDeltaPct": 17,
+      "guitarDeltaPct": 15.7,
+      "padDeltaPct": 81.3
+    },
+    {
+      "index": 1,
+      "style": "Alternative Rock",
+      "oldDrumDb": -21.54,
+      "newDrumDb": -20.38,
+      "drumDeltaPct": 37.1,
+      "bassDeltaPct": 16.6,
+      "guitarDeltaPct": 7.6,
+      "padDeltaPct": 80.5
+    },
+    {
+      "index": 2,
+      "style": "Funk",
+      "oldDrumDb": -23.73,
+      "newDrumDb": -22.33,
+      "drumDeltaPct": 49.6,
+      "bassDeltaPct": 17.3,
+      "guitarDeltaPct": 15,
+      "padDeltaPct": 76.6
+    },
+    {
+      "index": 3,
+      "style": "Metal",
+      "oldDrumDb": -20.14,
+      "newDrumDb": -18.96,
+      "drumDeltaPct": 38.1,
+      "bassDeltaPct": 17.5,
+      "guitarDeltaPct": 14.6,
+      "padDeltaPct": 80.2
+    },
+    {
+      "index": 4,
+      "style": "Pop Rock",
+      "oldDrumDb": -24.01,
+      "newDrumDb": -23.27,
+      "drumDeltaPct": 45.1,
+      "bassDeltaPct": 16.5,
+      "guitarDeltaPct": 13.7,
+      "padDeltaPct": 80.3
+    },
+    {
+      "index": 5,
+      "style": "Slow Rock",
+      "oldDrumDb": -26.23,
+      "newDrumDb": -25.18,
+      "drumDeltaPct": 44.8,
+      "bassDeltaPct": 15.4,
+      "guitarDeltaPct": 10.3,
+      "padDeltaPct": 80.9
+    },
+    {
+      "index": 6,
+      "style": "Soul",
+      "oldDrumDb": -24.43,
+      "newDrumDb": -23.43,
+      "drumDeltaPct": 49.9,
+      "bassDeltaPct": 16.6,
+      "guitarDeltaPct": 21.8,
+      "padDeltaPct": 77.3
+    },
+    {
+      "index": 7,
+      "style": "Jazz Swing",
+      "oldDrumDb": -27.83,
+      "newDrumDb": -26.67,
+      "drumDeltaPct": 47.8,
+      "bassDeltaPct": 17.3,
+      "guitarDeltaPct": 22.3,
+      "padDeltaPct": 76.1
+    },
+    {
+      "index": 8,
+      "style": "Reggae",
+      "oldDrumDb": -27.39,
+      "newDrumDb": -26.67,
+      "drumDeltaPct": 49.7,
+      "bassDeltaPct": 17.2,
+      "guitarDeltaPct": 15.8,
+      "padDeltaPct": 78.9
+    },
+    {
+      "index": 9,
+      "style": "Disco",
+      "oldDrumDb": -23.09,
+      "newDrumDb": -22.07,
+      "drumDeltaPct": 49.5,
+      "bassDeltaPct": 17.6,
+      "guitarDeltaPct": 14.6,
+      "padDeltaPct": 80.1
+    },
+    {
+      "index": 10,
+      "style": "Bossa Nova",
+      "oldDrumDb": -26.24,
+      "newDrumDb": -24.65,
+      "drumDeltaPct": 49.6,
+      "bassDeltaPct": 15.5,
+      "guitarDeltaPct": 21.9,
+      "padDeltaPct": 76.8
+    },
+    {
+      "index": 11,
+      "style": "Country",
+      "oldDrumDb": -24.24,
+      "newDrumDb": -23.41,
+      "drumDeltaPct": 43.7,
+      "bassDeltaPct": 16.9,
+      "guitarDeltaPct": 14.7,
+      "padDeltaPct": 80.9
+    },
+    {
+      "index": 12,
+      "style": "Progressive Rock",
+      "oldDrumDb": -20.8,
+      "newDrumDb": -19.81,
+      "drumDeltaPct": 37.7,
+      "bassDeltaPct": 16.9,
+      "guitarDeltaPct": 9.3,
+      "padDeltaPct": 79.8
+    },
+    {
+      "index": 13,
+      "style": "Synthwave",
+      "oldDrumDb": -22.83,
+      "newDrumDb": -21.2,
+      "drumDeltaPct": 46.3,
+      "bassDeltaPct": 19,
+      "guitarDeltaPct": 16.6,
+      "padDeltaPct": 81.2
+    },
+    {
+      "index": 14,
+      "style": "Punk Rock",
+      "oldDrumDb": -21.82,
+      "newDrumDb": -20.77,
+      "drumDeltaPct": 37.8,
+      "bassDeltaPct": 18,
+      "guitarDeltaPct": 9.7,
+      "padDeltaPct": 78.5
+    },
+    {
+      "index": 15,
+      "style": "R&B",
+      "oldDrumDb": -24.08,
+      "newDrumDb": -22.9,
+      "drumDeltaPct": 50.9,
+      "bassDeltaPct": 18,
+      "guitarDeltaPct": 20.9,
+      "padDeltaPct": 77.6
+    },
+    {
+      "index": 16,
+      "style": "Open Groove",
+      "oldDrumDb": -24.14,
+      "newDrumDb": -23.31,
+      "drumDeltaPct": 44.5,
+      "bassDeltaPct": 16.2,
+      "guitarDeltaPct": 16.1,
+      "padDeltaPct": 78.2
+    },
+    {
+      "index": 17,
+      "style": "Pocket Groove",
+      "oldDrumDb": -24.21,
+      "newDrumDb": -23.24,
+      "drumDeltaPct": 48.1,
+      "bassDeltaPct": 16.6,
+      "guitarDeltaPct": 14,
+      "padDeltaPct": 77.7
+    },
+    {
+      "index": 18,
+      "style": "Fusion",
+      "oldDrumDb": -22.78,
+      "newDrumDb": -21.95,
+      "drumDeltaPct": 49.7,
+      "bassDeltaPct": 17.7,
+      "guitarDeltaPct": 15.4,
+      "padDeltaPct": 76.8
+    },
+    {
+      "index": 19,
+      "style": "Neo-Soul",
+      "oldDrumDb": -24.07,
+      "newDrumDb": -22.55,
+      "drumDeltaPct": 50.7,
+      "bassDeltaPct": 18.2,
+      "guitarDeltaPct": 20.1,
+      "padDeltaPct": 77.7
+    },
+    {
+      "index": 20,
+      "style": "Hard Rock",
+      "oldDrumDb": -20.95,
+      "newDrumDb": -19.94,
+      "drumDeltaPct": 39.1,
+      "bassDeltaPct": 18.3,
+      "guitarDeltaPct": 8.9,
+      "padDeltaPct": 81
+    },
+    {
+      "index": 21,
+      "style": "Latin Rock",
+      "oldDrumDb": -22.33,
+      "newDrumDb": -20.94,
+      "drumDeltaPct": 48.6,
+      "bassDeltaPct": 18,
+      "guitarDeltaPct": 15.1,
+      "padDeltaPct": 79.1
+    },
+    {
+      "index": 22,
+      "style": "Acoustic Folk",
+      "oldDrumDb": -24.33,
+      "newDrumDb": -23.23,
+      "drumDeltaPct": 44.2,
+      "bassDeltaPct": 15.7,
+      "guitarDeltaPct": 18.6,
+      "padDeltaPct": 79.9
+    },
+    {
+      "index": 23,
+      "style": "Lo-Fi Groove",
+      "oldDrumDb": -24.5,
+      "newDrumDb": -23.33,
+      "drumDeltaPct": 49.5,
+      "bassDeltaPct": 16.6,
+      "guitarDeltaPct": 20.9,
+      "padDeltaPct": 78.7
+    }
+  ]
+}

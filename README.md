@@ -1,30 +1,8 @@
-# Altı Tel • v4.5.1 Band Studio
-
-**Gitaristler için dijital çalışma stüdyosu | A digital practice studio for guitarists**
-
-[▶ Uygulamayı aç / Launch app](https://sertandemircan.github.io/alti-tel/)
-
-## English overview
-
-Altı Tel is a bilingual, browser-based guitar practice and music education platform developed by Sertan Demircan, a professional musician and guitar instructor. Its goal is to make music practice tools accessible without requiring an account or advertising.
-
-- Instrument tuner with local audio processing and adjustable reference pitch.
-- Advanced metronome with accents, subdivisions and practice trainers.
-- Four-channel backing-track studio with 24 styles, 90–140 BPM, instrument mixing and WAV export.
-- Guitar technique exercises, interactive fretboard, scales, modes, chords and ear training.
-- Practice planning and local progress tracking.
-
-The web version is available now. Native mobile builds require separate device testing; this repository does not provide ready-to-install APK or IPA files.
-
-### Contributing / Katkıda bulunma
-
-Feedback from musicians, educators and developers is welcome. Please use [GitHub Issues](https://github.com/sertandemircan/alti-tel/issues) for reproducible bug reports, accessibility suggestions and feature proposals. For audio issues, include your browser, device and steps to reproduce. Please do not submit copyrighted samples without appropriate permission.
-
-## Türkçe proje rehberi
+# Altı Tel • v4.6.1 Studio Sound Edition
 
 Çevrimdışı çalışan, iki dilli (Türkçe / İngilizce), reklamsız ve hesapsız profesyonel müzisyen ve gitar çalışma platformu (PWA + iOS / Android).
 
-**Başlangıç:** [Kurulum ve ilk prova](BASLA.txt) · [Ton ve kayıt rehberi](TON-REHBERI.md) · [4.5.1 değişiklikleri](CHANGELOG-v4.5.1.md) · [Ses motoru](STUDIO-SOUND.md).
+**Başlangıç:** [Kurulum ve ilk prova](BASLA.txt) · [Ton ve kayıt rehberi](TON-REHBERI.md) · [4.5.1 değişiklikleri](CHANGELOG-v4.6.1.md) · [Ses motoru](STUDIO-SOUND.md).
 
 ## Backing Track · Grup tonu
 
@@ -54,4 +32,4 @@ node v2-tests.cjs
 node tone-tests.cjs # Node 20+/22+ (global File gerektirir)
 ```
 
-MIT · Developed by Sertan Demircan · v4.5.1 Band Studio
+MIT · Developed by Sertan Demircan · v4.6.1 Studio Sound Edition

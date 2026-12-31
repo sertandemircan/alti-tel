@@ -722,6 +722,19 @@ const VARIATION_PROFILES = [
   { key: 'v4', shift: 5, bpmAdd: 10, trTag: ' (+5 Perde / Tam 4’lü)', enTag: ' (+5 Frets / Perfect 4th)' },
   { key: 'v5', shift: 7, bpmAdd: 14, trTag: ' (+7 Perde / Tam 5’li)', enTag: ' (+7 Frets / Perfect 5th)' }
 ];
+function alignTabColumns(rows) {
+  const parts = rows.map(r => r.split('|'));
+  const maxCols = Math.max(...parts.map(p => p.length));
+  for (const p of parts) while (p.length < maxCols) p.push('');
+  const out = parts.map(() => []);
+  for (let c = 0; c < maxCols; c++) {
+    const w = Math.max(...parts.map(p => p[c].length));
+    for (let r = 0; r < parts.length; r++) {
+      out[r].push(c === 0 ? parts[r][c].padEnd(w, ' ') : parts[r][c].padEnd(w, '-'));
+    }
+  }
+  return out.map(p => p.join('|'));
+}
 const ALL_EXERCISES = [...EXERCISES];
 EXERCISES.forEach((base) => {
   const minFret = Math.min(...base.tab.flatMap(l => (l.match(/\d+/g) || [0]).map(Number)));
@@ -740,7 +753,7 @@ EXERCISES.forEach((base) => {
       desc: base.desc,
       tips: base.tips,
       notation: base.notation + ` · Position +${effShift}`,
-      tab: base.tab.map(l => shiftTabLine(l, effShift))
+      tab: alignTabColumns(base.tab.map(l => shiftTabLine(l, effShift)))
     });
   });
 });

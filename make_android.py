@@ -38,8 +38,8 @@ android {
         applicationId 'com.sertandemircan.altitel'
         minSdk 30
         targetSdk 36
-        versionCode 16
-        versionName '4.5.1'
+        versionCode 18
+        versionName '4.6.1'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

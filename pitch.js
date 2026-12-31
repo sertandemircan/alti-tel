@@ -1,5 +1,6 @@
 // YIN difference function, fixed comparison window and parabolic interpolation.
 function pitch(samples, rate) {
+  if(!samples||!rate||!Number.isFinite(rate)||samples.length<32)return 0;
   const step=Math.max(1,Math.floor(rate/12000)), sr=rate/step;
   const maxLag=Math.ceil(sr/26), n=Math.floor(samples.length/step)-maxLag;
   if(n<maxLag)return 0;
@@ -18,6 +19,7 @@ function pitch(samples, rate) {
       const shift=.5*(d[k-1]-d[lag])/(d[k-1]+d[lag]-2*d[k]);
       // Refit the minimum at native sample resolution, without YIN normalization bias.
       const center=Math.round((k+shift)*step);
+      if(center<2||center+2>=samples.length)return sr/(k+shift);
       function diff(lag){
         let err=0;
         for(let i=0;i<samples.length-center-2;i+=step)err+=(samples[i]-samples[i+lag])**2;

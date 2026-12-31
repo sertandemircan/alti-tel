@@ -14,7 +14,7 @@ for (const file of htmlPages) {
 }
 const swCode = fs.readFileSync('sw.js', 'utf8');
 const swVer = swCode.match(/const version='([^']+)'/)?.[1];
-assert.equal(swVer, 'alti-tel-4.5.1-band-studio', 'sw.js cache version must match v4.5.1');
+assert.equal(swVer, 'alti-tel-4.6.1-studio-sound', 'sw.js cache version must match v4.5.1');
 const precache = swCode.match(/addAll\(\[([^\]]+)\]/)?.[1]
   .split(',')
   .map(s => s.trim().replace(/^'|'$/g, ''))
@@ -174,10 +174,17 @@ console.log(`✓ Inline JS syntax OK (7 pages) & sw.js precache verified (${prec
   assert.equal(ids.size, 220, 'All 220 exercise IDs must be unique');
   for (const e of ex.EXERCISES) {
     assert.equal(e.tab.length, 6, `${e.id} TAB must have 6 strings`);
+    assert.equal(new Set(e.tab.map(l => l.length)).size, 1, `${e.id} TAB columns must align`);
     assert.ok(e.title.tr && e.title.en && e.desc.tr && e.desc.en);
     assert.ok(e.startBpm <= e.targetBpm);
     assert.ok(e.beats >= 1);
   }
+  
+  // Edge-case guards for pitch.js
+  const { pitch } = require('./pitch.js');
+  assert.equal(pitch(null, 44100), 0);
+  assert.equal(pitch(new Float32Array(10), 44100), 0);
+  assert.equal(pitch(new Float32Array(512), 0), 0);
   console.log(`✓ Exercises tests passed (${ex.EXERCISES.length} unique drills, 11 techniques, 4 levels)`);
 }
 
