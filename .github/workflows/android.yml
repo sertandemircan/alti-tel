@@ -1,8 +1,21 @@
-name: Altı Tel Android
+name: TONEL Android
 on:
   workflow_dispatch:
   push:
-    paths: ['MainActivity.java', 'make_android.py', 'index.html', 'pitch.js', 'privacy.html', 'small.png', 'icon.png', 'logo.svg', '.github/workflows/android.yml']
+    paths:
+      - 'MainActivity.java'
+      - 'make_android.py'
+      - '*.html'
+      - '*.js'
+      - '*.mjs'
+      - 'tonlar.json'
+      - 'small.png'
+      - 'icon.png'
+      - 'logo.svg'
+      - 'LICENSE'
+      - 'LICENSES-SAMPLES.md'
+      - 'PDFJS-LICENSE.txt'
+      - '.github/workflows/android.yml'
 permissions:
   contents: read
 jobs:
@@ -13,6 +26,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -31,16 +47,19 @@ jobs:
       - name: Verify output files and contents
         run: |
           cd AndroidApp/build/outputs
-          cp apk/debug/*.apk AltiTel-debug.apk
-          cp bundle/release/*.aab AltiTel-unsigned.aab
-          unzip -tq AltiTel-debug.apk
-          unzip -tq AltiTel-unsigned.aab
-          unzip -Z1 AltiTel-unsigned.aab | grep '^base/assets/index.html$'
-          unzip -Z1 AltiTel-unsigned.aab | grep '^base/assets/pitch.js$'
+          cp apk/debug/*.apk TONEL-debug.apk
+          cp bundle/release/*.aab TONEL-unsigned.aab
+          unzip -tq TONEL-debug.apk
+          unzip -tq TONEL-unsigned.aab
+          unzip -Z1 TONEL-unsigned.aab > bundle-files.txt
+          test -f ../../src/main/assets/index.html
+          for file in ../../src/main/assets/*; do
+            grep -Fx "base/assets/$(basename "$file")" bundle-files.txt
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: AltiTel-Android
+          name: TONEL-Android
           if-no-files-found: error
           path: |
-            AndroidApp/build/outputs/AltiTel-debug.apk
-            AndroidApp/build/outputs/AltiTel-unsigned.aab
+            AndroidApp/build/outputs/TONEL-debug.apk
+            AndroidApp/build/outputs/TONEL-unsigned.aab

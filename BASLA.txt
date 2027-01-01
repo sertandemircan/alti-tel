@@ -1,9 +1,21 @@
-ALTI TEL  /  4.5.1 BAND STUDIO
-────────────────────────────────
+TONEL • v4.7.1 | Web test adayı
+Every note matters.
+
+ÖNCE OKU
+• Telefonda ZIP önizlemesini değil, sana ait test bağlantısını Safari veya Chrome’da aç.
+  Özel test bağlantısı oturum açmanı isteyebilir. Uygulamada mikrofon iznini ayrıca ver.
+• Telefon ve gerçek gitar test listesi: QA-v4.7.1.md
+• Web sürümünü bilgisayarda çalıştırma komutu aşağıda. ZIP, APK ya da IPA değildir.
+• Eski adreste ve yeni adreste tutulan veriler ayrıdır. Tarayıcı verilerini silme.
+  Plan → JSON Yedek İndir'e dokun. Orijinal PDF ve ses dosyaları ile ton taslaklarını
+  ayrıca sakla: bunlar JSON'a dahil değildir. Yeni sürümde Plan'dan JSON'u geri yükle.
+• İlk kurulumda internet açıkken çevrimdışı hazırlık göstergesini kontrol et.
+  Güncel Tonlar kataloğu için bağlantı gerekir. Özel giriş süresi sona ererse tekrar
+  doğrulama için bağlantı gerekebilir.
 
 İLK PROVA
 1. ZIP’i ayrı bir klasöre çıkar. Önceki sürümün varsa sakla.
-2. Bilgisayarda tabs.html dosyasını aç ve Backing Track başlığına dokun.
+2. Alttaki yönergeyle sunucuyu başlat, tarayıcıda Tablar'a git ve Backing Track başlığına dokun.
    Tarz, ton, dizi ve BPM seç. İlk denemede sesi düşük tut.
 3. Grup tonu → Clean → Canlı 4-Kanal. Gitar satırında S ile gitarı
    tek başına dinle. A’yı sakla, Crunch’a dokun. A’ya dön / B’ye dön
@@ -14,7 +26,7 @@ ALTI TEL  /  4.5.1 BAND STUDIO
 5. Dosya için 4:00 WAV’a, hazır olduğunda WAV indir’e dokun. 48 kHz
    seçeneğinde yaklaşık 46 MB stereo, 16 bit PCM dosya oluşur. Hız ve
    giriş sayımı dosyaya uygulanmaz. Tonu değiştirirsen WAV’ı yeniden oluştur.
-6. Metronom ve akort cihazı için index.html dosyasını aç.
+6. Metronom ve akort cihazı için Akort / Metronom sekmesine dön.
 
 TÜM UYGULAMA / iPHONE
 • Bu bir web uygulaması kaynak paketidir, APK veya IPA değildir.

@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Altı Tel • Tonlar — Sertan Demircan</title>
-<link rel="icon" href="logo.svg">
+<title>TONEL • Tonlar — Sertan Demircan</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
 <meta name="theme-color" content="#101213">
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:22px 18px 44px;max-width:780px;background:#101213;color:#f5f6ee;font:15px/1.55 system-ui;--lime:#c4ff64;--dim:#b0b9bc;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));max-width:780px;background:#101213;color:#f5f6ee;font:15px/1.55 system-ui;--lime:#c4ff64;--dim:#b0b9bc;color-scheme:dark}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}nav.siteNav{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:4px;background:#202426;border-radius:14px;margin-bottom:16px}nav.siteNav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:13px;font-weight:650;padding:8px 6px;border-radius:10px;white-space:nowrap;min-height:40px;display:flex;align-items:center;justify-content:center}nav.siteNav a.on{background:#353b3e;color:#fff}
 header,.line,.tabs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:28px}header a{display:flex;gap:10px;align-items:center;color:white;font-weight:750;font-size:22px;letter-spacing:-1px}a{text-decoration:none;color:var(--lime)}header img{width:35px}
 h1{margin:10px 0;font-size:clamp(34px,6vw,52px);letter-spacing:-1.8px;line-height:1.08}h2,h3,p{margin:7px 0 12px}h2{letter-spacing:-.6px}p,small,footer{color:var(--dim)}small{font-size:13px}strong{color:var(--lime)}
-button,.btn,select,input,textarea{border:1px solid #394145;background:#202529;color:white;border-radius:12px;font:inherit;min-height:44px;padding:10px 13px}button,.btn{cursor:pointer;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+button,.btn,select,input,textarea{border:1px solid #394145;background:#202529;color:white;border-radius:12px;font:inherit;min-height:44px;padding:10px 13px;touch-action:manipulation}button,.btn{cursor:pointer;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
 button:active,.btn:active{transform:scale(.98)}.primary,.on{background:var(--lime);color:#10170b;border-color:var(--lime)}
 aside,article,form,details{background:#1a1e21;padding:18px;border:1px solid #343b40;border-radius:20px;margin:16px 0;overflow-wrap:anywhere}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#273426,#192021);padding:24px;border:1px solid #3a493a;border-radius:24px}
@@ -16,10 +17,11 @@ aside,article,form,details{background:#1a1e21;padding:18px;border:1px solid #343
 .eyebrow{font:650 12px monospace;letter-spacing:1.4px;color:var(--lime)}
 .tabs{justify-content:flex-start;gap:7px;margin:20px 0 14px}.tabs button{font-size:13px;min-height:40px;padding:8px 12px;border-radius:30px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.device{text-align:left;display:block;padding:17px;background:linear-gradient(145deg,#202628,#181c1f);border-radius:17px}.device small{display:block;margin-top:8px;font-weight:400}.device b{display:block;color:var(--lime);font:18px monospace;margin-bottom:9px}
-input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min-width:0}label{display:block;margin:14px 0;font-weight:600;font-size:14px}input[type=file]{font-size:13px}textarea{resize:vertical}summary{cursor:pointer;font-weight:650}audio{width:100%;display:block;margin:15px 0}article{border-left:3px solid var(--accent,var(--lime))}article h2{line-height:1.2}article p{white-space:pre-wrap}article strong{font-size:20px}.quiet{border:none;background:none;color:var(--dim)}.danger{color:#ffa897}.wide{width:100%}footer{text-align:center;margin:28px 0 0;font-size:12px}#notice{position:sticky;top:12px;z-index:4;padding:12px;background:#314127;border:1px solid #95c257;border-radius:12px;margin:12px 0}#notice:empty,[hidden]{display:none!important}ol{padding-left:20px}li{margin:8px 0}.sub{font-size:13px;font-weight:400;color:var(--dim);display:block;margin-top:5px}
+input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min-width:0}label{display:block;margin:14px 0;font-weight:600;font-size:14px}input[type=file]{font-size:13px}textarea{resize:vertical}summary{cursor:pointer;font-weight:650}audio{width:100%;display:block;margin:15px 0}article{border-left:3px solid var(--accent,var(--lime))}article h2{line-height:1.2}article p{white-space:pre-wrap}article strong{font-size:20px}.quiet{border:none;background:none;color:var(--dim)}.danger{color:#ffa897}.wide{width:100%}footer{text-align:center;margin:28px 0 0;font-size:12px}#notice{position:sticky;top:calc(12px + env(safe-area-inset-top));z-index:4;padding:12px;background:#314127;border:1px solid #95c257;border-radius:12px;margin:12px 0}#notice:empty,[hidden]{display:none!important}ol{padding-left:20px}li{margin:8px 0}.sub{font-size:13px;font-weight:400;color:var(--dim);display:block;margin-top:5px}
 @media(max-width:425px){.grid.fields{grid-template-columns:1fr;gap:0}.fields label{margin:6px 0}.hero{padding:18px}.device{padding:12px}}
 </style>
-<header><a href="./"><img src="logo.svg" alt="">Altı Tel</a><a class="btn" href="./">← Akort</a></header>
+<header><a href="./"><img src="logo.svg" alt="">TONEL</a><a class="btn" href="./">← Akort</a></header>
+<nav class="siteNav" aria-label="Main"><a href="index.html">Akort / Metronom</a><a href="exercises.html">Egzersiz</a><a href="theory.html">Teori</a><a href="ear.html">Kulak</a><a href="practice.html">Plan</a><a href="tabs.html">Tablar</a><a href="tonlar.html" class="on">Tonlar</a></nav>
 <section class="hero"><svg aria-hidden="true" viewBox="0 0 260 160" preserveAspectRatio="none" id="wave"></svg><div class="eyebrow">SERTAN DEMİRCAN · PRESET</div><h1>Tonlar</h1><p>Kemper, Line 6 HX, HeadRush ve Quad Cortex için gitar tonları.</p></section>
 <div id="notice" role="status"></div>
 <main id="shop">
@@ -32,7 +34,7 @@ input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min
 <p>Taslaklar bu tarayıcıda kalır. Vitrinde yalnızca Sertan Demircan’ın GitHub üzerinden yayımladığı katalog görünür.</p>
 <details open><summary>Satışa hazırlık</summary><ol>
 <li>Cihazı ve uyumlu modeli seç. Kendi preset dosyalarını ekleyip teslimat ZIP’ini indir.</li>
-<li><a target="_blank" rel="noopener" href="https://www.shopier.com/m/signup.php?locale=tr">Shopier’de mağaza aç</a> ve dijital ürün oluştur. <a target="_blank" rel="noopener" href="https://help.shopier.com/help/dijital-urunleri-musterilerime-otomatik-olarak-nasil-gonderirim">Dijital Ürün Teslimatı</a> ile ZIP’i ürüne bağla.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.shopier.com/m/signup.php?locale=tr">Shopier’de mağaza aç</a> ve dijital ürün oluştur. <a target="_blank" rel="noopener noreferrer" href="https://help.shopier.com/help/dijital-urunleri-musterilerime-otomatik-olarak-nasil-gonderirim">Dijital Ürün Teslimatı</a> ile ZIP’i ürüne bağla.</li>
 <li>Ürün bağlantısını, aynı fiyatı ve sana ait kısa ses demosunu ekle. Yalnızca dağıtım hakkın olan içerikleri kullan.</li>
 <li>Vitrin dosyasını indir. Önceki kataloğu korumak için yayımdaki ürünleri kontrol et. GitHub’da yalnızca <b>tonlar.json</b> dosyasını güncelle. ZIP dosyasını GitHub’a yükleme.</li></ol></details>
 <form id="editor">
@@ -53,8 +55,8 @@ input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min
 <div class="line"><h2>Paketlerim</h2><button id="export">Vitrin dosyasını indir</button></div>
 <p>Yalnızca demo, fiyat ve ürün bağlantısı tamamlanmış, yayına seçtiğin paketler dışa aktarılır. İndirme ve taslak kaydı otomatik yayın yapmaz.</p>
 <div id="mine"></div>
-<a class="btn wide" href="https://github.com/sertandemircan/alti-tel/upload/main" target="_blank" rel="noopener">GitHub’da vitrini güncelle ↗</a>
+<a class="btn wide" href="https://github.com/sertandemircan/alti-tel/upload/main" target="_blank" rel="noopener noreferrer">GitHub’da vitrini güncelle ↗</a>
 </main>
-<footer>Altı Tel · Sertan Demircan<br><a class="quiet btn" href="#studio">Ton stüdyosu</a></footer>
+<footer>TONEL · v4.7.1 · Sertan Demircan · <a href="privacy.html">Gizlilik</a><br><a class="quiet btn" href="#studio">Ton stüdyosu</a></footer>
 <script src="tonlar.js"></script>
 </html>

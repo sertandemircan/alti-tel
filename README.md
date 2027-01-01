@@ -1,8 +1,10 @@
-# Altı Tel • v4.6.1 Studio Sound Edition
+# TONEL • v4.7.1 · Web test adayı
 
 Çevrimdışı çalışan, iki dilli (Türkçe / İngilizce), reklamsız ve hesapsız profesyonel müzisyen ve gitar çalışma platformu (PWA + iOS / Android).
 
-**Başlangıç:** [Kurulum ve ilk prova](BASLA.txt) · [Ton ve kayıt rehberi](TON-REHBERI.md) · [4.5.1 değişiklikleri](CHANGELOG-v4.6.1.md) · [Ses motoru](STUDIO-SOUND.md).
+**Geçerli test raporu:** [v4.7.1, bulgular ve telefon kontrolü](QA-v4.7.1.md). Önceki QA ve değişiklik belgeleri geçmiş sürümleri anlatır.
+
+**Başlangıç:** [Kurulum ve ilk prova](BASLA.txt) · [Ton ve kayıt rehberi](TON-REHBERI.md) · [4.6.4 değişiklikleri](CHANGELOG-v4.6.4.md) · [Ses motoru](STUDIO-SOUND.md).
 
 ## Backing Track · Grup tonu
 
@@ -17,19 +19,23 @@ Bu ZIP kaynak kodudur. APK veya IPA içermez. Band Studio ayrı Swift projesine 
 - **Gitar Egzersizleri (`exercises.html`, `exercises-data.js`)**: 11 teknik × 4 seviye (**44 çekirdek** + transpozisyon/tempo varyasyonlarıyla toplam **220 benzersiz 6 telli TAB egzersizi**), özel egzersiz ekleme, canlı klik eşlikli TAB ve `localStorage` ilerleme takibi.
 - **Müzik Teorisi & 24 Perdeli İnteraktif Klavye (`theory.html`, `theory-data.js`)**: **30 dizi/mod**, **24 akor/arpej**, **6 akort** (`Standard`, `Drop D`, `Eb`, `Drop C`, `Open G`, `DADGAD`), çevrimler, otomatik SVG akor kutu şeması, **♫ Akor Vur (Strum)**, **24 perdeli (`0–24`)** Web Audio gitar klavyesi, diyatonik akor ve uyumlu gam ilişkisi.
 - **Kulak Eğitimi Stüdyosu (`ear.html`)**: Aralık, akor kalitesi ve gam/mod tanıma quizleri; doğruluk % ve seri takibi.
-- **Günlük Pratik Planlayıcısı & Yedekleme (`practice.html`)**: Hazır rutin şablonları, zamanlayıcı, günlük seri (`streak`) ve tüm veriler için tek tık JSON yedekleme/geri yükleme.
+- **Günlük Pratik Planlayıcısı & Yedekleme (`practice.html`)**: Hazır rutin şablonları, zamanlayıcı, günlük seri (`streak`) ve ayarlarla ilerleme için JSON yedekleme/geri yükleme (PDF dosyaları, sesler ve ton taslakları hariç).
 - **iPhone / iOS Uyumluluğu (`ios-audio.js`)**: `navigator.audioSession.type = 'playback'` (sessiz modda ses) ve `navigator.wakeLock` (çalarken ekranı açık tutma).
 
 ## Yerel Çalıştırma & Test
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000 --bind 127.0.0.1 # Ayrı terminalde çalıştır; http://127.0.0.1:8000/
 node test.cjs
+node pitch-extra.cjs
+node timing-tests.cjs
+node backup-tests.cjs
 node studio-tests.cjs
 node band-studio-tests.cjs
 node audio-preview-tests.cjs
 node smoke.cjs      # Node 22+ (Node 18'de: node -e "global.navigator={}; require('./smoke.cjs')")
 node v2-tests.cjs
+node final-audit-tests.cjs
 node tone-tests.cjs # Node 20+/22+ (global File gerektirir)
 ```
 
-MIT · Developed by Sertan Demircan · v4.6.1 Studio Sound Edition
+MIT · Developed by Sertan Demircan · v4.7.1 · Web test adayı

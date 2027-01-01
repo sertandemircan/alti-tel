@@ -2,11 +2,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-// 1. Validate inline script syntax of all 7 HTML pages + sw.js precache integrity
-const htmlPages = ['index.html', 'tabs.html', 'exercises.html', 'theory.html', 'practice.html', 'ear.html'];
+// 1. Validate scripts on seven interactive pages + sw.js precache integrity
+const htmlPages = ['index.html', 'tabs.html', 'exercises.html', 'theory.html', 'practice.html', 'ear.html', 'tonlar.html'];
 for (const file of htmlPages) {
   const html = fs.readFileSync(file, 'utf8');
   const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+  if(file==='tonlar.html' && html.includes('src="tonlar.js"'))scripts.push(fs.readFileSync('tonlar.js','utf8'));
   assert.ok(scripts.length >= 1, `${file} must contain inline script`);
   scripts.forEach((code, idx) => {
     assert.doesNotThrow(() => new vm.Script(code, { filename: `${file}#${idx}` }));
@@ -14,7 +15,7 @@ for (const file of htmlPages) {
 }
 const swCode = fs.readFileSync('sw.js', 'utf8');
 const swVer = swCode.match(/const version='([^']+)'/)?.[1];
-assert.equal(swVer, 'alti-tel-4.6.1-studio-sound', 'sw.js cache version must match v4.5.1');
+assert.equal(swVer, 'alti-tel-4.7.1-tonel-qa', 'sw.js cache version must match v4.7.1');
 const precache = swCode.match(/addAll\(\[([^\]]+)\]/)?.[1]
   .split(',')
   .map(s => s.trim().replace(/^'|'$/g, ''))
@@ -22,7 +23,7 @@ const precache = swCode.match(/addAll\(\[([^\]]+)\]/)?.[1]
 for (const p of precache) {
   assert.ok(fs.existsSync(p), `Missing precached file: ${p}`);
 }
-console.log(`✓ Inline JS syntax OK (7 pages) & sw.js precache verified (${precache.length} files, ${swVer})`);
+console.log(`✓ JS syntax OK (7 interactive pages) & sw.js precache verified (${precache.length} files, ${swVer})`);
 
 // 2. Pro Metronome tests (index.html)
 {
@@ -89,16 +90,16 @@ console.log(`✓ Inline JS syntax OK (7 pages) & sw.js precache verified (${prec
 
 // 3. Backing track engine tests (band.js)
 {
-  const bandCode = fs.readFileSync('band.js', 'utf8') + '\nglobalThis.__styles=styles;globalThis.__chart=chart;globalThis.__render=renderBand;globalThis.__stems=renderBandStems;';
-  const ctx = { atob: s => Buffer.from(s, 'base64').toString('binary'), Math, Array, Number, Object, JSON, Float32Array, Int16Array, Uint8Array, DataView, ArrayBuffer, Map, Set, parseInt };
-  ctx.globalThis = ctx;
-  vm.runInNewContext(bandCode, ctx);
+  // Use the same native realm as studio-tests.cjs. vm proxies on every Math and array access
+  // caused timeouts on six 240-second render paths. Keep the original assertions and durations.
+  const ctx = new Function(fs.readFileSync('band.js','utf8')+
+    '\nreturn {__styles:styles,__chart:chart,__render:renderBand,__stems:renderBandStems}')();
 
   assert.equal(ctx.__styles.length, 24, 'Expected 24 backing track styles');
   assert.equal(ctx.__styles[18][0], 'Fusion');
   assert.equal(ctx.__styles[19][0], 'Neo-Soul');
   assert.equal(ctx.__styles[23][0], 'Lo-Fi Groove');
-  for (let s = 0; s < ctx.__styles.length; s++) {
+  for (let s = +(process.env.S0 || 0); s < +(process.env.S1 || ctx.__styles.length); s++) {
     for (const bpm of [90, 100, 110, 120, 130, 140]) {
       const c = ctx.__chart(s, 9, true, bpm);
       assert.equal(c.length, bpm);

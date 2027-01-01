@@ -19,15 +19,17 @@ function pitch(samples, rate) {
       const shift=.5*(d[k-1]-d[lag])/(d[k-1]+d[lag]-2*d[k]);
       // Refit the minimum at native sample resolution, without YIN normalization bias.
       const center=Math.round((k+shift)*step);
-      if(center<2||center+2>=samples.length)return sr/(k+shift);
+      // Wider local fit for low strings: adjacent samples differ very little near their minimum.
+      const radius=Math.max(1,Math.round(center/256));
+      if(center<radius+1||center+radius>=samples.length)return sr/(k+shift);
       function diff(lag){
         let err=0;
-        for(let i=0;i<samples.length-center-2;i+=step)err+=(samples[i]-samples[i+lag])**2;
+        for(let i=0;i<samples.length-center-radius;i+=step)err+=(samples[i]-samples[i+lag])**2;
         return err;
       }
-      const left=diff(center-1), mid=diff(center), right=diff(center+1);
+      const left=diff(center-radius), mid=diff(center), right=diff(center+radius);
       const curvature=left-2*mid+right;
-      return curvature>0?rate/(center+.5*(left-right)/curvature):sr/(k+shift);
+      return curvature>0?rate/(center+.5*radius*(left-right)/curvature):sr/(k+shift);
     }
   }
   return 0;

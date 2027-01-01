@@ -1,14 +1,37 @@
-// Altı Tel v2.4 — iOS Silent Mode Bypass (audioSession) & Screen Wake Lock helper
+// TONEL v4.7.1 — iOS Audio Session (playback / play-and-record), AudioContext fallback & Screen Wake Lock
 (function (root) {
   let wakeSentinel = null;
   let wantWake = false;
 
-  function enablePlaybackSession() {
+  function setAudioSession(type) {
     try {
       if (typeof navigator !== 'undefined' && navigator.audioSession && 'type' in navigator.audioSession) {
-        if (navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
+        if (navigator.audioSession.type !== type) navigator.audioSession.type = type;
       }
     } catch {}
+  }
+
+  function enablePlaybackSession() {
+    setAudioSession('playback');
+  }
+
+  function enableRecordSession() {
+    setAudioSession('play-and-record');
+  }
+
+  function createAudioContext(opts) {
+    const AC = root.AudioContext || root.webkitAudioContext;
+    if (!AC) throw new Error('Web Audio API unavailable');
+    let ctx;
+    try { ctx = opts ? new AC(opts) : new AC(); } catch { ctx = new AC(); }
+    if (ctx && typeof ctx.addEventListener === 'function') {
+      ctx.addEventListener('statechange', () => {
+        if (ctx.state === 'interrupted' && !document?.hidden) {
+          ctx.resume().catch(() => {});
+        }
+      });
+    }
+    return ctx;
   }
 
   async function requestWakeLock() {
@@ -44,7 +67,7 @@
     });
   }
 
-  const API = { enablePlaybackSession, requestWakeLock, releaseWakeLock };
+  const API = { setAudioSession, enablePlaybackSession, enableRecordSession, createAudioContext, requestWakeLock, releaseWakeLock };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.ALTITEL_IOS = API;
 })(typeof window !== 'undefined' ? window : globalThis);

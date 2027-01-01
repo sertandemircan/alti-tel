@@ -40,8 +40,10 @@ let published=[],drafts=[],current=null,audioData='',db,failed=false,filter='Tü
 function write(items){
  return new Promise((resolve,reject)=>{
   if(!db)return reject(Error('Yerel depolama kullanılamıyor.'));
-  const t=db.transaction('catalog','readwrite');t.objectStore('catalog').put(items,'items');
-  t.oncomplete=()=>{drafts=items;resolve()};t.onabort=()=>reject(Error('Taslak kaydedilemedi. Boş alanı kontrol et.'));
+  try{
+   const t=db.transaction('catalog','readwrite');t.objectStore('catalog').put(items,'items');
+   t.oncomplete=()=>{drafts=items;resolve()};t.onabort=t.onerror=()=>reject(Error('Taslak kaydedilemedi. Boş alanı kontrol et.'));
+  }catch{reject(Error('Taslak kaydedilemedi. Boş alanı kontrol et.'))}
  })
 }
 async function load(){
@@ -85,7 +87,7 @@ function drawMine(){
 function shop(){
  $('filters').replaceChildren(...['Tümü',...devices].map(name=>btn(name,()=>{filter=name;shop()},name===filter?'on':'')));
  const list=$('list');list.replaceChildren();
- if(failed){list.append(node('p','Katalog yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'));return}
+ if(failed){list.append(node('p','Canlı katalog için internete bağlanıp sayfayı yenile. Bu cihazdaki taslaklarına Ton stüdyosu’ndan ulaşabilirsin.'));return}
  const visible=published.filter(p=>filter==='Tümü'||p.device===filter);
  if(visible.length){list.append(...visible.map(p=>card(p,false)));return}
  list.append(node('p',(filter==='Tümü'?'Henüz':filter+' için henüz')+' satışta paket yok.'));
@@ -129,13 +131,14 @@ function init(){
  try{
  if(!Object.hasOwn(formats,ext)||file.size>4*1024*1024||!file.size)throw Error();
  const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(new Blob([file],{type:formats[ext]}))});
- const player=new Audio();await new Promise((res,rej)=>{player.onloadedmetadata=res;player.onerror=rej;player.preload='metadata';player.src=data});
+ const player=new Audio();try{await new Promise((res,rej)=>{player.onloadedmetadata=res;player.onerror=rej;player.preload='metadata';player.src=data})}finally{player.removeAttribute('src');player.load()}
  if(seq===sequence)preview(data)
  }catch{if(seq===sequence){$('demo').value='';notify('Geçerli bir ses dosyası seç (MP3, M4A veya WAV, en fazla 4 MB).')}}
  };
  $('editor').onsubmit=async e=>{
  e.preventDefault();if(!loaded)return notify('Katalog yükleniyor.');
- const p={id:current||crypto.randomUUID(),included:false,demo:audioData};
+ const uid=()=>window.crypto?.randomUUID?crypto.randomUUID():'t-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+ const p={id:current||uid(),included:false,demo:audioData};
  for(const k of ['title','device','model','style','desc','url'])p[k]=$(k).value.trim();
  p.price=Number($('price').value);
  if(!p.title||!p.desc||!p.model)return notify('Ad, model ve içerik alanlarını doldur.');

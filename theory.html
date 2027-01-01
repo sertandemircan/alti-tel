@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101213"><title>Altı Tel · Teori & Klavye</title>
-<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png">
+<meta name="theme-color" content="#101213"><title>TONEL · Teori & Klavye</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
 <style>
-*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:960px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:960px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));font-variant-numeric:tabular-nums}
 header,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}
 header{margin-bottom:12px}header a{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:750;text-decoration:none;font-size:16px}
 nav{padding:4px;background:#202426;border-radius:14px;margin-bottom:12px;gap:3px;flex-wrap:wrap;max-width:620px}
 nav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:13px;font-weight:650;padding:8px 6px;border-radius:10px;white-space:nowrap}
 nav a.on{background:#353b3e;color:#fff}
-button,select{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 13px system-ui;min-height:38px;border-radius:11px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button,select{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 13px system-ui;min-height:44px;border-radius:11px;padding:0 11px;cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,a:focus-visible,.cell:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 button.on{background:var(--green);color:#11170b;border-color:transparent;font-weight:750}
 select{width:100%;font-size:14px;color-scheme:dark;margin-top:4px;padding:0 6px}
 label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
@@ -26,7 +27,7 @@ label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
 .fretNum{text-align:center;font-size:11px;color:#899396;padding-bottom:6px;font-weight:600}
 .fretNum.mark{color:var(--green)}
 .strLabel{display:flex;align-items:center;justify-content:center;font-size:12px;color:#b2bcc0;font-weight:700;padding-right:6px}
-.cell{position:relative;height:38px;display:flex;align-items:center;justify-content:center;border-right:2px solid #4d5558;background:#1f211e}
+.cell{position:relative;height:44px;display:flex;align-items:center;justify-content:center;border-right:2px solid #4d5558;background:#1f211e}.cell.playable{cursor:pointer}
 .cell.open{background:#141718;border-right:4px solid #d7dcc8}
 .cell::before{content:'';position:absolute;left:0;right:0;top:50%;height:var(--sw,1.5px);background:#6c716d;transform:translateY(-50%);z-index:0}
 .cell.dimmed .dot{opacity:.22}
@@ -41,14 +42,14 @@ label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
 .diaBtn b{font-size:15px;color:#fff}.diaBtn small{font-size:11px;color:#9da8ab;margin-top:2px}
 .diaBtn.on{background:#27341e;border-color:var(--green)}.diaBtn.on b{color:var(--green)}
 .compat{display:flex;gap:6px;flex-wrap:wrap}
-.compat button{font-size:12px;min-height:32px;padding:0 10px;border-radius:9px}
+.compat button{font-size:12px;min-height:38px;padding:0 10px;border-radius:9px}footer{text-align:center;margin-top:20px;font-size:12px;color:var(--dim)}footer a{color:var(--green);text-decoration:none}
 .chordDiagram{background:#141819;border:1px solid #2e373a;border-radius:14px;padding:12px;margin:10px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .chordDiagram svg{width:142px;height:164px;flex:0 0 auto}
 [hidden]{display:none!important}
 </style>
 <header>
-<a href="index.html">‹ <img src="small.png" width="30" alt=""> Altı Tel</a>
-<button id="lang">EN</button>
+<a href="index.html">‹ <img src="small.png" width="30" alt=""> TONEL</a>
+<button id="lang" aria-label="Dil değiştir / Switch language">EN</button>
 </header>
 <nav>
 <a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a>
@@ -97,6 +98,7 @@ label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
 <div class="sectionTitle" data-t="Bu akorla uyumlu gamlar (Seçmek için dokun)|Compatible scales for this chord (Tap to view)"></div>
 <div class="compat" id="compat"></div>
 </div>
+<footer>TONEL · v4.7.1 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
 
 <script src="ios-audio.js"></script>
 <script src="theory-data.js"></script>
@@ -109,19 +111,18 @@ let en=!!settings.en,mode='scale',flat=false,rootPc=9,scaleId='pent-min',chordId
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 function saveLang(){settings.en=en;try{localStorage.setItem('altitel1',JSON.stringify(settings))}catch{}}
 
-async function ensureAudio(){window.ALTITEL_IOS?.enablePlaybackSession();ctx??=new AudioContext();await ctx.resume()}
-function playMidi(midi,delay=0,dur=.9){
- ensureAudio().then(()=>{
-  const t=ctx.currentTime+delay,freq=440*2**((midi-69)/12);
-  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
-  o1.type='triangle';o2.type='sawtooth';o1.frequency.value=freq;o2.frequency.value=freq;
-  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(4200,freq*5.5),t);lp.frequency.exponentialRampToValueAtTime(Math.max(500,freq*1.8),t+dur);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  const g2=ctx.createGain();g2.gain.value=.25;
-  o1.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(ctx.destination);
-  o1.start(t);o2.start(t);o1.stop(t+dur+.05);o2.stop(t+dur+.05);
- });
+async function ensureAudio(){window.ALTITEL_IOS?.enablePlaybackSession();ctx??=(window.ALTITEL_IOS?.createAudioContext?window.ALTITEL_IOS.createAudioContext():new (window.AudioContext||window.webkitAudioContext)());await ctx.resume()}
+function scheduleMidi(midi,delay=0,dur=.9){
+ const t=ctx.currentTime+delay,freq=440*2**((midi-69)/12);
+ const o1=ctx.createOscillator(),o2=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+ o1.type='triangle';o2.type='sawtooth';o1.frequency.value=freq;o2.frequency.value=freq;
+ lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(4200,freq*5.5),t);lp.frequency.exponentialRampToValueAtTime(Math.max(500,freq*1.8),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ const g2=ctx.createGain();g2.gain.value=.25;
+ o1.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(ctx.destination);
+ o1.start(t);o2.start(t);o1.stop(t+dur+.05);o2.stop(t+dur+.05);
 }
+function playMidi(midi,delay=0,dur=.9){ensureAudio().then(()=>scheduleMidi(midi,delay,dur)).catch(()=>{})}
 
 function populateSelects(){
  $('rootKey').replaceChildren(...Array.from({length:12},(_,i)=>new Option(T.noteName(i,flat),i)));
@@ -147,7 +148,7 @@ function solveVoicing(rootPc,chordPcs,tun){
  let best=null,bestScore=999;
  for(let start=0;start<=10;start++){
   const frets=lowToHigh.map((openMidi,si)=>{
-   if(set.has(openMidi%12)&&start<=3)return 0;
+   if(set.has(openMidi%12)&&start<=1)return 0;
    for(let f=Math.max(1,start);f<=start+3;f++){
     if(set.has((openMidi+f)%12))return f;
    }
@@ -173,7 +174,8 @@ function renderChordDiagram(rootPc,chordId,chordPcs,tun){
  const frets=solveVoicing(rootPc,chordPcs,tun);
  const posFrets=frets.filter(f=>f>0);
  const minF=posFrets.length?Math.min(...posFrets):1;
- const baseFret=minF>2?minF:1;
+ const maxF=posFrets.length?Math.max(...posFrets):4;
+ const baseFret=maxF>4?Math.max(1,Math.min(minF,maxF-3)):1;
  let out='';
  const x0=22,y0=30,cw=20,ch=26;
  // Nut or base fret indicator
@@ -200,7 +202,8 @@ function renderChordDiagram(rootPc,chordId,chordPcs,tun){
  svg.innerHTML=out;
  const chObj=T.CHORDS.find(c=>c.id===chordId)||T.CHORDS[0];
  $('cdName').textContent=T.noteName(rootPc,flat)+chObj.suffix;
- $('cdFrets').textContent='E–e: '+frets.map(f=>f<0?'x':f).join(' ');
+ const lowName=T.noteName(lowToHigh[0]%12,flat),hiName=T.noteName(lowToHigh[lowToHigh.length-1]%12,flat);
+ $('cdFrets').textContent=lowName+'–'+hiName+': '+frets.map(f=>f<0?'x':f).join(' ');
  $('cdHint').textContent=tr('Yeşil nokta = kök nota · × = sustur · ○ = açık tel|Green dot = root · × = mute · ○ = open');
 }
 
@@ -270,7 +273,11 @@ function render(){
     const n=T.noteName(pc,flat),d=T.DEGREE_NAMES[(pc-rootPc+12)%12];
     dot.textContent=disp==='deg'?d:disp==='both'?n+'·'+d:n;
     dot.title=n+' ('+d+') · MIDI '+midi;
-    dot.onclick=()=>playMidi(midi,0,1.1);
+    cell.classList.add('playable');
+    cell.setAttribute('role','button');cell.tabIndex=0;
+    cell.setAttribute('aria-label',n+' ('+d+') · '+tr('Perde |Fret ')+f);
+    cell.onclick=()=>playMidi(midi,0,1.1);
+    cell.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();playMidi(midi,0,1.1)}};
     cell.append(dot);
    }
    board.append(cell);
@@ -312,20 +319,22 @@ $('scaleSel').onchange=e=>{scaleId=e.target.value;hlChord=null;render()};
 $('chordSel').onchange=e=>{chordId=e.target.value;inv=0;render()};
 $('invSel').onchange=e=>{inv=+e.target.value;render()};
 $('dispMode').onchange=render;
-$('posSel').onchange=render;
+$('posSel').onchange=()=>{render();const bw=document.querySelector('.boardWrap');if(bw){const p=$('posSel').value;const pMin=p==='all'?0:Number(p.split('-')[0]);bw.scrollTo({left:Math.max(0,pMin*44-20),behavior:'smooth'})}};
 $('tunSel').onchange=e=>{tunId=e.target.value;render()};
-$('playSeq').onclick=()=>{
+$('playSeq').onclick=async()=>{
+ try{await ensureAudio()}catch{return}
  const pcs=mode==='scale'?T.getScaleNotes(rootPc,scaleId):T.getChordNotes(rootPc,chordId,inv);
  let prev=52+pcs[0];
  pcs.forEach((pc,i)=>{
   let m=52+pc;while(i>0&&m<=prev)m+=12;prev=m;
-  playMidi(m,i*(mode==='scale'?.24:.18),mode==='scale'?.6:1.4);
+  scheduleMidi(m,i*(mode==='scale'?.24:.18),mode==='scale'?.6:1.4);
  });
 };
-$('strumBtn').onclick=()=>{
+$('strumBtn').onclick=async()=>{
+ try{await ensureAudio()}catch{return}
  const pcs=T.getChordNotes(rootPc,chordId,inv);
  let prev=48+pcs[0];
- pcs.forEach((pc,i)=>{let m=48+pc;while(i>0&&m<=prev)m+=12;prev=m;playMidi(m,i*0.036,1.65)});
+ pcs.forEach((pc,i)=>{let m=48+pc;while(i>0&&m<=prev)m+=12;prev=m;scheduleMidi(m,i*0.036,1.65)});
 };
 $('lang').onclick=()=>{en=!en;saveLang();render()};
 render();

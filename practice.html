@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101213"><title>Altı Tel · Pratik Planı</title>
-<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png">
+<meta name="theme-color" content="#101213"><title>TONEL · Pratik Planı</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
 <style>
-*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:740px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:740px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));font-variant-numeric:tabular-nums}
 header,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}
 header{margin-bottom:12px}header a{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:750;text-decoration:none;font-size:16px}
 nav{padding:4px;background:#202426;border-radius:14px;margin-bottom:12px;gap:3px;flex-wrap:wrap}
 nav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:12px;font-weight:650;padding:8px 5px;border-radius:10px;white-space:nowrap}
 nav a.on{background:#353b3e;color:#fff}
-button,select,input{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 13px system-ui;min-height:38px;border-radius:11px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button,select,input{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 13px system-ui;min-height:44px;border-radius:11px;padding:0 11px;cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}footer{text-align:center;margin-top:20px;font-size:12px;color:var(--dim)}footer a{color:var(--green);text-decoration:none}
 button.primary{background:var(--green);color:#11170b;border:0;font-weight:750;min-height:46px;font-size:15px}
 input[type=text],input[type=number],select{width:100%;margin-top:4px;cursor:text}
 label{flex:1;min-width:110px;font-size:11px;color:var(--dim)}
@@ -23,16 +24,16 @@ label{flex:1;min-width:110px;font-size:11px;color:var(--dim)}
 .item.active{border-color:var(--green);background:#1b2618}
 .item .grow{flex:1;min-width:0}
 .item b{display:block;font-size:14px}.item small{color:var(--dim);font-size:11px}
-.item button{min-height:32px;padding:0 9px;font-size:12px}
+.item button{min-height:40px;min-width:40px;padding:0 10px;font-size:12px}
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.presets button{font-size:12px;min-height:32px;padding:0 10px;border-radius:9px}
+.presets button{font-size:12px;min-height:38px;padding:0 10px;border-radius:9px}
 .log{display:grid;gap:6px;margin-top:8px;font-size:12px}
 .log div{display:flex;justify-content:space-between;background:#121617;border:1px solid #2a3134;border-radius:9px;padding:7px 10px}
 [hidden]{display:none!important}
 </style>
 <header>
-<a href="index.html">‹ <img src="small.png" width="30" alt=""> Altı Tel</a>
-<button id="lang">EN</button>
+<a href="index.html">‹ <img src="small.png" width="30" alt=""> TONEL</a>
+<button id="lang" aria-label="Dil değiştir / Switch language">EN</button>
 </header>
 <nav>
 <a href="index.html" data-t="Akort/Metronom|Tuner/Metro"></a>
@@ -42,9 +43,10 @@ label{flex:1;min-width:110px;font-size:11px;color:var(--dim)}
 <a href="practice.html" class="on" data-t="Plan|Plan"></a>
 
 <a href="tabs.html" data-t="Tablar|Tabs"></a>
+<a href="tonlar.html" data-t="Tonlar|Tones"></a>
 </nav>
 <h1 style="margin:6px 0 4px;font-size:24px" data-t="Günlük Pratik Planlayıcısı & Yedekleme|Daily Practice Planner & Backup"></h1>
-<small style="color:var(--dim)" data-t="Çalışma rutinleri, zamanlayıcı, günlük seri ve tüm uygulama verilerini tek tıkla JSON yedekleme|Custom routines, session timer, daily streak, and one-tap JSON backup"></small>
+<small style="color:var(--dim)" data-t="Çalışma rutinleri, zamanlayıcı, günlük seri ve yerel ayarların JSON yedeği|Custom routines, session timer, daily streak, and one-tap JSON backup"></small>
 
 <div class="stats">
 <div class="stat"><b id="stStreak">0</b><small data-t="Günlük seri (gün)|Streak (days)"></small></div>
@@ -79,7 +81,7 @@ label{flex:1;min-width:110px;font-size:11px;color:var(--dim)}
 
 <section class="panel">
 <strong style="font-size:15px;color:var(--green)" data-t="Veri Yedekleme (Bulutsuz / Yerel)|Local Data Backup (JSON)"></strong>
-<p style="font-size:12px;color:var(--dim);margin:5px 0 10px" data-t="44 egzersiz ilerlemesi, Kulak Eğitimi puanları, mikser/metronom ayarları ve pratik günlüğü tek dosyada yedeklenir.|Exports exercise progress, Ear Training stats, mixer/metronome presets, and practice logs."></p>
+<p style="font-size:12px;color:var(--dim);margin:5px 0 10px" data-t="Egzersizler, ilerleme, puanlar, ayarlar ve günlük yedeklenir. PDF, ses dosyaları ve ton taslakları dahil değildir.|Backs up exercises, progress, scores, settings and logs. PDF files, audio and tone drafts are not included."></p>
 <div class="row">
 <button class="primary" id="exportBtn" style="flex:1;min-height:40px;font-size:13px" data-t="↓ JSON Yedek İndir|↓ Export Backup"></button>
 <button id="importBtn" style="flex:1;min-height:40px;font-size:13px" data-t="↑ JSON Geri Yükle|↑ Restore Backup"></button>
@@ -92,18 +94,69 @@ label{flex:1;min-width:110px;font-size:11px;color:var(--dim)}
 <strong style="font-size:14px;color:var(--green)" data-t="Son Oturumlar|Recent Logs"></strong>
 <div class="log" id="logList"></div>
 </section>
+<footer>TONEL · v4.7.1 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
 
 <script src="ios-audio.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let settings={};
 try{settings=JSON.parse(localStorage.getItem('altitel1'))||{}}catch{}
+if(typeof settings!=='object'||Array.isArray(settings))settings={};
 let en=!!settings.en;
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 function saveLang(){settings.en=en;try{localStorage.setItem('altitel1',JSON.stringify(settings))}catch{}}
 
 const KEY='altitel-practice-v3';
-const BACKUP_KEYS=['altitel1','altitel-exercises-v2','altitel-mix-v3','altitel-practice-v3','altitel-ear-v3','altitel-custom-ex-v3'];
+const BACKUP_KEYS=['altitel1','altitel-exercises-v2','altitel-mix-v3','altitel-practice-v3','altitel-ear-v3','altitel-custom-ex-v3','altiFolder'];
+// Validate all sections before writing; never render imported records until the transaction succeeds.
+const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const between=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+const shortText=s=>typeof s==='string'&&s.length>0&&s.length<=512;
+const localized=v=>record(v)&&typeof v.tr==='string'&&typeof v.en==='string';
+const validBlock=b=>record(b)&&shortText(b.name)&&between(b.min,1,90);
+function validRoutine(v){
+ return record(v)&&Array.isArray(v.routine)&&v.routine.every(validBlock)&&
+  Array.isArray(v.logs)&&v.logs.every(l=>validBlock(l)&&typeof l.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(l.date));
+}
+function validBackupSection(k,v){
+ if(k==='altiFolder')return typeof v==='string'&&(v===''||/^[\w-]{12,160}$/.test(v));
+ if(k==='altitel-custom-ex-v3')return Array.isArray(v)&&v.every(e=>record(e)&&typeof e.id==='string'&&/^cx-\d+$/.test(e.id)&&
+  localized(e.title)&&localized(e.desc)&&localized(e.tips)&&typeof e.technique==='string'&&typeof e.level==='string'&&
+  between(e.beats,1,32)&&between(e.subdiv,1,8)&&between(e.startBpm,40,220)&&between(e.targetBpm,40,220)&&
+  Array.isArray(e.tab)&&e.tab.length===6&&e.tab.every(l=>typeof l==='string'));
+ if(!record(v))return false;
+ if(k===KEY)return validRoutine(v);
+ if(k==='altitel1')return (v.en===undefined||typeof v.en==='boolean')&&(v.inst===undefined||between(v.inst,0,4))&&
+  (v.preset===undefined||between(v.preset,0,[9,2,2,1,0][v.inst??0]))&&
+  (v.a===undefined||between(v.a,432,446))&&(v.bpm===undefined||between(v.bpm,30,250))&&
+  (v.meter===undefined||['2/4','3/4','4/4','5/4','5/8','6/8','7/8','7/4','9/8','11/8','12/8'].includes(v.meter));
+ if(k==='altitel-exercises-v2')return Object.entries(v).every(([id,p])=>/^[\w-]+$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)&&record(p)&&
+  (p.done===undefined||typeof p.done==='boolean')&&(p.count===undefined||between(p.count,0,1e9))&&(p.bestBpm===undefined||between(p.bestBpm,0,220)));
+ if(k==='altitel-ear-v3')return ['ok','total','streak','best'].every(key=>between(v[key],0,1e9))&&v.ok<=v.total;
+ if(k==='altitel-mix-v3')return (v.g===undefined||between(v.g,0,23))&&(v.k===undefined||between(v.k,0,11))&&(v.t===undefined||between(v.t,0,5))&&
+  ['chMute','chSolo','studio'].every(id=>v[id]===undefined||record(v[id]));
+ return false;
+}
+function restoreBackup(parsed,store){
+ if(!record(parsed)||!record(parsed.data)||(parsed.app!==undefined&&!['tonel','altitel','alti-tel'].includes(parsed.app)))throw Error();
+ const keys=BACKUP_KEYS.filter(k=>Object.hasOwn(parsed.data,k));
+ if(!keys.length||!keys.every(k=>validBackupSection(k,parsed.data[k])))throw Error();
+ const changes=keys.map(k=>[k,k==='altiFolder'?parsed.data[k]:JSON.stringify(parsed.data[k]),store.getItem(k)]);
+ const applied=[];
+ try{
+  for(const change of changes){
+   const [key,value]=change;
+   store.setItem(key,value);applied.push(change);
+  }
+ }catch(err){
+  // Remove newly introduced keys before restoring larger old values on quota failure.
+  for(const [key] of applied)store.removeItem(key);
+  for(const [key,,old] of applied)if(old!==null)store.setItem(key,old);
+  throw err;
+ }
+ return keys.length;
+}
+
 let state={
  routine:[
   {name:'Kromatik Isınma / Warm-up',min:5},
@@ -112,15 +165,15 @@ let state={
  ],
  logs:[]
 };
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.routine))state=s}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(validRoutine(s))state=s}catch{}
 function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
 
-let curIdx=0,secLeft=(state.routine[0]?.min||5)*60,tickId=null,ctx=null;
+let curIdx=0,secLeft=(state.routine[0]?.min||0)*60,tickId=null,ctx=null;
 function fmt(s){const m=Math.floor(s/60),r=s%60;return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
 function chime(){
  try{
   window.ALTITEL_IOS?.enablePlaybackSession();
-  ctx??=new AudioContext();ctx.resume();
+  ctx??=(window.ALTITEL_IOS?.createAudioContext?window.ALTITEL_IOS.createAudioContext():new (window.AudioContext||window.webkitAudioContext)());ctx.resume().catch(()=>{});
   const t=ctx.currentTime;
   [523.25,659.25,783.99].forEach((f,i)=>{
    const o=ctx.createOscillator(),g=ctx.createGain();
@@ -130,11 +183,14 @@ function chime(){
   });
  }catch{}
 }
+function dayOf(d=new Date()){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
 function calcStreak(logs){
  const days=new Set(logs.map(l=>l.date));
  let streak=0,d=new Date();
  for(let i=0;i<365;i++){
-  const iso=d.toISOString().slice(0,10);
+  const iso=dayOf(d);
   if(days.has(iso)){streak++;d.setDate(d.getDate()-1)}
   else if(i===0){d.setDate(d.getDate()-1)}
   else break;
@@ -143,15 +199,18 @@ function calcStreak(logs){
 }
 function updateStats(){
  const today=new Date();
- const weekAgo=new Date(today.getTime()-6*86400000).toISOString().slice(0,10);
+ const first=new Date(today);first.setDate(first.getDate()-6);
+ const weekAgo=dayOf(first);
  const total=state.logs.reduce((s,l)=>s+(l.min||0),0);
- const week=state.logs.filter(l=>l.date>=weekAgo).reduce((s,l)=>s+(l.min||0),0);
+ const week=state.logs.filter(l=>l.date>=weekAgo&&l.date<=dayOf(today)).reduce((s,l)=>s+(l.min||0),0);
  $('stStreak').textContent=calcStreak(state.logs);
  $('stWeek').textContent=week;
  $('stTotal').textContent=total;
  $('logList').replaceChildren(...state.logs.slice(0,10).map(l=>{
   const d=document.createElement('div');
-  d.innerHTML='<span>'+l.date+' · '+l.name+'</span><span style="color:var(--green)">'+l.min+' dk</span>';
+  const s1=document.createElement('span');s1.textContent=String(l.date||'')+' · '+String(l.name||'');
+  const s2=document.createElement('span');s2.style.color='var(--green)';s2.textContent=(Number(l.min)||0)+' '+tr('dk|min');
+  d.append(s1,s2);
   return d;
  }));
  if(!state.logs.length){
@@ -167,11 +226,13 @@ function renderRoutine(){
  $('routineList').replaceChildren(...state.routine.map((it,i)=>{
   const div=document.createElement('div');div.className='item'+(i===curIdx?' active':'');
   const g=document.createElement('div');g.className='grow';
-  g.innerHTML='<b>'+it.name+'</b><small>'+it.min+' '+tr('dakika|min')+'</small>';
+  const b=document.createElement('b');b.textContent=String(it.name||'');
+  const sm=document.createElement('small');sm.textContent=(Number(it.min)||0)+' '+tr('dakika|min');
+  g.append(b,sm);
   const sel=document.createElement('button');sel.textContent=tr('Seç|Load');
   sel.onclick=()=>{stopTimer();curIdx=i;secLeft=it.min*60;renderRoutine()};
   const del=document.createElement('button');del.textContent='×';
-  del.onclick=()=>{stopTimer();state.routine.splice(i,1);if(curIdx>=state.routine.length)curIdx=0;secLeft=(state.routine[curIdx]?.min||5)*60;saveState();renderRoutine()};
+  del.onclick=()=>{stopTimer();state.routine.splice(i,1);if(curIdx>=state.routine.length)curIdx=0;secLeft=(state.routine[curIdx]?.min||0)*60;saveState();renderRoutine()};
   div.append(g,sel,del);return div;
  }));
 }
@@ -179,14 +240,14 @@ function stopTimer(){
  clearInterval(tickId);tickId=null;window.ALTITEL_IOS?.releaseWakeLock();
  $('startBtn').textContent=tr('▶ Başlat|▶ Start');
 }
-function finishBlock(){
+function finishBlock(completed=true){
  const cur=state.routine[curIdx];
- if(cur){
-  state.logs.unshift({date:new Date().toISOString().slice(0,10),name:cur.name,min:cur.min});
+ if(cur&&completed){
+  state.logs.unshift({date:dayOf(),name:cur.name,min:cur.min});
   state.logs=state.logs.slice(0,200);saveState();updateStats();chime();
  }
  if(curIdx<state.routine.length-1){curIdx++;secLeft=state.routine[curIdx].min*60;renderRoutine()}
- else{stopTimer();curIdx=0;secLeft=(state.routine[0]?.min||5)*60;renderRoutine()}
+ else{stopTimer();curIdx=0;secLeft=(state.routine[0]?.min||0)*60;renderRoutine()}
 }
 $('startBtn').onclick=()=>{
  if(tickId)return stopTimer();
@@ -198,27 +259,28 @@ $('startBtn').onclick=()=>{
   if(secLeft<=0)finishBlock();
  },1000);
 };
-$('skipBtn').onclick=()=>{if(state.routine.length){stopTimer();finishBlock()}};
-$('resetBtn').onclick=()=>{stopTimer();secLeft=(state.routine[curIdx]?.min||5)*60;renderRoutine()};
+$('skipBtn').onclick=()=>{if(state.routine.length){stopTimer();finishBlock(false)}};
+$('resetBtn').onclick=()=>{stopTimer();secLeft=(state.routine[curIdx]?.min||0)*60;renderRoutine()};
 $('addBtn').onclick=()=>{
  const name=$('newName').value.trim();const min=Math.max(1,Math.min(90,Math.round(+$('newMin').value||5)));
  if(!name)return;
+ if(!state.routine.length){curIdx=0;secLeft=min*60}
  state.routine.push({name,min});$('newName').value='';saveState();renderRoutine();
 };
 function loadPreset(items){
  stopTimer();state.routine=items;curIdx=0;secLeft=items[0].min*60;saveState();renderRoutine();
 }
-$('preWarm').onclick=()=>loadPreset([{name:'Akort + Kromatik Isınma',min:5},{name:'Temel Legato / H-P',min:5}]);
-$('preShred').onclick=()=>loadPreset([{name:'Isınma (1-2-3-4)',min:5},{name:'Alternate Picking 3-NPS',min:10},{name:'Sweep / Economy Arpej',min:10}]);
-$('preBlues').onclick=()=>loadPreset([{name:'Kulak Eğitimi (Aralıklar)',min:5},{name:'Bend & Vibrato',min:5},{name:'Blues Rock 90 BPM Jam',min:10}]);
+$('preWarm').onclick=()=>loadPreset([{name:tr('Akort + Kromatik Isınma|Tuning + Chromatic Warm-up'),min:5},{name:tr('Temel Legato / H-P|Basic Legato / H-P'),min:5}]);
+$('preShred').onclick=()=>loadPreset([{name:tr('Isınma (1-2-3-4)|Warm-up (1-2-3-4)'),min:5},{name:'Alternate Picking 3-NPS',min:10},{name:tr('Sweep / Economy Arpej|Sweep / Economy Arpeggios'),min:10}]);
+$('preBlues').onclick=()=>loadPreset([{name:tr('Kulak Eğitimi (Aralıklar)|Ear Training (Intervals)'),min:5},{name:'Bend & Vibrato',min:5},{name:'Blues Rock 90 BPM Jam',min:10}]);
 
 // Full JSON backup & restore
 $('exportBtn').onclick=()=>{
- const payload={app:'alti-tel',version:'4.6.1',exportedAt:new Date().toISOString(),data:{}};
- BACKUP_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)payload.data[k]=JSON.parse(v)}catch{}});
+ const payload={app:'tonel',version:'4.7.1',exportedAt:new Date().toISOString(),data:{}};
+ BACKUP_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null){try{payload.data[k]=k==='altiFolder'?v:JSON.parse(v)}catch{payload.data[k]=v}}}catch{}});
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const u=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=u;a.download='alti-tel-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+ const a=document.createElement('a');a.href=u;a.download='tonel-backup-'+dayOf()+'.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(u),1500);
  $('backupMsg').textContent=tr('✓ Yedek dosyası indirildi.|✓ Backup downloaded.');
 };
@@ -227,14 +289,14 @@ $('importFile').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  try{
   const parsed=JSON.parse(await f.text());
-  if(!parsed||!parsed.data||typeof parsed.data!=='object')throw Error();
-  let count=0;
-  BACKUP_KEYS.forEach(k=>{if(parsed.data[k]!==undefined){localStorage.setItem(k,JSON.stringify(parsed.data[k]));count++}});
-  const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.routine))state=s;
-  settings=JSON.parse(localStorage.getItem('altitel1')||'{}');en=!!settings.en;
+  const count=restoreBackup(parsed,localStorage);
+  stopTimer();
+  if(Object.hasOwn(parsed.data,KEY))state=parsed.data[KEY];
+  if(Object.hasOwn(parsed.data,'altitel1'))settings=parsed.data.altitel1;
+  en=!!settings.en;curIdx=0;secLeft=(state.routine[0]?.min||0)*60;
   renderAll();
   $('backupMsg').textContent=tr('✓ Geri yüklendi: |✓ Restored: ')+count+' '+tr('bölüm.|sections.');
- }catch{$('backupMsg').textContent=tr('Geçersiz yedek dosyası.|Invalid backup file.')}
+ }catch(err){$('backupMsg').textContent=err?.name==='QuotaExceededError'?tr('Depolama alanı dolu.|Storage quota exceeded.'):tr('Geçersiz yedek dosyası.|Invalid backup file.')}
 };
 function renderAll(){
  document.documentElement.lang=en?'en':'tr';

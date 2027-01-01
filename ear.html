@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101213"><title>Altı Tel · Kulak Eğitimi</title>
-<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png">
+<meta name="theme-color" content="#101213"><title>TONEL · Kulak Eğitimi</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
 <style>
-*{box-sizing:border-box}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:740px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{--green:#c4ff64;--dim:#a6adb2;--line:#33383b;margin:auto;max-width:740px;background:#101213;color:#f6f7f1;font:15px system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));font-variant-numeric:tabular-nums}
 header,.row,nav{display:flex;align-items:center;gap:8px;justify-content:space-between}
 header{margin-bottom:12px}header a{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:750;text-decoration:none;font-size:16px}
 nav{padding:4px;background:#202426;border-radius:14px;margin-bottom:12px;gap:3px;flex-wrap:wrap}
 nav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:12px;font-weight:650;padding:8px 5px;border-radius:10px;white-space:nowrap}
 nav a.on{background:#353b3e;color:#fff}
-button{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 14px system-ui;min-height:42px;border-radius:12px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button{color:inherit;background:#1c2022;border:1px solid var(--line);font:600 14px system-ui;min-height:44px;border-radius:12px;padding:0 12px;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}footer{text-align:center;margin-top:20px;font-size:12px;color:var(--dim)}footer a{color:var(--green);text-decoration:none}
 button.primary{background:var(--green);color:#11170b;border:0;font-weight:750;min-height:48px;font-size:15px}
 button.on{background:#27341e;border-color:var(--green);color:var(--green)}
 button.ok{background:#21421a;border-color:#72e056;color:#d6ffca}
@@ -19,13 +20,13 @@ button.bad{background:#472222;border-color:#c95959;color:#ffd0d0}
 .stat{background:#15191b;border:1px solid #2b3134;border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-size:21px;color:var(--green)}.stat small{color:var(--dim);font-size:11px}
 .modes{display:flex;gap:7px;margin-bottom:10px}
-.modes button{flex:1;font-size:13px;min-height:38px}
+.modes button{flex:1;font-size:13px;min-height:44px}
 .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
 #feedback{text-align:center;min-height:24px;font-size:15px;font-weight:700;margin-top:12px}
 </style>
 <header>
-<a href="index.html">‹ <img src="small.png" width="30" alt=""> Altı Tel</a>
-<button id="lang">EN</button>
+<a href="index.html">‹ <img src="small.png" width="30" alt=""> TONEL</a>
+<button id="lang" aria-label="Dil değiştir / Switch language">EN</button>
 </header>
 <nav>
 <a href="index.html" data-t="Akort/Metronom|Tuner/Metro"></a>
@@ -35,6 +36,7 @@ button.bad{background:#472222;border-color:#c95959;color:#ffd0d0}
 <a href="practice.html" data-t="Plan|Plan"></a>
 
 <a href="tabs.html" data-t="Tablar|Tabs"></a>
+<a href="tonlar.html" data-t="Tonlar|Tones"></a>
 </nav>
 <h1 style="margin:6px 0 4px;font-size:24px" data-t="Kulak Eğitimi Stüdyosu|Ear Training Studio"></h1>
 <small style="color:var(--dim)" data-t="Aralık, akor kalitesi ve gam/mod tanıma — cihazda Web Audio gitar tınısıyla|Interval, chord quality, and scale recognition using on-device Web Audio guitar tones"></small>
@@ -58,15 +60,17 @@ button.bad{background:#472222;border-color:#c95959;color:#ffd0d0}
 <div class="options" id="options"></div>
 <div id="feedback" role="status"></div>
 <div class="row" style="margin-top:12px;justify-content:center">
-<button id="resetStats" style="min-height:32px;font-size:12px" data-t="İstatistikleri sıfırla|Reset stats"></button>
+<button id="resetStats" style="min-height:40px;font-size:12px" data-t="İstatistikleri sıfırla|Reset stats"></button>
 </div>
 </section>
+<footer>TONEL · v4.7.1 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
 
 <script src="ios-audio.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let settings={};
 try{settings=JSON.parse(localStorage.getItem('altitel1'))||{}}catch{}
+if(typeof settings!=='object'||Array.isArray(settings))settings={};
 let en=!!settings.en;
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 function saveLang(){settings.en=en;try{localStorage.setItem('altitel1',JSON.stringify(settings))}catch{}}
@@ -113,20 +117,28 @@ const BANK={
  ]
 };
 
-let mode='interval',current=null,rootMidi=55,answered=false,ctx=null;
-function ensureAudio(){window.ALTITEL_IOS?.enablePlaybackSession();ctx??=new AudioContext();return ctx.resume()}
+let mode='interval',current=null,rootMidi=55,answered=false,ctx=null,earBus=null;
+function ensureAudio(){
+ window.ALTITEL_IOS?.enablePlaybackSession();
+ ctx??=(window.ALTITEL_IOS?.createAudioContext?window.ALTITEL_IOS.createAudioContext():new (window.AudioContext||window.webkitAudioContext)());
+ if(!earBus&&typeof ctx.createDynamicsCompressor==='function'){
+  earBus=ctx.createDynamicsCompressor();earBus.threshold.value=-10;earBus.knee.value=12;earBus.ratio.value=8;earBus.attack.value=.003;earBus.release.value=.1;
+  earBus.connect(ctx.destination);
+ }
+ return ctx.resume();
+}
 function playMidi(midi,delay,dur=.9){
  const t=ctx.currentTime+delay,freq=440*2**((midi-69)/12);
  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain(),g2=ctx.createGain();
  o1.type='triangle';o2.type='sawtooth';o1.frequency.value=freq;o2.frequency.value=freq;g2.gain.value=.25;
  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(3800,freq*5),t);lp.frequency.exponentialRampToValueAtTime(Math.max(480,freq*1.8),t+dur);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- o1.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(ctx.destination);
+ o1.connect(lp);o2.connect(g2).connect(lp);lp.connect(g).connect(earBus||ctx.destination);
  o1.start(t);o2.start(t);o1.stop(t+dur+.04);o2.stop(t+dur+.04);
 }
 async function playCurrent(){
  if(!current)return;
- await ensureAudio();
+ try{await ensureAudio()}catch{return}
  if(mode==='interval'){
   playMidi(rootMidi,0,.75);playMidi(rootMidi+current.iv[1],.55,.85);
  }else if(mode==='chord'){
@@ -136,7 +148,8 @@ async function playCurrent(){
  }
 }
 function updateStats(){
- $('stAcc').textContent=stats.total?'%'+Math.round(100*stats.ok/stats.total):'—';
+ const pct=stats.total?Math.round(100*stats.ok/stats.total):null;
+ $('stAcc').textContent=pct===null?'—':(en?pct+'%':'%'+pct);
  $('stStreak').textContent=stats.streak;
  $('stBest').textContent=stats.best;
 }
@@ -179,7 +192,7 @@ $('mChd').onclick=()=>setMode('chord');
 $('mScl').onclick=()=>setMode('scale');
 $('playQ').onclick=playCurrent;
 $('nextQ').onclick=()=>{makeQuestion();playCurrent()};
-$('resetStats').onclick=()=>{stats={ok:0,total:0,streak:0,best:0};saveStats();updateStats()};
+$('resetStats').onclick=()=>{if(!confirm(tr('Tüm kulak eğitimi istatistikleri sıfırlansın mı?|Reset all ear training stats?')))return;stats={ok:0,total:0,streak:0,best:0};saveStats();updateStats()};
 function renderLang(){
  document.documentElement.lang=en?'en':'tr';
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));

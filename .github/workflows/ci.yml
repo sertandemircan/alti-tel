@@ -1,0 +1,36 @@
+name: TONEL CI (Node 22)
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check JS and Python build scripts
+        run: |
+          for f in *.js *.cjs; do node --check "$f" || exit 1; done
+          python3 -m py_compile make_android.py make_ios.py
+      - name: Run pitch, UI, audio/theory/exercise, tone, and final audit tests
+        run: |
+          node test.cjs
+          node smoke.cjs
+          node v2-tests.cjs
+          node tone-tests.cjs
+          node audio-preview-tests.cjs
+          node studio-tests.cjs
+          node band-studio-tests.cjs
+          node final-audit-tests.cjs
+          node timing-tests.cjs
+          node pitch-extra.cjs
+          node backup-tests.cjs

@@ -3,6 +3,7 @@ const html=require('fs').readFileSync('index.html','utf8');
 const nodes={};
 global.Option=class{};
 global.window=global;
+if(typeof global.navigator==='undefined')global.navigator={mediaDevices:{},userAgent:''};
 global.document={documentElement:{},querySelectorAll:()=>[],getElementById:id=>nodes[id]??=document.createElement(),createElement:()=>({style:{},classList:{toggle(){}},children:[],append(){},setAttribute(){},add(){},querySelector(){return {}},replaceChildren(...arr){this.children=arr}})};
 eval(require('fs').readFileSync('pitch.js','utf8')+'\n'+html.split('<script>')[1].split('</script>')[0]+`
 assert.equal($('strings').children.length,6);

@@ -1,4 +1,6 @@
-# Altı Tel · Android 11+
+# TONEL · Android 11+ · v4.7.1 test adayı
+
+WebView için sekiz yerel sayfa ve 23 dosya eşlemesi kontrol edildi. Bu kontrol fiziksel telefon veya Gradle derlemesi değildir. Ağ bağlantısı, canlı satış kataloğu ve dosya indirme işlemleri web sürümüyle eşdeğer değildir; dosyalar için sistem seçicisi ayrıca denenmelidir.
 
 This Android port packages the bilingual tuner and metronome locally in a WebView. Only microphone capture is requested. There is no Internet permission. Small local preferences are stored by WebView.
 

@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101213"><title>Altı Tel · Tablar</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#101213"><title>TONEL · Tablar</title>
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:980px;background:#101213;color:#f6f7f1;font:16px system-ui;--lime:#c4ff64;padding:env(safe-area-inset-top) 12px calc(22px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:auto;max-width:980px;background:#101213;color:#f6f7f1;font:16px system-ui;--lime:#c4ff64;padding:env(safe-area-inset-top) calc(12px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 main{max-width:620px;margin:auto}header,.row,article,nav{display:flex;align-items:center;gap:7px}header{justify-content:space-between;margin:22px 0}a{color:var(--lime);text-decoration:none}header a{display:flex;align-items:center;gap:8px;font-weight:700}h1{font-size:30px;letter-spacing:-1px;margin:16px 0}small,p,label,summary{color:#b3bcbe;font-size:14px;line-height:1.5}button,input,textarea{border:1px solid #363e40;border-radius:12px;background:#202527;font:inherit;color:inherit;min-height:44px;padding:9px;min-width:0}button{cursor:pointer;font-weight:650;font-size:14px;touch-action:manipulation}button:disabled{opacity:.45}input,textarea{width:100%;margin:4px 0}button.on{color:#111;background:var(--lime);border-color:transparent}nav{margin:10px 0 20px}nav button,label,.grow{flex:1;min-width:0}
 article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;border:1px solid #34393c;border-radius:16px;margin:10px 0;gap:3px}article button{background:transparent;min-width:36px;border:0;padding:6px;font-size:20px;color:var(--lime)}article .grow{color:white;font-size:16px;text-align:left;overflow-wrap:anywhere}small{display:block;font-weight:400;font-size:13px;margin-top:5px}
-#bar{position:sticky;top:env(safe-area-inset-top);background:#101213;padding:8px 0;z-index:2}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#paper{overflow:auto;border-radius:5px;background:#272d30}canvas{display:block;width:100%}summary{cursor:pointer;padding:15px 0}#del{color:#ff998c}#msg{color:var(--lime)}#jump{width:60px;text-align:center}#count{font-size:14px}#empty{padding:28px 15px;text-align:center;border:1px dashed #475154;border-radius:15px}#note{white-space:pre-wrap;overflow-wrap:anywhere}#bar button{min-width:40px}
+#bar{position:sticky;top:env(safe-area-inset-top);background:#101213;padding:8px 0;z-index:2}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#paper{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:5px;background:#272d30}canvas{display:block;width:100%}summary{cursor:pointer;padding:15px 0}#del{color:#ff998c}#msg{color:var(--lime)}#jump{width:60px;text-align:center}#count{font-size:14px}#empty{padding:28px 15px;text-align:center;border:1px dashed #475154;border-radius:15px}#note{white-space:pre-wrap;overflow-wrap:anywhere}#bar button{min-width:40px}
 
 #player,#cloud{margin:12px auto;max-width:620px;background:#1a2021;border:1px solid #364241;padding:0 14px 14px;border-radius:18px}
 #player{background:linear-gradient(125deg,#243129,#161d1f);padding-bottom:0}
@@ -29,7 +31,8 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 .mxRow{display:grid;grid-template-columns:72px 1fr 42px 34px 34px;align-items:center;gap:6px;font-size:12px}
 .mxRow span{color:#d7e0dd;font-weight:600;white-space:nowrap}
 .mxRow output{text-align:right;font-size:11px;color:var(--lime)}
-.mxRow button{min-height:30px;padding:0;font-size:11px;border-radius:8px;font-weight:700}
+.mxRow button{min-height:36px;min-width:36px;padding:0;font-size:12px;border-radius:8px;font-weight:700}
+@media(max-width:420px){.mxRow{grid-template-columns:1fr auto 44px 44px;row-gap:4px}.mxRow input[type=range]{grid-column:1/-1;order:5;min-height:36px}.mxRow button{min-height:44px;min-width:44px}}
 .mxRow button.muted{background:#4d2525;border-color:#9e4a4a;color:#ffb4b4}
 .mxRow button.soloed{background:#3e4b1c;border-color:var(--lime);color:var(--lime)}
 .topNav{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 12px}
@@ -79,8 +82,8 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 @media(max-width:365px){#bandTones{padding:9px}#player #rackGrid select{font-size:13px}.soundBanks button{font-size:12px}}
 </style>
 <main id="library">
-<header><a href="index.html">‹ <img src="small.png" width="32" alt=""> Altı Tel</a><button id="add" class="on" data-t="＋ PDF ekle|＋ Add PDF"></button><input type="file" multiple hidden id="files" accept="application/pdf,.pdf"></header>
-<div class="topNav"><a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a><a href="exercises.html" data-t="Egzersizler|Exercises"></a><a href="theory.html" data-t="Teori & Klavye|Theory & Fretboard"></a><a href="ear.html" data-t="Kulak Eğitimi|Ear Training"></a><a href="practice.html" data-t="Pratik Planı|Practice Plan"></a><a href="tonlar.html" data-t="Tonlar|Tones"></a></div>
+<header><a href="index.html">‹ <img src="small.png" width="32" alt=""> TONEL</a><div class="row"><button id="lang" aria-label="Dil değiştir / Switch language" style="min-height:44px;padding:0 12px">EN</button><button id="add" class="on" data-t="＋ PDF ekle|＋ Add PDF"></button></div><input type="file" multiple hidden id="files" accept="application/pdf,.pdf"></header>
+<nav class="topNav" aria-label="Main"><a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a><a href="exercises.html" data-t="Egzersizler|Exercises"></a><a href="theory.html" data-t="Teori & Klavye|Theory & Fretboard"></a><a href="ear.html" data-t="Kulak Eğitimi|Ear Training"></a><a href="practice.html" data-t="Pratik Planı|Practice Plan"></a><a href="tonlar.html" data-t="Tonlar|Tones"></a></nav>
 <div id="dock">
 <details id="player">
 <summary>▷ &nbsp;Backing Track</summary>
@@ -153,7 +156,7 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <div class="buildRow"><button class="on" id="buildLive" data-t="⚡ Canlı 4-Kanal|⚡ Live 4-Ch"></button><button id="build" data-t="4:00 WAV|4:00 WAV"></button><select id="wavRate" aria-label="Örnekleme hızı / Sample rate · Live / WAV" style="flex:0 0 88px;margin:0;min-height:44px;font-size:12px"><option value="24000">24 kHz</option><option value="44100" selected>44.1 kHz</option><option value="48000">48 kHz</option></select></div>
 <div id="liveDeck" hidden><div class="row"><span id="liveChord" class="grow">—</span><span id="liveBar"></span></div><progress id="liveProg" max="1" value="0"></progress><div class="row"><button class="on grow" id="livePlay" data-t="▶ Oynat|▶ Play"></button><button id="liveStop" data-t="■ Durdur|■ Stop"></button></div><div class="row" style="margin-top:8px"><label style="flex:0 0 105px"><span data-t="Hız|Speed"></span><select id="liveSpd" style="margin:2px 0 0;min-height:34px;font-size:13px"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option></select></label></div><div class="row" style="margin-top:6px"><label style="display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12px;color:#b8c4c0"><input type="checkbox" id="liveCountIn" style="width:auto;min-height:auto;margin:0"> <span data-t="4 klik giriş|4-click count-in"></span></label></div><small id="liveHint" style="margin-top:6px" data-t="Davul/Bas/Gitar/Pad ses, M ve S tuşları çalarken anında çalışır. Kısayollar: Boşluk=Oynat, 1–4=Mute.|Volume, M and S respond instantly while playing. Keys: Space=Play, 1–4=Mute."></small></div>
 <a id="downloadWave" hidden download data-t="↓ WAV indir|↓ Download WAV"></a>
-<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad · 4-Kanal Mikser  /  v4.6.1|Bass · Drums · Rhythm guitar · Stereo pad · 4-Ch Mixer  /  v4.6.1"></small>
+<small id="bandState" role="status" data-t="Bas · Davul · Ritim gitar · Stereo pad · 4-Kanal Mikser  /  v4.7.1|Bass · Drums · Rhythm guitar · Stereo pad · 4-Ch Mixer  /  v4.7.1"></small>
 </div>
 <div class="row"><button class="on" id="choose" data-t="Ses seç|Choose audio"></button><span class="grow" id="trackName">MP3 · WAV · M4A</span></div>
 <input type="file" id="music" hidden accept="audio/*">
@@ -184,7 +187,7 @@ article{background:linear-gradient(120deg,#202527,#191e20);padding:9px 6px;borde
 <nav><button class="on" data-t="Tümü|All"></button><button data-t="Favoriler|Favorites"></button><button data-t="Sahne|Set list"></button></nav>
 <p id="msg" role="status"></p><div id="list"></div>
 <p data-t="PDF’ler bu cihazda kalır. Tarayıcı veya uygulama verilerini silersen arşivin de silinebilir. Orijinalleri sakla.|PDFs stay on this device. Clearing browser or app data may erase this library. Keep your originals."></p>
-<small><a href="PDFJS-LICENSE.txt">PDF.js · Apache 2.0</a></small>
+<small><a href="PDFJS-LICENSE.txt">PDF.js · Apache 2.0</a> · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></small>
 </main>
 <section hidden id="reader">
 <div id="bar">
@@ -208,9 +211,14 @@ const $=id=>document.getElementById(id);
 let en=false;
 try{en=!!JSON.parse(localStorage.altitel1).en}catch{}
 const t=s=>s.split('|')[+en],lower=s=>s.toLocaleLowerCase(en?'en':'tr').replaceAll('ı','i');
-document.documentElement.lang=en?'en':'tr';
-document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-$('q').placeholder=t('Şarkı, sanatçı veya not ara|Search titles, artists or notes');
+function applyTabsLang(){
+ document.documentElement.lang=en?'en':'tr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('q').placeholder=t('Şarkı, sanatçı veya not ara|Search titles, artists or notes');
+ if($('lang'))$('lang').textContent=en?'TR':'EN';
+}
+applyTabsLang();
+if($('lang'))$('lang').onclick=()=>{en=!en;try{const s=JSON.parse(localStorage.getItem('altitel1')||'{}');s.en=en;localStorage.setItem('altitel1',JSON.stringify(s))}catch{}applyTabsLang();if(typeof draw==='function')draw();if(typeof refreshSampleStatus==='function')refreshSampleStatus()};
 let db,items=[],filter=0,active,doc,lib,task,generation=0;
 const ready=new Promise((ok,fail)=>{
  const r=indexedDB.open('altitel-tabs',1);
@@ -219,9 +227,11 @@ const ready=new Promise((ok,fail)=>{
 });
 function tx(fn){
  return new Promise((ok,fail)=>{
- const tr=db.transaction(['meta','pdf'],'readwrite');
- tr.oncomplete=ok;tr.onabort=fail;
- fn(tr.objectStore('meta'),tr.objectStore('pdf'));
+ try{
+  const tr=db.transaction(['meta','pdf'],'readwrite');
+  tr.oncomplete=ok;tr.onabort=fail;tr.onerror=fail;
+  fn(tr.objectStore('meta'),tr.objectStore('pdf'));
+ }catch(e){fail(e)}
  });
 }
 function get(store,key){
@@ -279,7 +289,7 @@ $('files').onchange=async e=>{
  for(const f of files){
  $('msg').textContent=t('Kontrol ediliyor… |Checking… ')+f.name;
  try{
- const data=await f.arrayBuffer(),id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).join('-');
+ const data=await f.arrayBuffer();let id;if(window.crypto?.subtle){id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).join('-')}else{let h=2166136261;const b=new Uint8Array(data);for(let i=0;i<b.length;i+=Math.max(1,b.length>>14)){h^=b[i];h=Math.imul(h,16777619)}id='fb-'+(h>>>0).toString(16)+'-'+b.length}
  if(items.some(c=>c.id===id)){same++;continue}
  const pdf=await loadPDF(data),pages=pdf.numPages;
  await pdf.destroy();
@@ -332,7 +342,7 @@ function zoom(n){$('zoom').textContent=n+'%';document.querySelector('canvas').st
 $('zoom').onclick=()=>zoom(({100:150,150:200,200:100})[parseInt($('zoom').textContent)]);
 $('jump').onchange=()=>show(+$('jump').value);
 $('prev').onclick=()=>show(+$('jump').value-1);$('next').onclick=()=>show(+$('jump').value+1);
-document.onkeydown=e=>{if(active&&!e.target.matches('input,textarea')&&['ArrowLeft','ArrowRight'].includes(e.key))$(e.key==='ArrowLeft'?'prev':'next').click()};
+document.onkeydown=e=>{if(active&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target?.isContentEditable&&!e.target?.matches?.('input,select,textarea')&&['ArrowLeft','ArrowRight'].includes(e.key))$(e.key==='ArrowLeft'?'prev':'next').click()};
 $('star').onclick=()=>{active.star=!active.star;info();update(active)};
 $('stage').onclick=()=>{active.set=!active.set;info();update(active)};
 $('save').onclick=()=>{
@@ -589,7 +599,7 @@ function stopLive(){
  countSources.clear();
  for(const s of retiring){try{s.stop();s.disconnect();s._xf.disconnect()}catch{}}
  retiring.clear();handoverTime=0;
- livePlaying=false;cancelAnimationFrame(liveRaf);window.ALTITEL_IOS?.releaseWakeLock();
+ livePlaying=false;lastLiveBar=-1;cancelAnimationFrame(liveRaf);window.ALTITEL_IOS?.releaseWakeLock();
  if(liveSources){liveSources.forEach(s=>{try{s.stop()}catch{}try{s.disconnect()}catch{}});liveSources=null}
  if($('livePlay'))$('livePlay').textContent=t('▶ Oynat|▶ Play');
 }
@@ -605,17 +615,16 @@ function liveTick(){
  const barPos=pos*liveData.bpm/240;
  const i=Math.min(liveData.totalBars-1,Math.floor(barPos));
  $('liveProg').value=barPos-i;
- $('liveChord').textContent=liveData.rows[i];
- $('liveBar').textContent=(i+1)+' / '+liveData.totalBars+'  →  '+liveData.rows[(i+1)%liveData.totalBars];
+ if(i!==lastLiveBar){lastLiveBar=i;$('liveChord').textContent=liveData.rows[i];$('liveBar').textContent=(i+1)+' / '+liveData.totalBars+'  →  '+liveData.rows[(i+1)%liveData.totalBars]}
  liveRaf=requestAnimationFrame(liveTick);
 }
 function prepareContext(){
  window.ALTITEL_IOS?.enablePlaybackSession();
- if(!liveCtx){try{liveCtx=new AudioContext({latencyHint:'interactive'})}catch{liveCtx=new AudioContext()}}
+ if(!liveCtx){liveCtx=window.ALTITEL_IOS?.createAudioContext?window.ALTITEL_IOS.createAudioContext({latencyHint:'interactive'}):new (window.AudioContext||window.webkitAudioContext)()}
  // Resume in the original button gesture, before waiting for a rendering Worker.
  if(liveCtx.state!=='running')liveCtx.resume().catch(()=>{});
 }
-let playToken=0;
+let playToken=0,lastLiveBar=-1;
 const countSources=new Set();
 function requestLive(){
  startLive().catch(()=>{
@@ -634,7 +643,7 @@ async function startLive(){
   }
   liveMaster=liveFilters.low;
   liveComp=liveCtx.createDynamicsCompressor();
-  liveComp.threshold.value=-6-9*opts.glue/100;liveComp.knee.value=0;liveComp.ratio.value=1+opts.glue/20;liveComp.attack.value=.006;liveComp.release.value=.115;
+  liveComp.threshold.value=-6-9*opts.glue/100;liveComp.knee.value=6;liveComp.ratio.value=1+opts.glue/20;liveComp.attack.value=.006;liveComp.release.value=.115;
   const guard=liveCtx.createWaveShaper();
   guard.curve=Float32Array.from({length:4097},(_,i)=>{
    const v=(i/2048-1)*4,a=Math.abs(v);
@@ -873,7 +882,7 @@ if($('singleSlotFile'))$('singleSlotFile').onchange=async e=>{
  e.target.value='';
 };
 if(window.AltiTelSamples&&window.AltiTelSamples.restoreFromDB){
- window.AltiTelSamples.restoreFromDB().then(r=>{if(r&&r.count){refreshSampleStatus();if(liveData||current||worker)preview(false)}});
+ window.AltiTelSamples.restoreFromDB().then(r=>{if(r&&r.count){refreshSampleStatus();if(liveData||current||worker)preview(false)}}).catch(()=>{});
 }
 if(typeof styles!=='undefined'){
  optionsFor('genre',styles.map(s=>s[0]),17);optionsFor('rootKey',keys,9);
@@ -891,7 +900,7 @@ if(typeof styles!=='undefined'){
  $('buildLive').onclick=buildLive;
  $('livePlay').onclick=()=>livePlaying?stopLive():requestLive();
  $('liveStop').onclick=stopLive;
- window.addEventListener('pagehide',()=>{stopLive();cancelBuild()});
+ window.addEventListener('pagehide',()=>{stopLive();cancelBuild();if(url){URL.revokeObjectURL(url);url=null}});
  $('mVol').oninput=()=>preview(true);
  $('wavRate').onchange=()=>preview(false);
  bands.forEach(k=>$('eq_'+k).oninput=()=>preview(true));
@@ -925,12 +934,11 @@ if(typeof styles!=='undefined'){
    if(Number.isFinite(savedMix.studio?.width))$('padWidth').value=savedMix.studio.width;
    if(savedMix.studio)bands.forEach(k=>{if(Number.isFinite(savedMix.studio[k]))$('eq_'+k).value=savedMix.studio[k]});
    if([24000,44100,48000].includes(savedMix.rate))$('wavRate').value=savedMix.rate;
-   if(savedMix.chMute)Object.assign(chMute,savedMix.chMute);
-   if(savedMix.chSolo)Object.assign(chSolo,savedMix.chSolo);
+   for(const k of ['d','b','g','p']){if(typeof savedMix.chMute?.[k]==='boolean')chMute[k]=savedMix.chMute[k];if(typeof savedMix.chSolo?.[k]==='boolean')chSolo[k]=savedMix.chSolo[k]}
   }
  }catch{}
  document.addEventListener('keydown',e=>{
-  if(e.target?.matches?.('input,select,textarea,button,summary,a'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target?.isContentEditable||e.target?.matches?.('input,select,textarea,button,summary,a'))return;
   if(e.code==='Space'&&liveData){e.preventDefault();$('livePlay').click()}
   else if(['1','2','3','4'].includes(e.key)){const id=['dMute','bMute','gMute','pMute'][+e.key-1];$(id)?.click()}
  });

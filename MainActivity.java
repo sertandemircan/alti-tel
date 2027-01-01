@@ -36,6 +36,17 @@ public final class MainActivity extends Activity {
     private PermissionRequest pending;
     private boolean foreground;
     private static final Map<String,String> types = Map.ofEntries(
+        Map.entry("exercises.html","text/html"),
+        Map.entry("exercises-data.js","application/javascript"),
+        Map.entry("theory.html","text/html"),
+        Map.entry("theory-data.js","application/javascript"),
+        Map.entry("ear.html","text/html"),
+        Map.entry("practice.html","text/html"),
+        Map.entry("tonlar.html","text/html"),
+        Map.entry("tonlar.js","application/javascript"),
+        Map.entry("tonlar.json","application/json"),
+        Map.entry("LICENSE","text/plain"),
+        Map.entry("LICENSES-SAMPLES.md","text/plain"),
         Map.entry("band.js","application/javascript"),
         Map.entry("tabs.html","text/html"),
         Map.entry("pdf.min.mjs","application/javascript"),
@@ -48,6 +59,21 @@ public final class MainActivity extends Activity {
         Map.entry("privacy.html","text/html"),
         Map.entry("sample-loader.js","application/javascript"),
         Map.entry("ios-audio.js","application/javascript"));
+
+    // Only packaged files on our exact local HTTPS origin are accessible.
+    // A fragment selects an in-page section; queries and other URLs are not assets.
+    private static String asset(Uri uri) {
+        if (uri == null) return "";
+        String path = uri.getEncodedPath();
+        if (path == null || !path.startsWith("/") ||
+            !(ORIGIN + path).equals(uri.toString().split("#", 2)[0])) return "";
+        String file = path.substring(1);
+        return types.containsKey(file) ? file : "";
+    }
+    private static String currentPage(WebView webView) {
+        String url = webView.getUrl();
+        return url == null ? "" : asset(Uri.parse(url));
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -72,19 +98,16 @@ public final class MainActivity extends Activity {
         settings.setBlockNetworkLoads(true);
         view.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return !r.getUrl().toString().split("#")[0].equals(ORIGIN+"/tabs.html") && !r.getUrl().toString().equals(ORIGIN+"/index.html") &&
-                    !r.getUrl().toString().equals(ORIGIN+"/privacy.html");
+                String type = types.get(asset(r.getUrl()));
+                return !("text/html".equals(type) || "text/plain".equals(type));
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                String path = r.getUrl().getPath();
-                if (path != null && path.startsWith("/") && r.getUrl().toString().equals(ORIGIN+path)) {
-                    String file = path.substring(1);
-                    if (types.containsKey(file)) {
-                        try {
-                            return new WebResourceResponse(types.get(file),file.endsWith(".png") ? null : "UTF-8",
-                                getAssets().open(file));
-                        } catch (IOException ignored) {}
-                    }
+                String file = asset(r.getUrl());
+                if (!file.isEmpty() && "GET".equals(r.getMethod())) {
+                    try {
+                        return new WebResourceResponse(types.get(file),file.endsWith(".png") ? null : "UTF-8",
+                            getAssets().open(file));
+                    } catch (IOException ignored) {}
                 }
                 return new WebResourceResponse("text/plain","UTF-8",404,"Not found",
                     Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));
@@ -92,17 +115,23 @@ public final class MainActivity extends Activity {
         });
         view.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
-                if(!foreground || picker!=null || !(ORIGIN+"/tabs.html").equals(v.getUrl().split("#")[0]))return false;
+                if(!foreground || picker!=null)return false;
+                String page=currentPage(v);
+                List<String> accepts=Arrays.asList(params.getAcceptTypes());
+                String type;
+                if ("tabs.html".equals(page) && accepts.contains("audio/*")) type="audio/*";
+                else if ("tabs.html".equals(page) && accepts.contains("application/pdf")) type="application/pdf";
+                else if ("practice.html".equals(page) && accepts.contains("application/json")) type="application/json";
+                else return false;
                 picker=cb;
-                boolean audio=Arrays.asList(params.getAcceptTypes()).contains("audio/*");
                 Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType(audio?"audio/*":"application/pdf").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
+                    .setType(type).putExtra(Intent.EXTRA_ALLOW_MULTIPLE,params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE);
                 try{startActivityForResult(intent,43);}
                 catch(android.content.ActivityNotFoundException e){picker=null;cb.onReceiveValue(null);}
                 return true;
             }
             @Override public void onPermissionRequest(PermissionRequest r) {
-                if (!foreground || pending != null || !ORIGIN.equals(r.getOrigin().getScheme()+"://"+r.getOrigin().getAuthority()) ||
+                if (!foreground || pending != null || !"index.html".equals(currentPage(view)) || !ORIGIN.equals(r.getOrigin().getScheme()+"://"+r.getOrigin().getAuthority()) ||
                     !Arrays.asList(r.getResources()).contains(AUDIO)) { r.deny(); return; }
                 if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED) {
                     r.grant(new String[]{AUDIO});
@@ -122,7 +151,7 @@ public final class MainActivity extends Activity {
         if(id==42 && pending!=null) {
             PermissionRequest r=pending;
             pending=null;
-            if(foreground && results.length==1 && results[0]==PackageManager.PERMISSION_GRANTED)
+            if(foreground && "index.html".equals(currentPage(view)) && results.length==1 && results[0]==PackageManager.PERMISSION_GRANTED)
                 r.grant(new String[]{AUDIO});
             else r.deny();
         }

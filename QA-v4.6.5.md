@@ -1,0 +1,3 @@
+# TONEL v4.6.5 — Brand Preview
+Web/PWA visible names, slogan, manifest, cache version and README updated. Original logo retained pending final design. Native source branding unchanged. Audio engine unchanged from v4.6.4.
+Independent Node 22 tests on original: test.cjs (873 pitch cases, worst 0.3842 cent), smoke.cjs, tone-tests.cjs, audio-preview-tests.cjs passed. v2-tests, studio-tests, band-studio-tests did not finish within execution window; not certified. All top-level JS/CJS syntax checks and smoke/tone tests passed after branding. Browser navigation blocked by environment administrator; physical Safari, microphone, native builds, listening and sample license verification remain pending. No live deployment. Brand clearance pending.
