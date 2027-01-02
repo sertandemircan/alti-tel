@@ -2,9 +2,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const HTML_PAGES = ['index.html', 'tabs.html', 'exercises.html', 'theory.html', 'ear.html', 'practice.html', 'tonlar.html', 'privacy.html'];
+const HTML_PAGES = ['index.html', 'tabs.html', 'exercises.html', 'theory.html', 'ear.html', 'practice.html', 'settings.html', 'tonlar.html', 'privacy.html'];
 
-// 1. CSP, Manifest, Safe-Area, Focus-Visible, Rel=noreferrer & Local Links across all 8 HTML pages
+// 1. CSP, Manifest, Safe-Area, Focus-Visible, Rel=noreferrer & Local Links across all 9 HTML pages
 for (const page of HTML_PAGES) {
   const html = fs.readFileSync(page, 'utf8');
   assert.ok(html.includes('Content-Security-Policy'), `${page}: missing CSP meta tag`);
@@ -13,6 +13,11 @@ for (const page of HTML_PAGES) {
   assert.ok(html.includes('focus-visible'), `${page}: missing :focus-visible style`);
   assert.ok(html.includes('-webkit-tap-highlight-color:transparent'), `${page}: missing tap-highlight reset`);
 
+  if (!['privacy.html', 'practice.html'].includes(page)) {
+    assert.doesNotMatch(html, /href="practice\.html[?#"]/, page+': obsolete Plan link');
+    if (page !== 'settings.html') assert.match(html, /href="settings\.html"/, page+': missing Settings');
+    assert.ok(html.includes('href="navigation.css"'), page+': missing shared navigation styling');
+  }
   // Check inline scripts syntax
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   scripts.forEach((m, idx) => {
@@ -35,15 +40,18 @@ for (const page of HTML_PAGES) {
   if (page !== 'privacy.html') {
     assert.ok(html.includes('href="privacy.html"'), `${page}: missing privacy.html footer link`);
   }
-  if (!['privacy.html', 'tonlar.html'].includes(page)) {
+  if (!['privacy.html', 'tonlar.html', 'practice.html'].includes(page)) {
     assert.ok(html.includes('href="tonlar.html"'), `${page}: missing static tonlar.html nav link`);
   }
 }
 
 // 2. XSS regression checks
-const practiceHtml = fs.readFileSync('practice.html', 'utf8');
-assert.ok(!practiceHtml.includes("d.innerHTML='<span>'+l.date"), 'practice.html: unsafe log innerHTML');
-assert.ok(!practiceHtml.includes("g.innerHTML='<b>'+it.name"), 'practice.html: unsafe routine innerHTML');
+const legacyHtml = fs.readFileSync("practice.html","utf8");
+assert.ok(legacyHtml.includes("location.replace('exercises.html#routine')"), "old bookmarks should open exercises");
+const practiceHtml = fs.readFileSync("practice.js","utf8");
+assert.doesNotMatch(practiceHtml,/\.innerHTML\s*=/, "routine names and history must render as text");
+assert.ok(!practiceHtml.includes("d.innerHTML='<span>'+l.date"), 'practice.js: unsafe log innerHTML');
+assert.ok(!practiceHtml.includes("g.innerHTML='<b>'+it.name"), 'practice.js: unsafe routine innerHTML');
 const exercisesHtml = fs.readFileSync('exercises.html', 'utf8');
 assert.ok(!exercisesHtml.includes("h.innerHTML='<span>'+tx(e.title)"), 'exercises.html: unsafe title innerHTML');
 
@@ -59,6 +67,19 @@ assert.ok(sw.includes("'privacy.html'"), 'sw.js missing privacy.html in precache
 assert.ok(sw.includes('/\\/tonlar\\.json$/'), 'Live catalog must bypass cache');
 for(const file of ['tonlar.html','tonlar.js'])assert.ok(sw.includes("'"+file+"'"),file + ' must be available offline');
 assert.ok(!sw.includes("'tonlar.json'"), 'Do not precache catalog');
+
+// Keep offline assets, Pages deployment and Android WebView in sync.
+const pages = fs.readFileSync('.github/workflows/pages.yml','utf8');
+const android = fs.readFileSync('MainActivity.java','utf8');
+for(const asset of ['practice.html','settings.html','practice.js','navigation.css','navigation.js']) {
+  assert.ok(pages.split(/\s+/).includes(asset), asset+' missing from GitHub Pages');
+  assert.ok(sw.includes("'"+asset+"'"), asset+' missing from offline bundle');
+  assert.ok(android.includes('Map.entry("'+asset+'",'), asset+' missing from Android');
+}
+assert.ok(exercisesHtml.includes('id="routine"') && exercisesHtml.includes('src="practice.js"'));
+const settingsHtml = fs.readFileSync('settings.html','utf8');
+assert.ok(settingsHtml.includes('id="exportBtn"') && settingsHtml.includes('id="confirmRestore"'));
+assert.ok(!exercisesHtml.includes('id="importFile"'), 'Settings alone should import backups');
 
 // 4. Chord Diagram SVG Overflow Verification across all 1,728 combinations (6 tunings x 12 roots x 24 chords)
 const theoryData = require('./theory-data.js');
@@ -126,7 +147,7 @@ assert.ok(Math.abs(mDrum.dcL) < 0.0001, `Drum DC offset too high: ${mDrum.dcL}`)
 assert.ok(Math.abs(mGtrClassic.rmsDb - mGtrGlass.rmsDb) < 2.2, `Glass vs Classic loudness gap too wide: ${mGtrClassic.rmsDb} vs ${mGtrGlass.rmsDb}`);
 
 console.log('✓ Final Audit Tests PASSED:');
-console.log('  - 8 HTML pages: CSP, manifest, safe-area, focus-visible, tap-highlight, noreferrer, 0 broken hrefs');
-console.log('  - XSS sanitization verified (practice.html, exercises.html)');
+console.log('  - 9 HTML pages: CSP, manifest, safe-area, focus-visible, tap-highlight, noreferrer, 0 broken hrefs');
+console.log('  - XSS sanitization verified (practice.js, exercises.html)');
 console.log('  - 1,728 chord voicings verified: 0 SVG diagram overflows');
 console.log(`  - Audio stems (Blues Rock 120 BPM): drum=${mDrum.rmsDb}dB (DC=${mDrum.dcL}), bass=${mBass.rmsDb}dB, gtr[classic=${mGtrClassic.rmsDb}dB, glass=${mGtrGlass.rmsDb}dB, crunch=${mGtrCrunch.rmsDb}dB], pad=${mPad.rmsDb}dB, 0 clips`);

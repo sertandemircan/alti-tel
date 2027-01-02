@@ -1,0 +1,42 @@
+/* Shared header controls; keep Settings separate from the playing tools. */
+header a.settingsLink {
+  box-sizing:border-box; display:inline-flex; flex:0 0 44px; min-height:44px;
+  align-items:center; justify-content:center; padding:0; color:#e4e9e7;
+  background:#1c2022; border:1px solid #33383b; border-radius:13px;
+  text-decoration:none; touch-action:manipulation;
+}
+header .settingsLink svg {width:21px;height:21px}
+header a.settingsLink:hover, header a.settingsLink:focus-visible {color:#c4ff64;border-color:#8aba4c}
+header a.settingsLink:active {transform:scale(.97)}
+header #lang{margin-left:auto}
+#help {min-width:44px}
+header ~ nav:first-of-type {align-items:stretch}
+body header ~ nav:first-of-type :is(a,button) {
+ display:flex;align-items:center;justify-content:center; padding:0 5px;
+ min-height:40px;white-space:nowrap;line-height:1.25;
+}
+header ~ nav.topNav a.on {background:#353b3e;color:#fff}
+@media(max-width:670px) {
+ body header ~ nav:first-of-type:not(.homeNav) {
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);
+  gap:3px;
+ }
+ body header ~ nav:first-of-type:not(.homeNav) a:first-child {white-space:normal}
+ body header ~ nav:first-of-type:not(.homeNav) a {font-size:clamp(12px,3.4vw,13px);padding:4px 2px;text-align:center}
+}
+@media(max-width:535px) {
+ nav.homeNav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+ nav.homeNav > :nth-child(-n+3){grid-column:span 4}
+ nav.homeNav > :nth-child(n+4){grid-column:span 3}
+ body nav.homeNav :is(a,button){padding:0 2px}
+}
+@media(max-width:380px){
+ header:has(#help){gap:5px}
+ header:has(#help) button, #library header button{padding-inline:8px!important}
+ header:has(#help) button {min-width:40px}
+ #library header>a span{display:none}
+ #library header .row{gap:5px}
+ .quickRow a{padding:10px 7px;font-size:12px}
+ header:has(#help) span small{font-size:10px!important}
+}
+@media(max-width:344px){header:has(#help) span small{display:none!important}}

@@ -1,8 +1,8 @@
-# TONEL • v4.7.1 · Web test adayı
+# TONEL • v4.7.2 · Web
 
 Çevrimdışı çalışan, iki dilli (Türkçe / İngilizce), reklamsız ve hesapsız profesyonel müzisyen ve gitar çalışma platformu (PWA + iOS / Android).
 
-**Geçerli test raporu:** [v4.7.1, bulgular ve telefon kontrolü](QA-v4.7.1.md). Önceki QA ve değişiklik belgeleri geçmiş sürümleri anlatır.
+**4.7.2 sürüm kontrolleri:** [Web, veri ve çevrimdışı testleri](QA-v4.7.2.md) · **Önceki sürümün test raporu:** [v4.7.1, bulgular ve telefon kontrolü](QA-v4.7.1.md). Önceki QA ve değişiklik belgeleri geçmiş sürümleri anlatır.
 
 **Başlangıç:** [Kurulum ve ilk prova](BASLA.txt) · [Ton ve kayıt rehberi](TON-REHBERI.md) · [4.6.4 değişiklikleri](CHANGELOG-v4.6.4.md) · [Ses motoru](STUDIO-SOUND.md).
 
@@ -12,6 +12,11 @@ Web/PWA sürümünde [Grup tonu](tabs.html#backing) bölümünü aç. Yeni kurul
 
 Bu ZIP kaynak kodudur. APK veya IPA içermez. Band Studio ayrı Swift projesine taşınmadı. Android projesindeki izinli yerel betikler güncellendi; telefonda deneme gerekir.
 
+## 4.7.2: Çalışma ve yedekler
+- **Egzersiz → Çalışma rutinim**: Rutinlerini düzenle, süre tut ve geçmiş çalışmalarını gör. Ana sayfadaki **Günlük Rutin** kısayolu da aynı bölümü açar. Eski `practice.html` bağlantıları buraya yönlenir.
+- **Ayarlar (sağ üstteki dişli)**: JSON yedeğini indir veya önce içeriğini kontrol edip geri yükle. PDF, ses dosyaları ve ton taslakları dahil değildir. Yedek indirme web sürümündedir.
+- Aynı adreste ve tarayıcıda eski kayıtlar mevcut anahtarlarla okunur. Site verilerini temizleme. Farklı adres veya tarayıcıya geçeceksen önce JSON yedeğini indirip yeni adreste Ayarlar’dan geri yükle.
+
 ## Modüller
 - **Akort Cihazı (`index.html`, `pitch.js`)**: Gitar (10 düzen), bas (3), ukulele (3), bağlama (2), kromatik mod; A4 432–446 Hz; 44.1 / 48 / 96 kHz doğrulandı; ibre + strobe görünümü; referans tonu.
 - **Pro Metronom (`index.html`)**: 13 ses, 4 aksan seviyesi (`–/p/mf/f`), 11 ölçü (`2/4`–`12/8`, `7/4`, `11/8`), 6 ritmik bölüntü (`1`, `2`, `3`, `4`, `Swing sekizlik`, `5`) + bağımsız alt vuruş sesi, master `DynamicsCompressorNode` limiter, Count-in, Gap Trainer, Speed Trainer, hazır presetler ve klavye kısayolları (`Space`, `T`).
@@ -19,7 +24,6 @@ Bu ZIP kaynak kodudur. APK veya IPA içermez. Band Studio ayrı Swift projesine 
 - **Gitar Egzersizleri (`exercises.html`, `exercises-data.js`)**: 11 teknik × 4 seviye (**44 çekirdek** + transpozisyon/tempo varyasyonlarıyla toplam **220 benzersiz 6 telli TAB egzersizi**), özel egzersiz ekleme, canlı klik eşlikli TAB ve `localStorage` ilerleme takibi.
 - **Müzik Teorisi & 24 Perdeli İnteraktif Klavye (`theory.html`, `theory-data.js`)**: **30 dizi/mod**, **24 akor/arpej**, **6 akort** (`Standard`, `Drop D`, `Eb`, `Drop C`, `Open G`, `DADGAD`), çevrimler, otomatik SVG akor kutu şeması, **♫ Akor Vur (Strum)**, **24 perdeli (`0–24`)** Web Audio gitar klavyesi, diyatonik akor ve uyumlu gam ilişkisi.
 - **Kulak Eğitimi Stüdyosu (`ear.html`)**: Aralık, akor kalitesi ve gam/mod tanıma quizleri; doğruluk % ve seri takibi.
-- **Günlük Pratik Planlayıcısı & Yedekleme (`practice.html`)**: Hazır rutin şablonları, zamanlayıcı, günlük seri (`streak`) ve ayarlarla ilerleme için JSON yedekleme/geri yükleme (PDF dosyaları, sesler ve ton taslakları hariç).
 - **iPhone / iOS Uyumluluğu (`ios-audio.js`)**: `navigator.audioSession.type = 'playback'` (sessiz modda ses) ve `navigator.wakeLock` (çalarken ekranı açık tutma).
 
 ## Yerel Çalıştırma & Test
@@ -38,4 +42,4 @@ node final-audit-tests.cjs
 node tone-tests.cjs # Node 20+/22+ (global File gerektirir)
 ```
 
-MIT · Developed by Sertan Demircan · v4.7.1 · Web test adayı
+MIT · Developed by Sertan Demircan · v4.7.2 · Web

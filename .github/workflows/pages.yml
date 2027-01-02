@@ -31,9 +31,9 @@ jobs:
       - name: Stage lightweight web/PWA bundle (excludes demos and native/test sources)
         run: |
           mkdir -p _site
-          cp .nojekyll index.html tabs.html exercises.html theory.html ear.html practice.html tonlar.html privacy.html \
+          cp .nojekyll index.html tabs.html exercises.html theory.html ear.html practice.html settings.html tonlar.html privacy.html \
              ios-audio.js pitch.js band.js sample-loader.js exercises-data.js theory-data.js tonlar.js tonlar.json \
-             sw.js app.webmanifest logo.svg icon.png small.png \
+             sw.js navigation.css navigation.js practice.js app.webmanifest logo.svg icon.png small.png \
              pdf.min.mjs pdf.worker.min.mjs PDFJS-LICENSE.txt LICENSE LICENSES-SAMPLES.md \
              _site/
       - uses: actions/configure-pages@v5

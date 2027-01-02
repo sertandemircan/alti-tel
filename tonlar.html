@@ -20,8 +20,9 @@ aside,article,form,details{background:#1a1e21;padding:18px;border:1px solid #343
 input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min-width:0}label{display:block;margin:14px 0;font-weight:600;font-size:14px}input[type=file]{font-size:13px}textarea{resize:vertical}summary{cursor:pointer;font-weight:650}audio{width:100%;display:block;margin:15px 0}article{border-left:3px solid var(--accent,var(--lime))}article h2{line-height:1.2}article p{white-space:pre-wrap}article strong{font-size:20px}.quiet{border:none;background:none;color:var(--dim)}.danger{color:#ffa897}.wide{width:100%}footer{text-align:center;margin:28px 0 0;font-size:12px}#notice{position:sticky;top:calc(12px + env(safe-area-inset-top));z-index:4;padding:12px;background:#314127;border:1px solid #95c257;border-radius:12px;margin:12px 0}#notice:empty,[hidden]{display:none!important}ol{padding-left:20px}li{margin:8px 0}.sub{font-size:13px;font-weight:400;color:var(--dim);display:block;margin-top:5px}
 @media(max-width:425px){.grid.fields{grid-template-columns:1fr;gap:0}.fields label{margin:6px 0}.hero{padding:18px}.device{padding:12px}}
 </style>
-<header><a href="./"><img src="logo.svg" alt="">TONEL</a><a class="btn" href="./">← Akort</a></header>
-<nav class="siteNav" aria-label="Main"><a href="index.html">Akort / Metronom</a><a href="exercises.html">Egzersiz</a><a href="theory.html">Teori</a><a href="ear.html">Kulak</a><a href="practice.html">Plan</a><a href="tabs.html">Tablar</a><a href="tonlar.html" class="on">Tonlar</a></nav>
+<link rel="stylesheet" href="navigation.css">
+<header><a href="./"><img src="logo.svg" alt="">TONEL</a><div class="line"><a class="btn" href="./">← Akort</a><a href="settings.html" class="settingsLink" aria-label="Ayarlar / Settings" title="Ayarlar / Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 2h4.8l.6 2.6 2.1 1.2 2.6-.7 2.4 4.1-2 1.8v2l2 1.8-2.4 4.1-2.6-.7-2.1 1.2-.6 2.6H9.6L9 19.4l-2.1-1.2-2.6.7-2.4-4.1 2-1.8v-2l-2-1.8 2.4-4.1 2.6.7L9 4.6Z"/><circle cx="12" cy="12" r="3.3"/></svg></a></div></header>
+<nav class="siteNav" aria-label="Main"><a href="index.html">Akort / Metronom</a><a href="exercises.html">Egzersiz</a><a href="theory.html">Teori</a><a href="ear.html">Kulak</a><a href="tabs.html">Tablar</a><a href="tonlar.html" class="on">Tonlar</a></nav>
 <section class="hero"><svg aria-hidden="true" viewBox="0 0 260 160" preserveAspectRatio="none" id="wave"></svg><div class="eyebrow">SERTAN DEMİRCAN · PRESET</div><h1>Tonlar</h1><p>Kemper, Line 6 HX, HeadRush ve Quad Cortex için gitar tonları.</p></section>
 <div id="notice" role="status"></div>
 <main id="shop">
@@ -57,6 +58,6 @@ input,textarea,select{display:block;width:100%;font-size:16px;margin:5px 0 0;min
 <div id="mine"></div>
 <a class="btn wide" href="https://github.com/sertandemircan/alti-tel/upload/main" target="_blank" rel="noopener noreferrer">GitHub’da vitrini güncelle ↗</a>
 </main>
-<footer>TONEL · v4.7.1 · Sertan Demircan · <a href="privacy.html">Gizlilik</a><br><a class="quiet btn" href="#studio">Ton stüdyosu</a></footer>
+<footer>TONEL · v4.7.2 · Sertan Demircan · <a href="privacy.html">Gizlilik</a><br><a class="quiet btn" href="#studio">Ton stüdyosu</a></footer>
 <script src="tonlar.js"></script>
 </html>

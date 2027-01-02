@@ -36,10 +36,11 @@ offline=true;render();
         page = page.replace('href="./"', 'href="index.html"')
         page = page.replace('</style>', 'a[href="#studio"], #studio, #shop a[href^="https:"] {display:none!important}</style>', 1)
         page = page.replace('<main id="shop">', '<main id="shop"><p>Çevrimdışı katalog. Satın alma ve yayınlama için web sürümünü kullan.</p>')
-    elif name == "practice.html":
+    elif name == "settings.html":
         page = page.replace('</style>', '#exportBtn{display:none!important}</style>',1)
-        page = re.sub(r'data-t="[^"]*Local Data Backup [^"]*"', 'data-t="JSON yedeğini geri yükle|Restore JSON backup"',page)
-        page = re.sub(r'data-t="[^"]*Exports exercise progress[^"]*"', 'data-t="Dosya indirme yalnızca web sürümünde kullanılabilir.|File downloads are available in the web version only."',page)
+        page = re.sub(r'data-t="[^"]*Data backup"', 'data-t="JSON yedeğini geri yükle|Restore JSON backup"',page)
+        page = re.sub(r'data-t="[^"]*Save your settings[^"]*"', 'data-t="Web sürümünden aldığın JSON yedeğini seç, bölümleri kontrol et ve geri yükle.|Select a JSON backup from the web version, review the sections, then restore."', page)
+        page = re.sub(r'data-t="[^"]*PDF, ses [^"]*"', 'data-t="PDF, ses dosyaları ve ton taslakları dahil değildir. Yedek indirmek için web sürümünü kullan.|PDFs, audio and tone drafts are not included. Use the web version to download a backup."', page)
     elif name == "tabs.html":
         page = page.replace('</style>', '#downloadWave{display:none!important}</style>',1)
         page = page.replace('<a id="downloadWave"', '<small data-t="WAV indirme yalnızca web sürümünde kullanılabilir.|WAV downloads are available in the web version only."></small><a id="downloadWave"')
@@ -64,8 +65,8 @@ android {
         applicationId 'com.sertandemircan.altitel'
         minSdk 30
         targetSdk 36
-        versionCode 20
-        versionName '4.7.1'
+        versionCode 21
+        versionName '4.7.2'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

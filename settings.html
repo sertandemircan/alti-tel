@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101213"><title>TONEL · Ayarlar</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="small.png"><link rel="manifest" href="app.webmanifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{--green:#c4ff64;--dim:#aeb8bb;--line:#333a3d;color-scheme:dark;margin:auto;max-width:740px;background:#101213;color:#f6f7f1;font:15px/1.5 system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+header,header a,h1,nav,.actions,button,.routine{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between;margin-bottom:12px}header a{min-height:40px;color:var(--green);font-weight:750;text-decoration:none;font-size:16px}
+nav{padding:4px;background:#202426;border-radius:14px;margin-bottom:12px;gap:3px;flex-wrap:wrap}
+nav a{flex:1 1 auto;text-align:center;color:var(--dim);text-decoration:none;font-size:13px;font-weight:650;padding:10px 6px;border-radius:10px;white-space:nowrap}
+nav a:hover{background:#353b3e;color:#fff}
+h1{font-size:25px;letter-spacing:-.65px;margin:16px 0 12px}
+.settingsLink{display:grid;place-items:center;width:36px;height:36px;background:#25311f;border-radius:11px;color:var(--green)}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+p{font-size:14px;color:#c6cdd0;margin:5px 0 12px}
+small{display:block;color:var(--dim);font-size:12px}
+button{color:inherit;background:#24292b;border:1px solid var(--line);font:650 14px system-ui;min-height:44px;border-radius:12px;padding:9px 13px;justify-content:center;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+button:disabled{cursor:wait;opacity:.6}button.primary{background:var(--green);color:#12170c;border-color:transparent;font-weight:750}
+#lang{min-height:38px;background:#1c2022;font-size:13px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);background:linear-gradient(135deg,#22292b,#191d1f 70%)}
+.actions{flex-wrap:wrap;margin:16px 0 12px}
+.actions button{flex:1 1 165px;min-width:0;min-height:48px}
+.actions svg{flex-shrink:0;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#restorePreview{background:#131718;border:1px solid #414b4f;padding:14px;border-radius:14px;margin-top:14px;overflow-wrap:anywhere}
+#restorePreview b{color:var(--green)}#restorePreview p{margin:8px 0 0;font-size:13px}
+#restorePreview .actions{margin:12px 0 0}#restorePreview button{flex-basis:100px}
+#backupMsg{font-size:13px;color:var(--green);overflow-wrap:anywhere}
+#backupMsg:not(:empty){margin-top:12px}#backupMsg.error{color:#ffaca0}
+.routine{margin-top:14px;text-decoration:none;justify-content:space-between;min-height:50px;padding:12px 15px;border-radius:14px;background:#1a1e20;border:1px solid var(--line);color:var(--green);font-size:14px;font-weight:650}
+footer{text-align:center;margin-top:20px;font-size:12px;color:var(--dim)}footer a{color:var(--green);text-decoration:none;padding:10px 0}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<header>
+<a href="index.html">‹ <img src="small.png" width="30" alt=""> TONEL</a>
+<button id="lang" aria-label="Dil değiştir / Switch language">EN</button>
+</header>
+<nav aria-label="Ana menü / Main menu">
+<a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a>
+<a href="exercises.html" data-t="Egzersiz|Exercises"></a>
+<a href="theory.html" data-t="Teori|Theory"></a>
+<a href="ear.html" data-t="Kulak|Ear"></a>
+<a href="tabs.html" data-t="Tablar|Tabs"></a>
+<a href="tonlar.html" data-t="Tonlar|Tones"></a>
+</nav>
+<main>
+<h1><span class="settingsLink" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 2h4.8l.6 2.6 2.1 1.2 2.6-.7 2.4 4.1-2 1.8v2l2 1.8-2.4 4.1-2.6-.7-2.1 1.2-.6 2.6H9.6L9 19.4l-2.1-1.2-2.6.7-2.4-4.1 2-1.8v-2l-2-1.8 2.4-4.1 2.6.7L9 4.6Z"/><circle cx="12" cy="12" r="3.3"/></svg></span><span data-t="Ayarlar|Settings"></span></h1>
+<section class="panel" id="backup" aria-labelledby="backupTitle">
+<h2 id="backupTitle" data-t="Veri yedekleme|Data backup"></h2>
+<p data-t="Ayarlarını, egzersizlerini, rutinlerini, çalışma geçmişini ve puanlarını bir JSON dosyasına kaydet.|Save your settings, exercises, routines, practice history and scores to a JSON file."></p>
+<div class="actions">
+<button class="primary" id="exportBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span data-t="JSON yedeği indir|Download JSON"></span></button>
+<button id="importBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span data-t="JSON geri yükle|Restore JSON"></span></button>
+<input type="file" id="importFile" hidden accept="application/json,.json">
+</div>
+<small data-t="PDF, ses dosyaları ve ton taslakları dahil değildir.|PDFs, audio and tone drafts are not included."></small>
+<section id="restorePreview" hidden aria-labelledby="fileName">
+<b id="fileName"></b>
+<p id="sections"></p>
+<p data-t="Yalnızca bu bölümlerdeki mevcut verilerin değişecek. Devam etmeden önce diğer sekmelerdeki çalışmalarını durdur.|Only these sections will be replaced. Stop any practice sessions in other tabs before continuing."></p>
+<div class="actions">
+<button id="cancelRestore" data-t="Vazgeç|Cancel"></button>
+<button class="primary" id="confirmRestore" data-t="Geri yükle|Restore"></button>
+</div>
+</section>
+<div id="backupMsg" role="status" tabindex="-1"></div>
+</section>
+<a class="routine" href="exercises.html#routine"><span data-t="Rutinler ve çalışma geçmişi|Routines and practice history"></span><span aria-hidden="true">→</span></a>
+</main>
+<footer>TONEL · v4.7.2 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
+<script>
+const KEY='altitel-practice-v3';
+const BACKUP_KEYS=['altitel1','altitel-exercises-v2','altitel-mix-v3','altitel-practice-v3','altitel-ear-v3','altitel-custom-ex-v3','altiFolder'];
+// Validate all sections before writing; never render imported records until the transaction succeeds.
+const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const between=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+const shortText=s=>typeof s==='string'&&s.length>0&&s.length<=512;
+const localized=v=>record(v)&&typeof v.tr==='string'&&typeof v.en==='string';
+const validBlock=b=>record(b)&&shortText(b.name)&&between(b.min,1,90);
+function validRoutine(v){
+ return record(v)&&Array.isArray(v.routine)&&v.routine.every(validBlock)&&
+  Array.isArray(v.logs)&&v.logs.every(l=>validBlock(l)&&typeof l.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(l.date));
+}
+function validBackupSection(k,v){
+ if(k==='altiFolder')return typeof v==='string'&&(v===''||/^[\w-]{12,160}$/.test(v));
+ if(k==='altitel-custom-ex-v3')return Array.isArray(v)&&v.every(e=>record(e)&&typeof e.id==='string'&&/^cx-\d+$/.test(e.id)&&
+  localized(e.title)&&localized(e.desc)&&localized(e.tips)&&typeof e.technique==='string'&&typeof e.level==='string'&&
+  between(e.beats,1,32)&&between(e.subdiv,1,8)&&between(e.startBpm,40,220)&&between(e.targetBpm,40,220)&&
+  Array.isArray(e.tab)&&e.tab.length===6&&e.tab.every(l=>typeof l==='string'));
+ if(!record(v))return false;
+ if(k===KEY)return validRoutine(v);
+ if(k==='altitel1')return (v.en===undefined||typeof v.en==='boolean')&&(v.inst===undefined||between(v.inst,0,4))&&
+  (v.preset===undefined||between(v.preset,0,[9,2,2,1,0][v.inst??0]))&&
+  (v.a===undefined||between(v.a,432,446))&&(v.bpm===undefined||between(v.bpm,30,250))&&
+  (v.meter===undefined||['2/4','3/4','4/4','5/4','5/8','6/8','7/8','7/4','9/8','11/8','12/8'].includes(v.meter));
+ if(k==='altitel-exercises-v2')return Object.entries(v).every(([id,p])=>/^[\w-]+$/.test(id)&&!['constructor','prototype','__proto__'].includes(id)&&record(p)&&
+  (p.done===undefined||typeof p.done==='boolean')&&(p.count===undefined||between(p.count,0,1e9))&&(p.bestBpm===undefined||between(p.bestBpm,0,220)));
+ if(k==='altitel-ear-v3')return ['ok','total','streak','best'].every(key=>between(v[key],0,1e9))&&v.ok<=v.total;
+ if(k==='altitel-mix-v3')return (v.g===undefined||between(v.g,0,23))&&(v.k===undefined||between(v.k,0,11))&&(v.t===undefined||between(v.t,0,5))&&
+  ['chMute','chSolo','studio'].every(id=>v[id]===undefined||record(v[id]));
+ return false;
+}
+function backupSections(parsed){
+ if(!record(parsed)||!record(parsed.data)||(parsed.app!==undefined&&!['tonel','altitel','alti-tel'].includes(parsed.app)))throw Error();
+ const keys=BACKUP_KEYS.filter(k=>Object.hasOwn(parsed.data,k));
+ if(!keys.length||!keys.every(k=>validBackupSection(k,parsed.data[k])))throw Error();
+ return keys;
+}
+function restoreBackup(parsed,store){
+ const keys=backupSections(parsed);
+ const changes=keys.map(k=>[k,k==='altiFolder'?parsed.data[k]:JSON.stringify(parsed.data[k]),store.getItem(k)]);
+ const applied=[];
+ try{
+  for(const change of changes){
+   const [key,value]=change;
+   store.setItem(key,value);applied.push(change);
+  }
+ }catch(err){
+  // Remove newly introduced keys before restoring larger old values on quota failure.
+  for(const [key] of applied)store.removeItem(key);
+  for(const [key,,old] of applied)if(old!==null)store.setItem(key,old);
+  throw err;
+ }
+ return keys.length;
+}
+
+function dayOf(d=new Date()){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function makeBackup(store){
+ const payload={app:'tonel',version:'4.7.2',exportedAt:new Date().toISOString(),data:{}};
+ for(const key of BACKUP_KEYS){
+  const raw=store.getItem(key);
+  if(raw!==null)payload.data[key]=key==='altiFolder'?raw:JSON.parse(raw);
+ }
+ if(Object.keys(payload.data).length)backupSections(payload);
+ return payload;
+}
+
+const $=id=>document.getElementById(id);
+const sectionLabels=['Ayarlar|Settings','Egzersiz ilerlemesi|Exercise progress','Mikser|Mixer','Rutinler ve geçmiş|Routines and logs','Kulak eğitimi|Ear training','Özel egzersizler|Custom exercises','Arşiv klasörü|Library folder'];
+let en=false,pending=null,readId=0;
+const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
+function readSettings(){
+ const value=JSON.parse(localStorage.getItem('altitel1')||'{}');
+ if(!record(value))throw Error();
+ return value;
+}
+function render(){
+ document.documentElement.lang=en?'en':'tr';
+ document.title='TONEL · '+tr('Ayarlar|Settings');
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ $('lang').textContent=en?'TR':'EN';
+ $('lang').setAttribute('aria-label',tr('Dil: Türkçe. İngilizceye geç.|Language: English. Switch to Turkish.'));
+ if(pending)$('sections').textContent=pending.keys.map(k=>tr(sectionLabels[BACKUP_KEYS.indexOf(k)])).join(' · ');
+}
+function syncLanguage(){
+ try{en=readSettings().en===true}catch{}
+ render();
+}
+function message(text,error=false){
+ $('backupMsg').classList.toggle('error',error);
+ $('backupMsg').textContent=tr(text);
+}
+function clearPreview(){
+ readId++;
+ pending=null;
+ $('restorePreview').hidden=true;
+ $('sections').textContent=$('fileName').textContent='';
+}
+$('lang').onclick=()=>{
+ try{
+  const latest=readSettings();
+  localStorage.setItem('altitel1',JSON.stringify({...latest,en:!en}));
+  en=!en;render();message('');
+ }catch{message('Dil kaydedilemedi. Tarayıcının depolama izinlerini kontrol et.|Could not save language. Check browser storage permissions.',true)}
+};
+
+$('exportBtn').onclick=()=>{
+ try{
+  const payload=makeBackup(localStorage);
+  if(!Object.keys(payload.data).length)return message('Henüz yedeklenecek kayıt yok.|There is no saved data to back up yet.');
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download='tonel-backup-'+dayOf()+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  message('Yedek hazır. Dosyayı cihazına kaydet.|Backup ready. Save the file to your device.');
+ }catch{message('Yedek oluşturulamadı. Kayıtların ve tarayıcı izinlerini kontrol et.|Backup failed. Check your saved data and browser permissions.',true)}
+};
+$('importBtn').onclick=()=>{clearPreview();message('');$('importFile').click()};
+$('importFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';clearPreview();if(!file)return;
+ const request=readId;
+ try{
+  const raw=await file.text();
+  if(request!==readId)return;
+  const parsed=JSON.parse(raw);
+  const keys=backupSections(parsed);
+  pending={parsed,keys};
+  $('fileName').textContent=file.name;
+  $('restorePreview').hidden=false;
+  render();message('');
+  $('cancelRestore').focus();
+ }catch{
+  if(request===readId)message('Geçersiz yedek dosyası. Verilerin değişmedi.|Invalid backup file. Your data is unchanged.',true);
+ }
+};
+$('cancelRestore').onclick=()=>{
+ clearPreview();message('İşlem iptal edildi. Verilerin değişmedi.|Restore cancelled. Your data is unchanged.');
+ $('importBtn').focus();
+};
+$('confirmRestore').onclick=()=>{
+ if(!pending)return;
+ try{
+  const count=restoreBackup(pending.parsed,localStorage);
+  try{sessionStorage.setItem('tonel-restore',String(Date.now()))}catch{}
+  clearPreview();syncLanguage();
+  message(en?'Restored '+count+(count===1?' section.':' sections.'):count+' bölüm geri yüklendi.');
+ }catch(err){
+  clearPreview();
+  message(err?.name==='QuotaExceededError'?'Depolama alanı dolu.|Storage quota exceeded.':'Geri yükleme tamamlanamadı. Tarayıcının depolama izinlerini kontrol et.|Restore failed. Check browser storage permissions.',true);
+ }
+ $('backupMsg').focus();
+};
+// A cached page or a second tab must not reapply an obsolete settings snapshot.
+window.addEventListener('pageshow',e=>{if(e.persisted){clearPreview();syncLanguage();message('')}});
+window.addEventListener('storage',e=>{
+ if(e.key!==null&&!BACKUP_KEYS.includes(e.key))return;
+ const reviewing=!!pending;clearPreview();syncLanguage();
+ if(reviewing)message('Kayıtlar başka bir sekmede değişti. Yedeği tekrar seç.|Data changed in another tab. Select the backup again.',true);
+});
+syncLanguage();
+</script></html>

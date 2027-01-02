@@ -1,17 +1,21 @@
-TONEL • v4.7.1 | Web test adayı
+TONEL • v4.7.2 | Web
 Every note matters.
 
 ÖNCE OKU
 • Telefonda ZIP önizlemesini değil, sana ait test bağlantısını Safari veya Chrome’da aç.
   Özel test bağlantısı oturum açmanı isteyebilir. Uygulamada mikrofon iznini ayrıca ver.
-• Telefon ve gerçek gitar test listesi: QA-v4.7.1.md
+• Telefon ve gerçek gitar test listesi: QA-v4.7.2.md
 • Web sürümünü bilgisayarda çalıştırma komutu aşağıda. ZIP, APK ya da IPA değildir.
 • Eski adreste ve yeni adreste tutulan veriler ayrıdır. Tarayıcı verilerini silme.
-  Plan → JSON Yedek İndir'e dokun. Orijinal PDF ve ses dosyaları ile ton taslaklarını
-  ayrıca sakla: bunlar JSON'a dahil değildir. Yeni sürümde Plan'dan JSON'u geri yükle.
+  4.7.1 ve öncesinde Plan → JSON Yedek İndir'e dokun. Orijinal PDF ve ses dosyaları ile ton taslaklarını
+  ayrıca sakla: bunlar JSON'a dahil değildir. Yeni sürümde Ayarlar → JSON geri yükle seçeneğini kullan.
 • İlk kurulumda internet açıkken çevrimdışı hazırlık göstergesini kontrol et.
   Güncel Tonlar kataloğu için bağlantı gerekir. Özel giriş süresi sona ererse tekrar
   doğrulama için bağlantı gerekebilir.
+
+4.7.2 • Çalışmaların Egzersiz → Çalışma rutinim içinde. Günlük Rutin kısayolu bu bölümü açar.
+Yedek indirme ve geri yükleme için sağ üstteki dişliye dokun. Aynı tarayıcı ve site
+adresinde kayıtları aktarmak için dosya yüklemene gerek yoktur.
 
 İLK PROVA
 1. ZIP’i ayrı bir klasöre çıkar. Önceki sürümün varsa sakla.

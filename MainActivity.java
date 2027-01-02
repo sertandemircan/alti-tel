@@ -42,6 +42,10 @@ public final class MainActivity extends Activity {
         Map.entry("theory-data.js","application/javascript"),
         Map.entry("ear.html","text/html"),
         Map.entry("practice.html","text/html"),
+        Map.entry("practice.js","application/javascript"),
+        Map.entry("settings.html","text/html"),
+        Map.entry("navigation.css","text/css"),
+        Map.entry("navigation.js","application/javascript"),
         Map.entry("tonlar.html","text/html"),
         Map.entry("tonlar.js","application/javascript"),
         Map.entry("tonlar.json","application/json"),
@@ -121,7 +125,7 @@ public final class MainActivity extends Activity {
                 String type;
                 if ("tabs.html".equals(page) && accepts.contains("audio/*")) type="audio/*";
                 else if ("tabs.html".equals(page) && accepts.contains("application/pdf")) type="application/pdf";
-                else if ("practice.html".equals(page) && accepts.contains("application/json")) type="application/json";
+                else if ("settings.html".equals(page) && accepts.contains("application/json")) type="application/json";
                 else return false;
                 picker=cb;
                 Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)

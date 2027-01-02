@@ -2,12 +2,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-// 1. Validate scripts on seven interactive pages + sw.js precache integrity
-const htmlPages = ['index.html', 'tabs.html', 'exercises.html', 'theory.html', 'practice.html', 'ear.html', 'tonlar.html'];
+// 1. Validate scripts on eight interactive pages + sw.js precache integrity
+const htmlPages = ['index.html', 'tabs.html', 'exercises.html', 'theory.html', 'practice.html', 'settings.html', 'ear.html', 'tonlar.html'];
 for (const file of htmlPages) {
   const html = fs.readFileSync(file, 'utf8');
   const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
-  if(file==='tonlar.html' && html.includes('src="tonlar.js"'))scripts.push(fs.readFileSync('tonlar.js','utf8'));
+  for(const src of ['tonlar.js','practice.js','navigation.js']){
+    if(html.includes('src="'+src+'"')) scripts.push(fs.readFileSync(src,'utf8'));
+  }
   assert.ok(scripts.length >= 1, `${file} must contain inline script`);
   scripts.forEach((code, idx) => {
     assert.doesNotThrow(() => new vm.Script(code, { filename: `${file}#${idx}` }));
@@ -15,7 +17,7 @@ for (const file of htmlPages) {
 }
 const swCode = fs.readFileSync('sw.js', 'utf8');
 const swVer = swCode.match(/const version='([^']+)'/)?.[1];
-assert.equal(swVer, 'alti-tel-4.7.1-tonel-qa', 'sw.js cache version must match v4.7.1');
+assert.equal(swVer, 'alti-tel-4.7.2-tonel', 'sw.js cache version must match v4.7.2');
 const precache = swCode.match(/addAll\(\[([^\]]+)\]/)?.[1]
   .split(',')
   .map(s => s.trim().replace(/^'|'$/g, ''))
@@ -23,7 +25,7 @@ const precache = swCode.match(/addAll\(\[([^\]]+)\]/)?.[1]
 for (const p of precache) {
   assert.ok(fs.existsSync(p), `Missing precached file: ${p}`);
 }
-console.log(`✓ JS syntax OK (7 interactive pages) & sw.js precache verified (${precache.length} files, ${swVer})`);
+console.log(`✓ JS syntax OK (8 interactive pages) & sw.js precache verified (${precache.length} files, ${swVer})`);
 
 // 2. Pro Metronome tests (index.html)
 {

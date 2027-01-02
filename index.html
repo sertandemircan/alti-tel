@@ -53,21 +53,22 @@ nav a.accent{color:var(--green)}
 .presetRow button{min-height:36px;padding:0 10px;font-size:12px;border-radius:9px;background:#181d1f;color:#c9d3d0;border-color:#2d3538}
 [hidden]{display:none!important}@media(max-height:700px){header{margin-bottom:7px}nav{margin-bottom:6px}#display{height:161px}#note{font-size:48px}#panel{margin:7px 0;padding:7px}#bpm{font-size:62px}}
 </style>
-<header><img src="logo.svg" alt=""><span>TONEL<small style="display:block;font-size:11px;letter-spacing:0;font-weight:500;color:var(--muted,#a2e8cd)">Every note matters.</small></span><button id="lang" aria-label="Dil değiştir / Switch language">EN</button><button id="help" aria-label="Yardım / Help">?</button></header>
-<nav>
+<link rel="stylesheet" href="navigation.css">
+<header><img src="logo.svg" alt=""><span>TONEL<small style="display:block;font-size:11px;letter-spacing:0;font-weight:500;color:var(--muted,#a2e8cd)">Every note matters.</small></span><button id="lang" aria-label="Dil değiştir / Switch language">EN</button><button id="help" aria-label="Yardım / Help">?</button><a href="settings.html" class="settingsLink" aria-label="Ayarlar / Settings" title="Ayarlar / Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 2h4.8l.6 2.6 2.1 1.2 2.6-.7 2.4 4.1-2 1.8v2l2 1.8-2.4 4.1-2.6-.7-2.1 1.2-.6 2.6H9.6L9 19.4l-2.1-1.2-2.6.7-2.4-4.1 2-1.8v-2l-2-1.8 2.4-4.1 2.6.7L9 4.6Z"/><circle cx="12" cy="12" r="3.3"/></svg></a></header>
+<script src="navigation.js" defer></script>
+<nav class="homeNav" aria-label="Ana menü / Main">
 <button id="tuneTab" class="on" data-t="Akort|Tuner"></button>
 <button id="metroTab" data-t="Metronom|Metronome"></button>
 <a href="exercises.html" data-t="Egzersiz|Exercises"></a>
 <a href="theory.html" data-t="Teori|Theory"></a>
 <a href="ear.html" data-t="Kulak|Ear"></a>
-<a href="practice.html" data-t="Plan|Plan"></a>
 
 <a href="tabs.html" data-t="Tablar|Tabs"></a>
 <a href="tonlar.html" class="accent" data-t="Tonlar|Tones"></a>
 </nav>
 <div class="quickRow">
 <a href="tabs.html#backing"><span data-t="▷ Backing Track|▷ Backing Track"></span><span>→</span></a>
-<a class="alt" href="exercises.html"><span data-t="♪ Günlük Egzersiz|♪ Daily Drills"></span><span>→</span></a>
+<a class="alt" href="exercises.html#routine"><span data-t="Günlük Rutin|Daily routine"></span><span>→</span></a>
 </div>
 <main id="tuning">
 <div class="row"><label><span data-t="Enstrüman|Instrument"></span><select id="instrument"></select></label><label><span data-t="Düzen|Tuning"></span><select id="preset"></select></label></div>
@@ -102,7 +103,7 @@ nav a.accent{color:var(--green)}
 <div class="presetRow" id="metroPresets"><button type="button" data-p="120,4/4,1,0">Rock 120</button><button type="button" data-p="90,4/4,swing,0">Blues 90</button><button type="button" data-p="140,4/4,3,0">Jazz 140</button><button type="button" data-p="160,4/4,4,0">Metal 160</button><button type="button" data-p="115,7/8,1,0">7/8 Prog</button></div>
 <button id="tap" data-t="Tempo dokun (Tap)|Tap tempo"></button><button id="play" class="primary"></button><p><small id="unit"></small></p></div></main>
 <details id="guide"><summary data-t="Kullanım ve ana ekrana ekleme|How to use and install"></summary><div id="tips"></div></details>
-<footer>Developed by Sertan Demircan · v4.7.1 · <a href="privacy.html" style="color:var(--green);text-decoration:none" data-t="Gizlilik|Privacy"></a> <span id="offline"></span></footer>
+<footer>Developed by Sertan Demircan · v4.7.2 · <a href="settings.html" style="color:var(--green);text-decoration:none" data-t="Ayarlar|Settings"></a> · <a href="privacy.html" style="color:var(--green);text-decoration:none" data-t="Gizlilik|Privacy"></a> <span id="offline"></span></footer>
 <script src="ios-audio.js"></script>
 <script src="pitch.js"></script>
 <script>

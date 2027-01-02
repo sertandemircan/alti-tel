@@ -42,17 +42,63 @@ input[type=range]{width:100%;accent-color:var(--green);margin:8px 0}
 .actionRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .actionRow button{flex:1;min-width:120px}
 [hidden]{display:none!important}
+
+#routine{margin:0 0 14px;border-radius:16px;background:#171b1d;border:1px solid var(--line);scroll-margin-top:12px}
+#routine[open]{border-color:#405334}
+#routine summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 14px;font-size:14px;font-weight:700;border-radius:16px;cursor:pointer;list-style:none}
+#routine summary::-webkit-details-marker{display:none}
+#routine summary svg{color:var(--green);flex:none}
+#routine summary::after{content:"";width:7px;height:7px;margin:-4px 2px 0 0;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#routine[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#routineSize{font-variant-numeric:tabular-nums;margin:0 4px 0 auto;color:var(--dim);font-size:12px;font-weight:550}
+#routineBody{padding:0 12px 12px;overflow-wrap:anywhere}
+#routine .panel{padding:14px 0 0;border-top:1px solid var(--line);margin:14px 0 0}
+#routine h2{font-size:15px;margin:0 0 8px}
+#routine .timerBox{background:#101514;border:1px solid #303a30;padding:12px;border-radius:14px;text-align:center}
+#curLabel{font-size:14px;font-weight:650;line-height:1.5;color:#d6e0d8}
+#timerDisplay{font-size:clamp(40px,12vw,54px);font-weight:750;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.2;margin:4px 0 14px}
+#routine .controls{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:6px}
+#routine .controls button{padding:0 4px;min-width:0}
+#routine .controls button.primary{font-size:14px}
+#routine button:disabled{opacity:.45;cursor:default}
+#routineList,#logList{display:grid;gap:6px}
+#routine .item{display:flex;align-items:center;gap:6px;background:#121617;border:1px solid #2c3437;border-radius:12px;padding:7px 8px}
+#routine .item.active{border-color:var(--green);background:#1b2618}
+#routine .grow{flex:1;min-width:0}
+#routine .item b{display:block;font-size:14px}
+#routine .item small,#logList small{color:var(--dim);font-size:12px}
+#routine .item button{min-width:42px;padding:0 10px}
+#routine .item button:last-child{font-size:20px;color:var(--dim)}
+#routine .presets{display:flex;gap:6px;flex-wrap:wrap}
+#routine .presets button{font-size:12px;flex:auto;min-height:40px;padding:0 8px;border-radius:10px}
+#routineForm{display:grid;gap:7px;grid-template-columns:minmax(0,1fr) 73px auto;align-items:end;margin-top:12px}
+#routineForm label{min-width:0;font-size:12px}
+#routineForm input{width:100%;padding:0 8px;color:inherit;background:#101415;color:#fff;border:1px solid var(--line);font:16px system-ui;min-height:44px;border-radius:11px;margin-top:4px}
+#routineForm button{font-size:13px;padding:0 10px}
+#routine .stats{margin:10px 0;gap:6px}
+#routine .stat{padding:8px 4px}
+#routine .stat b{font-size:18px}
+#logList div{display:flex;justify-content:space-between;background:#121617;border:1px solid #2a3134;border-radius:9px;padding:9px 10px;gap:10px;font-size:12px}
+#logList span:last-child{flex:none;color:var(--green)}
+#routineNotice:not(:empty){margin:10px 0 0;color:#ffd08a;font-size:13px}
+@media(max-width:360px){
+ #routineForm{grid-template-columns:1fr 1fr}
+ #routineForm label:first-child{grid-column:1/-1}
+ #routine .controls button{font-size:12px!important}
+ .card h3{flex-wrap:wrap;overflow-wrap:anywhere}
+}
 </style>
+<link rel="stylesheet" href="navigation.css">
 <header>
 <a href="index.html">‹ <img src="small.png" width="30" alt=""> TONEL</a>
 <button id="lang" aria-label="Dil değiştir / Switch language">EN</button>
+<a href="settings.html" class="settingsLink" aria-label="Ayarlar / Settings" title="Ayarlar / Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 2h4.8l.6 2.6 2.1 1.2 2.6-.7 2.4 4.1-2 1.8v2l2 1.8-2.4 4.1-2.6-.7-2.1 1.2-.6 2.6H9.6L9 19.4l-2.1-1.2-2.6.7-2.4-4.1 2-1.8v-2l-2-1.8 2.4-4.1 2.6.7L9 4.6Z"/><circle cx="12" cy="12" r="3.3"/></svg></a>
 </header>
 <nav>
 <a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a>
 <a href="exercises.html" class="on" data-t="Egzersiz|Exercises"></a>
 <a href="theory.html" data-t="Teori|Theory"></a>
 <a href="ear.html" data-t="Kulak|Ear"></a>
-<a href="practice.html" data-t="Plan|Plan"></a>
 <a href="tabs.html" data-t="Tablar|Tabs"></a>
 
 <a href="tonlar.html" data-t="Tonlar|Tones"></a>
@@ -64,6 +110,54 @@ input[type=range]{width:100%;accent-color:var(--green);margin:8px 0}
 <div class="stat"><b id="stSessions">0</b><small data-t="Çalışma oturumu|Sessions"></small></div>
 <div class="stat"><b id="stAvg">0</b><small data-t="Ort. en iyi BPM|Avg best BPM"></small></div>
 </div>
+
+<details id="routine">
+<summary id="routineToggle">
+<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 1v3m6 2 2-2m-8 8 3-4"/></svg>
+<span data-t="Çalışma rutinim|My routine"></span><span id="routineSize"></span>
+</summary>
+<div id="routineBody">
+<div class="timerBox">
+<div id="curLabel" aria-live="polite"></div>
+<div id="timerDisplay" role="timer">05:00</div>
+<div class="controls">
+<button class="primary" id="startBtn"></button>
+<button id="skipBtn" data-t="Atla|Skip"></button>
+<button id="resetBtn" data-t="Sıfırla|Reset"></button>
+</div>
+</div>
+<div id="routineNotice" role="status"></div>
+
+<section class="panel">
+<h2 data-t="Çalışma sırası|Practice order"></h2>
+<div id="routineList"></div>
+<form id="routineForm">
+<label><span data-t="Çalışma adı|Activity"></span><input type="text" id="newName" maxlength="60" placeholder="Alternate Picking" required></label>
+<label><span data-t="Süre (dk)|Minutes"></span><input type="number" inputmode="numeric" id="newMin" min="1" max="90" value="5" required></label>
+<button id="addBtn" type="submit" class="primary" data-t="+ Ekle|+ Add"></button>
+</form>
+</section>
+
+<section class="panel">
+<h2 data-t="Hazır rutinler|Presets"></h2>
+<div class="presets">
+<button type="button" id="preWarm" data-t="Isınma · 10 dk|Warm-up · 10 min"></button>
+<button type="button" id="preShred" data-t="Teknik ve hız · 25 dk|Speed & technique · 25 min"></button>
+<button type="button" id="preBlues" data-t="Blues ve kulak · 20 dk|Blues & ear · 20 min"></button>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-t="Çalışma geçmişi|Practice history"></h2>
+<div class="stats">
+<div class="stat"><b id="stStreak">0</b><small data-t="Seri (gün)|Streak (days)"></small></div>
+<div class="stat"><b id="stWeek">0</b><small data-t="Son 7 gün (dk)|Last 7 days (min)"></small></div>
+<div class="stat"><b id="stTotal">0</b><small data-t="Toplam (dk)|Total (min)"></small></div>
+</div>
+<div id="logList"></div>
+</section>
+</div>
+</details>
 <div class="filters">
 <label><span data-t="Teknik|Technique"></span><select id="fTech"></select></label>
 <label><span data-t="Seviye|Level"></span><select id="fLevel"></select></label>
@@ -100,34 +194,41 @@ D|-----2---5-------|
 A|-----2---5-------|
 E|-0-0-0-0-3-0-0-0-|</textarea><button type="button" class="primary" id="cxAdd" data-t="Egzersizi Kaydet|Save Exercise"></button></div></details>
 <div id="list"></div>
-<footer>TONEL · v4.7.1 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
+<footer>TONEL · v4.7.2 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
 <script src="ios-audio.js"></script>
 <script src="exercises-data.js"></script>
+<script src="practice.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const DATA=window.ALTITEL_EXERCISES;
 const CX_KEY='altitel-custom-ex-v3';
-let customEx=[];
+const EX_KEY='altitel-exercises-v2', PREF_KEY='altitel1';
+let customEx,progress,settings,en;
+function loadExercises(){
+ customEx=[];
 try{customEx=JSON.parse(localStorage.getItem(CX_KEY)||'[]')||[]}catch{}
 if(!Array.isArray(customEx))customEx=[];
 customEx=customEx.filter(e=>e&&typeof e.id==='string'&&e.title&&e.desc&&e.tips&&Array.isArray(e.tab)&&Number.isInteger(e.beats)&&e.beats>=1&&e.beats<=32&&Number.isInteger(e.subdiv)&&e.subdiv>=1&&e.subdiv<=8&&Number.isFinite(e.startBpm)&&Number.isFinite(e.targetBpm));
-function allEx(){return [...DATA.EXERCISES,...customEx]}
-function saveCustom(){try{localStorage.setItem(CX_KEY,JSON.stringify(customEx))}catch{}}
-let settings={};
-try{settings=JSON.parse(localStorage.getItem('altitel1'))||{}}catch{}
-if(typeof settings!=='object'||Array.isArray(settings))settings={};
-let en=!!settings.en;
-let progress={};
-try{progress=JSON.parse(localStorage.getItem('altitel-exercises-v2'))||{}}catch{}
+settings={};
+try{settings=JSON.parse(localStorage.getItem(PREF_KEY))||{}}catch{}
+if(!settings||typeof settings!=='object'||Array.isArray(settings))settings={};
+en=!!settings.en;
+progress={};
+try{progress=JSON.parse(localStorage.getItem(EX_KEY))||{}}catch{}
 if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
 for(const [id,p] of Object.entries(progress))if(!p||typeof p!=='object'||Array.isArray(p))delete progress[id];
-function saveProgress(){try{localStorage.setItem('altitel-exercises-v2',JSON.stringify(progress))}catch{}}
-function saveLang(){settings.en=en;try{localStorage.setItem('altitel1',JSON.stringify(settings))}catch{}}
+}
+loadExercises();
+function allEx(){return [...DATA.EXERCISES,...customEx]}
+function saveCustom(){try{localStorage.setItem(CX_KEY,JSON.stringify(customEx))}catch{}}
+function saveProgress(){try{localStorage.setItem(EX_KEY,JSON.stringify(progress))}catch{}}
+function saveLang(){settings.en=en;try{localStorage.setItem(PREF_KEY,JSON.stringify(settings))}catch{}}
 const tr=s=>s.split('|')[en?1:0]||s.split('|')[0];
 const tx=obj=>en?obj.en:obj.tr;
 
 let activeEx=null,bpm=80,ctx=null,timer=null,beat=0,nextTime=0,run=0,pendingTimers=new Set();
 
+let practice=null;
 function initCustomSelects(){
  if(!$('cxTech'))return;
  $('cxTech').replaceChildren(...DATA.TECHNIQUES.map(t=>new Option(en?t.en:t.tr,t.id)));
@@ -200,7 +301,7 @@ const clickSources=new Set();
 function stopClick(){
  run++;clearInterval(timer);timer=null;
  clickSources.forEach(o=>{try{o.stop()}catch{}});clickSources.clear();
- window.ALTITEL_IOS?.releaseWakeLock();
+ if(!practice?.running())window.ALTITEL_IOS?.releaseWakeLock();
  pendingTimers.forEach(clearTimeout);pendingTimers.clear();
  $('playBtn').textContent=tr('▶ Metronomla Başlat|▶ Start with Click');
  [...$('dBeats').children].forEach(el=>el.classList.remove('on'));
@@ -239,6 +340,7 @@ function tick(){
 $('playBtn').onclick=async()=>{
  if(timer)return stopClick();
  if(!activeEx)return;
+ practice?.silence();
  const key=++run;
  try{await ensureAudio()}catch{return}
  if(key!==run||!activeEx||document.hidden)return;
@@ -288,8 +390,14 @@ function renderAll(){
  document.documentElement.lang=en?'en':'tr';
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
  $('lang').textContent=en?'TR':'EN';
+ const gear=document.querySelector('.settingsLink');
+ gear.title=tr('Ayarlar|Settings');gear.setAttribute('aria-label',gear.title);
+ practice?.render();
  $('playBtn').textContent=timer?tr('■ Durdur|■ Stop'):tr('▶ Metronomla Başlat|▶ Start with Click');
- initFilters();updateStats();renderList();
+ const filters=['fTech','fLevel','fStatus','cxTech','cxLevel'].map(id=>[$(id),$(id).value]);
+ initFilters();
+ for(const [select,value] of filters)if(value)select.value=value;
+ updateStats();renderList();
  if(activeEx){fillDetailText(activeEx);updateProgNote()}
 }
 $('dClose').onclick=()=>{stopClick();activeEx=null;$('detail').hidden=true;renderList()};
@@ -324,5 +432,17 @@ if($('cxAdd'))$('cxAdd').onclick=()=>{
  customEx.push({id:'cx-'+Date.now(),technique:$('cxTech').value,level:$('cxLevel').value,meter:'4/4',subdiv:4,beats:4,startBpm:Math.max(40,target-30),targetBpm:target,title:{tr:title,en:title},desc:{tr:'Kullanıcı tarafından eklenen özel egzersiz.',en:'Custom user-created exercise.'},tips:{tr:'Temiz artikülasyonla yavaş başlayıp hedef BPM’e çık.',en:'Start slow with clean tone and build up to your target BPM.'},notation:'4/4 · Custom TAB',tab:lines});
  saveCustom();$('cxTitle').value='';$('customBox').open=false;updateStats();renderList();
 };
+if(typeof mountPractice==='function'){
+ practice=mountPractice({$,tr,ensureAudio,getAudio:()=>ctx,clicking:()=>timer!==null});
+}
+// Synchronize after an import in Settings, including a return from the back-forward cache.
+function syncExercises(){
+ stopClick();activeEx=null;$('detail').hidden=true;
+ loadExercises();practice?.sync();renderAll();
+}
+window.addEventListener('storage',e=>{
+ if(e.key===null||[PREF_KEY,CX_KEY,EX_KEY].includes(e.key))syncExercises();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncExercises()});
 renderAll();
 </script></html>

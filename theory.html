@@ -47,16 +47,18 @@ label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
 .chordDiagram svg{width:142px;height:164px;flex:0 0 auto}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="navigation.css">
 <header>
 <a href="index.html">‹ <img src="small.png" width="30" alt=""> TONEL</a>
 <button id="lang" aria-label="Dil değiştir / Switch language">EN</button>
+<a href="settings.html" class="settingsLink" aria-label="Ayarlar / Settings" title="Ayarlar / Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 2h4.8l.6 2.6 2.1 1.2 2.6-.7 2.4 4.1-2 1.8v2l2 1.8-2.4 4.1-2.6-.7-2.1 1.2-.6 2.6H9.6L9 19.4l-2.1-1.2-2.6.7-2.4-4.1 2-1.8v-2l-2-1.8 2.4-4.1 2.6.7L9 4.6Z"/><circle cx="12" cy="12" r="3.3"/></svg></a>
 </header>
+<script src="navigation.js" defer></script>
 <nav>
 <a href="index.html" data-t="Akort / Metronom|Tuner / Metronome"></a>
 <a href="exercises.html" data-t="Egzersiz|Exercises"></a>
 <a href="theory.html" class="on" data-t="Teori|Theory"></a>
 <a href="ear.html" data-t="Kulak|Ear"></a>
-<a href="practice.html" data-t="Plan|Plan"></a>
 <a href="tabs.html" data-t="Tablar|Tabs"></a>
 
 <a href="tonlar.html" data-t="Tonlar|Tones"></a>
@@ -98,7 +100,7 @@ label{flex:1;min-width:120px;font-size:11px;color:var(--dim)}
 <div class="sectionTitle" data-t="Bu akorla uyumlu gamlar (Seçmek için dokun)|Compatible scales for this chord (Tap to view)"></div>
 <div class="compat" id="compat"></div>
 </div>
-<footer>TONEL · v4.7.1 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
+<footer>TONEL · v4.7.2 · <a href="privacy.html" data-t="Gizlilik|Privacy"></a></footer>
 
 <script src="ios-audio.js"></script>
 <script src="theory-data.js"></script>
